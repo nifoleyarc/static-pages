@@ -107,7 +107,9 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-[[ -z "$ACTION" ]] && ACTION="install"
+if [[ -z "$ACTION" ]]; then
+  ACTION="install"
+fi
 
 check_prereqs() {
   if ! command -v python3 >/dev/null 2>&1; then
@@ -192,9 +194,13 @@ detect_environment() {
   if [[ -f "/opt/caddy/.env" ]]; then
     local env_dom
     env_dom="$(grep -E '^SELF_STEAL_DOMAIN=' /opt/caddy/.env | head -n 1 | cut -d'=' -f2- | tr -d "\"' \r" || true)"
-    [[ -n "$env_dom" ]] && DETECTED_DOMAIN="$env_dom"
+    if [[ -n "$env_dom" ]]; then
+      DETECTED_DOMAIN="$env_dom"
+    fi
   fi
-  [[ -n "$CUSTOM_DOMAIN" ]] && DETECTED_DOMAIN="$CUSTOM_DOMAIN"
+  if [[ -n "$CUSTOM_DOMAIN" ]]; then
+    DETECTED_DOMAIN="$CUSTOM_DOMAIN"
+  fi
 
   # 2. Docker container inspection (DigneZzZ caddy-selfsteal, nginx-selfsteal, remnawave-nginx, etc.)
   if command -v docker >/dev/null 2>&1; then
@@ -216,10 +222,14 @@ detect_environment() {
   # 3. Compose file detection (DigneZzZ standard paths)
   if [[ -f "/opt/caddy/docker-compose.yml" ]]; then
     DETECTED_COMPOSE="/opt/caddy/docker-compose.yml"
-    [[ -z "$DETECTED_WEBROOT" && -d "/opt/caddy/html" ]] && DETECTED_WEBROOT="/opt/caddy/html"
+    if [[ -z "$DETECTED_WEBROOT" && -d "/opt/caddy/html" ]]; then
+      DETECTED_WEBROOT="/opt/caddy/html"
+    fi
   elif [[ -f "/opt/nginx/docker-compose.yml" ]]; then
     DETECTED_COMPOSE="/opt/nginx/docker-compose.yml"
-    [[ -z "$DETECTED_WEBROOT" && -d "/opt/nginx/html" ]] && DETECTED_WEBROOT="/opt/nginx/html"
+    if [[ -z "$DETECTED_WEBROOT" && -d "/opt/nginx/html" ]]; then
+      DETECTED_WEBROOT="/opt/nginx/html"
+    fi
   fi
 
   # 4. Fallback directory detection
@@ -242,7 +252,10 @@ detect_environment() {
     fi
   fi
 
-  [[ -n "$CUSTOM_DIR" ]] && DETECTED_WEBROOT="$CUSTOM_DIR"
+  if [[ -n "$CUSTOM_DIR" ]]; then
+    DETECTED_WEBROOT="$CUSTOM_DIR"
+  fi
+  return 0
 }
 
 validate_webroot() {
@@ -325,7 +338,9 @@ main() {
     --out "$staged"
     --template "$TEMPLATE_ARG"
   )
-  [[ -n "$DETECTED_DOMAIN" ]] && py_args+=(--domain "$DETECTED_DOMAIN")
+  if [[ -n "$DETECTED_DOMAIN" ]]; then
+    py_args+=(--domain "$DETECTED_DOMAIN")
+  fi
 
   log_info "Selecting & uniquely mutating template (${TEMPLATE_ARG})..."
   local summary
