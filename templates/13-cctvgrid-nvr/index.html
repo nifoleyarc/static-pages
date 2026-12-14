@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentryNVR &mdash; Cloud NVR &amp; Multi-Site Camera Playback</title>
+  <meta name="description" content="Continuous H.265 RTSP/WebRTC camera archiving, multi-site NVR grid playback, and encrypted motion clip export.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nv-top">
+    <div class="nv-left">
+      <div class="nv-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>SentryNVR</span>
+      </div>
+      <select id="nv-site" class="nv-select" aria-label="Facility site">
+        <option value="hub-a">Logistics Hub A · North Gate (16 cams)</option>
+        <option value="hub-b">Cold Storage B · Loading Bay (12 cams)</option>
+        <option value="hq">Campus HQ · Perimeter (24 cams)</option>
+      </select>
+    </div>
+    <div class="nv-right">
+      <div class="nv-layout-btns">
+        <button class="nv-lbtn active" data-grid="2" type="button">2×2 Grid</button>
+        <button class="nv-lbtn" data-grid="1" type="button">Single Focus</button>
+      </div>
+      <button id="nv-export" class="nv-btn nv-btn-pri" type="button">Export MP4 Clip</button>
+    </div>
+  </header>
+
+  <main class="nv-shell">
+    <section id="nv-grid" class="nv-grid grid-2"></section>
+
+    <section class="nv-timeline-card">
+      <div class="nv-tl-head">
+        <div>
+          <strong id="nv-sel-cam">CAM-01 · North Loading Gate</strong>
+          <span class="nv-tl-meta">H.265 Main10 · 4K 25fps · 11.4 Mbps · 30-day Cloud Retention</span>
+        </div>
+        <div class="nv-tl-clock" id="nv-clock">14:28:12 UTC</div>
+      </div>
+
+      <div class="nv-scrubber">
+        <input id="nv-scrub" type="range" min="0" max="1440" value="868" aria-label="24-hour recording scrubber">
+        <div class="nv-marks">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span>
+        </div>
+      </div>
+
+      <div class="nv-events">
+        <button class="nv-ev" data-min="512" type="button"><strong>08:32</strong> Vehicle Entry · Bay 2</button>
+        <button class="nv-ev" data-min="695" type="button"><strong>11:35</strong> Forklift Activity · Dock 4</button>
+        <button class="nv-ev active" data-min="868" type="button"><strong>14:28</strong> Perimeter Motion · Gate N</button>
+        <button class="nv-ev" data-min="1040" type="button"><strong>17:20</strong> Shift Handover · Lobby</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="nv-modal" class="nv-modal-bg" role="dialog" aria-modal="true">
+    <div class="nv-modal">
+      <h3>Authorized Footage Export</h3>
+      <p>Downloading signed MP4 archives with SHA-256 chain-of-custody metadata requires supervisor login.</p>
+      <form id="nv-form">
+        <label for="nv-id">Operator Email</label>
+        <input id="nv-id" type="email" required placeholder="security@facility.example">
+        <label for="nv-pw">Password</label>
+        <input id="nv-pw" type="password" required placeholder="••••••••••••">
+        <div class="nv-modal-acts">
+          <button id="nv-close" class="nv-btn" type="button">Cancel</button>
+          <button class="nv-btn nv-btn-pri" type="submit">Verify &amp; Export</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="nv-toast" class="nv-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

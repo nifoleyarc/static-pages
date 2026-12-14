@@ -1,0 +1,39 @@
+{
+  "id": "09-dockyard-registry",
+  "category": "DeveloperApplication",
+  "base_brand": "DockYard",
+  "brand_variants": [
+    "DockYard",
+    "HarborBay",
+    "LayerHub",
+    "CrateOCI",
+    "ImageVault",
+    "ArtifactGrid",
+    "HelmDock",
+    "BuildRegistry"
+  ],
+  "title_templates": [
+    "{brand} — Private OCI Container & Helm Registry",
+    "{brand} — Enterprise Docker Layer & Artifact Mirror",
+    "{brand} — Signed Multi-Arch Container Registry",
+    "{brand} — High-Throughput OCI Blob Cache & Catalog"
+  ],
+  "description_templates": [
+    "High-throughput European OCI container registry, signed multi-arch Docker layers, and Helm chart mirror.",
+    "Deduplicated zstd container layer distribution, Cosign provenance verification, and CI/CD artifact caching.",
+    "Private enterprise registry for CUDA base images, Kubernetes Helm charts, and verified production builds."
+  ],
+  "org_variants": [
+    "eu-west-2",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1"
+  ],
+  "palettes": [
+    { "--accent": "#3730A3", "--accent-hi": "#312E81", "--accent-soft": "#EEF2FF", "icon_bg": "#3730A3", "icon_fg": "#FFFFFF" },
+    { "--accent": "#1D4ED8", "--accent-hi": "#1E40AF", "--accent-soft": "#EFF6FF", "icon_bg": "#1D4ED8", "icon_fg": "#FFFFFF" },
+    { "--accent": "#0F766E", "--accent-hi": "#115E59", "--accent-soft": "#F0FDFA", "icon_bg": "#0F766E", "icon_fg": "#FFFFFF" },
+    { "--accent": "#6D28D9", "--accent-hi": "#5B21B6", "--accent-soft": "#F5F3FF", "icon_bg": "#6D28D9", "icon_fg": "#FFFFFF" }
+  ],
+  "favicon_shape": "blocks"
+}

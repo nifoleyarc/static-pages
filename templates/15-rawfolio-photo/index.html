@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RawFolio &mdash; Pro RAW Proofing &amp; High-Res Client Gallery</title>
+  <meta name="description" content="16-bit DNG and CR3 photography proofing gallery, color-calibrated previews, and bulk lossless client delivery.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="rf-top">
+    <div class="rf-top-in">
+      <div class="rf-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>RawFolio</span>
+      </div>
+      <div class="rf-meta">
+        <span>Nordic Architecture Lookbook · <strong>48 RAW Frames (3.42 GB)</strong></span>
+      </div>
+      <div class="rf-actions">
+        <button id="rf-filter-picks" class="rf-btn" type="button">Selected (<span id="rf-pick-cnt">2</span>)</button>
+        <button id="rf-dl-btn" class="rf-btn rf-btn-dark" type="button">Download DNG Archive</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rf-wrap">
+    <section class="rf-intro">
+      <div>
+        <span class="rf-kicker">CLIENT PROOFING GALLERY · DISPLAY-P3</span>
+        <h1>Autumn Coastal Pavilion — Editorial Shoot</h1>
+        <p>Click any frame to inspect full EXIF telemetry and 16-bit color profile, or mark selects for final retouching delivery.</p>
+      </div>
+      <div class="rf-cats">
+        <button class="rf-cat active" data-cat="all" type="button">All Frames</button>
+        <button class="rf-cat" data-cat="exterior" type="button">Exterior</button>
+        <button class="rf-cat" data-cat="interior" type="button">Interior</button>
+        <button class="rf-cat" data-cat="detail" type="button">Materials</button>
+      </div>
+    </section>
+
+    <section id="rf-grid" class="rf-grid"></section>
+  </main>
+
+  <div id="rf-lb" class="rf-lb-bg" role="dialog" aria-modal="true">
+    <div class="rf-lb">
+      <div class="rf-lb-head">
+        <strong id="rf-lb-name">A7R5_0842.ARW</strong>
+        <button id="rf-lb-close" class="rf-btn" type="button">Close</button>
+      </div>
+      <div id="rf-lb-stage" class="rf-lb-stage"></div>
+      <div class="rf-lb-foot">
+        <div class="rf-exif" id="rf-lb-exif"></div>
+        <button id="rf-lb-pick" class="rf-btn rf-btn-dark" type="button">Toggle Select</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rf-modal" class="rf-lb-bg" role="dialog" aria-modal="true">
+    <div class="rf-modal">
+      <h3>Client Archive PIN</h3>
+      <p>Full-resolution 61MP RAW/DNG archives (3.42 GB) are protected by a studio delivery PIN.</p>
+      <form id="rf-form">
+        <label for="rf-pin">Gallery PIN</label>
+        <input id="rf-pin" type="password" required placeholder="4–8 digit client PIN">
+        <div class="rf-modal-acts">
+          <button id="rf-mclose" class="rf-btn" type="button">Cancel</button>
+          <button class="rf-btn rf-btn-dark" type="submit">Prepare ZIP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="rf-toast" class="rf-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

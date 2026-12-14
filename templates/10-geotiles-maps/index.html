@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoTiles &mdash; Satellite Raster &amp; LiDAR GeoTIFF Portal</title>
+  <meta name="description" content="Cloud-Optimized GeoTIFF streaming, Sentinel-2 multispectral rasters, and 0.5m LiDAR elevation tile server.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="gt-top">
+    <div class="gt-left">
+      <div class="gt-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>GeoTiles</span>
+      </div>
+      <span class="gt-pill">COG / WMTS / XYZ</span>
+    </div>
+    <div class="gt-right">
+      <span class="gt-coord" id="gt-coord">59.3293° N, 18.0686° E · Z11</span>
+      <button id="gt-export-btn" class="gt-btn gt-btn-pri" type="button">Export GeoTIFF (4.2 GB)</button>
+    </div>
+  </header>
+
+  <div class="gt-shell">
+    <aside class="gt-side">
+      <div class="gt-block">
+        <h3>Spectral Layer</h3>
+        <div class="gt-layers" id="gt-layers">
+          <button class="gt-layer active" data-layer="rgb" type="button"><strong>TrueColor RGB</strong><span>Sentinel-2 L2A · 10m</span></button>
+          <button class="gt-layer" data-layer="ndvi" type="button"><strong>NIR Vegetation (NDVI)</strong><span>Band 8/4 False Color</span></button>
+          <button class="gt-layer" data-layer="lidar" type="button"><strong>LiDAR Elevation DEM</strong><span>0.5m Hillshade · 32-bit</span></button>
+          <button class="gt-layer" data-layer="sar" type="button"><strong>SAR Radar Backscatter</strong><span>Sentinel-1 VV/VH</span></button>
+        </div>
+      </div>
+
+      <div class="gt-block">
+        <h3>Tile Export Resolution</h3>
+        <div class="gt-res-row">
+          <button class="gt-res active" data-gb="4.2" type="button">10m (4.2 GB)</button>
+          <button class="gt-res" data-gb="16.8" type="button">2m (16.8 GB)</button>
+          <button class="gt-res" data-gb="54.0" type="button">0.5m (54 GB)</button>
+        </div>
+      </div>
+
+      <div class="gt-block">
+        <h3>Tile Cache Telemetry</h3>
+        <div class="gt-kv"><span>Served Tiles (24h)</span><strong>4.82M</strong></div>
+        <div class="gt-kv"><span>Raster Egress</span><strong>11.4 TB</strong></div>
+        <div class="gt-kv"><span>Projection</span><strong>EPSG:3857</strong></div>
+        <div class="gt-kv"><span>Compression</span><strong>DEFLATE + WebP</strong></div>
+      </div>
+    </aside>
+
+    <main class="gt-stage">
+      <canvas id="gt-map" width="1080" height="680"></canvas>
+      <div class="gt-hud-tl">
+        <span class="gt-hud-badge" id="gt-layer-badge">TrueColor RGB · Cloud Cover 2.1%</span>
+        <span class="gt-hud-badge">Drag to pan · Buttons to zoom</span>
+      </div>
+      <div class="gt-zoom-ctrl">
+        <button id="gt-zin" type="button" aria-label="Zoom in">+</button>
+        <button id="gt-zout" type="button" aria-label="Zoom out">&minus;</button>
+        <button id="gt-zreset" type="button" aria-label="Reset view">⌖</button>
+      </div>
+      <div class="gt-tile-strip">
+        <code id="gt-xyz">https://tiles.local/v3/rgb/{z}/{x}/{y}.webp?cog=1</code>
+        <button id="gt-copy-xyz" class="gt-mini" type="button">Copy XYZ URL</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="gt-modal" class="gt-modal-bg" role="dialog" aria-modal="true">
+    <div class="gt-modal">
+      <h3>GeoTIFF Bulk Export</h3>
+      <p>Cloud-Optimized GeoTIFF packages over 1 GB require an authorized GIS workspace key.</p>
+      <form id="gt-form">
+        <label for="gt-key">API Key or Organization Email</label>
+        <input id="gt-key" type="text" required placeholder="gis-ops@nordic-survey.example">
+        <div class="gt-modal-acts">
+          <button id="gt-close" class="gt-btn" type="button">Cancel</button>
+          <button class="gt-btn gt-btn-pri" type="submit">Queue Export Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="gt-toast" class="gt-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

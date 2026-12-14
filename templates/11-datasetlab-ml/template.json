@@ -1,0 +1,39 @@
+{
+  "id": "11-datasetlab-ml",
+  "category": "DeveloperApplication",
+  "base_brand": "DatasetLab",
+  "brand_variants": [
+    "DatasetLab",
+    "TensorVault",
+    "ShardHub",
+    "CorpusGrid",
+    "WeightsBay",
+    "ParquetMirror",
+    "ModelCrate",
+    "EpochStore"
+  ],
+  "title_templates": [
+    "{brand} — ML Checkpoints, Parquet Corpora & Safetensors",
+    "{brand} — Open Weights Mirror & Sharded Datasets",
+    "{brand} — High-Speed Safetensors & GGUF Repository",
+    "{brand} — Research Model Weights & Training Corpora"
+  ],
+  "description_templates": [
+    "High-speed European mirror for sharded safetensors weights, Apache Parquet training corpora, and LoRA adapters.",
+    "Resumable multi-gigabyte model checkpoint downloads and deduplicated multilingual Parquet datasets.",
+    "Private ML artifact hub with CLI, Python, and HTTP/2 byte-range shard distribution."
+  ],
+  "org_variants": [
+    "nordic-ai",
+    "eu-research",
+    "open-weights",
+    "delta-ml"
+  ],
+  "palettes": [
+    { "--accent": "#D97706", "--accent-hi": "#B45309", "--accent-soft": "#FEF3C7", "icon_bg": "#0F172A", "icon_fg": "#F59E0B" },
+    { "--accent": "#2563EB", "--accent-hi": "#1D4ED8", "--accent-soft": "#DBEAFE", "icon_bg": "#0F172A", "icon_fg": "#60A5FA" },
+    { "--accent": "#059669", "--accent-hi": "#047857", "--accent-soft": "#D1FAE5", "icon_bg": "#0F172A", "icon_fg": "#34D399" },
+    { "--accent": "#7C3AED", "--accent-hi": "#6D28D9", "--accent-soft": "#EDE9FE", "icon_bg": "#0F172A", "icon_fg": "#A78BFA" }
+  ],
+  "favicon_shape": "nodes"
+}

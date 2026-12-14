@@ -1,0 +1,39 @@
+{
+  "id": "15-rawfolio-photo",
+  "category": "MultimediaApplication",
+  "base_brand": "RawFolio",
+  "brand_variants": [
+    "RawFolio",
+    "ProofDeck",
+    "ApertureVault",
+    "ContactSheet",
+    "LightroomBay",
+    "SilverFrame",
+    "StudioProof",
+    "DngGallery"
+  ],
+  "title_templates": [
+    "{brand} — Pro RAW Proofing & High-Res Client Gallery",
+    "{brand} — 16-bit DNG Delivery & Editorial Selects",
+    "{brand} — Color-Calibrated Studio Proofing Archive",
+    "{brand} — Lossless Photography Review & Client Vault"
+  ],
+  "description_templates": [
+    "16-bit DNG and CR3 photography proofing gallery, color-calibrated previews, and bulk lossless client delivery.",
+    "Editorial client proofing workspace with EXIF inspection, favorite selects, and multi-gigabyte RAW downloads.",
+    "Display-P3 gallery platform engineered for commercial photographers, studios, and print production teams."
+  ],
+  "org_variants": [
+    "Nordic Architecture Lookbook",
+    "Winter Editorial Campaign",
+    "Studio Monograph 2026",
+    "Coastal Pavilion Shoot"
+  ],
+  "palettes": [
+    { "--accent": "#4D7C0F", "--accent-hi": "#3F6212", "--accent-soft": "#ECFCCB", "icon_bg": "#18181B", "icon_fg": "#84CC16" },
+    { "--accent": "#B45309", "--accent-hi": "#92400E", "--accent-soft": "#FEF3C7", "icon_bg": "#1C1917", "icon_fg": "#F59E0B" },
+    { "--accent": "#0F766E", "--accent-hi": "#115E59", "--accent-soft": "#CCFBF1", "icon_bg": "#18181B", "icon_fg": "#2DD4BF" },
+    { "--accent": "#9F1239", "--accent-hi": "#881337", "--accent-soft": "#FFE4E6", "icon_bg": "#18181B", "icon_fg": "#FB7185" }
+  ],
+  "favicon_shape": "aperture"
+}

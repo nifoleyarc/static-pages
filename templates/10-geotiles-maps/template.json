@@ -1,0 +1,39 @@
+{
+  "id": "10-geotiles-maps",
+  "category": "DeveloperApplication",
+  "base_brand": "GeoTiles",
+  "brand_variants": [
+    "GeoTiles",
+    "RasterAtlas",
+    "LidarGrid",
+    "TerraTile",
+    "OrbitalMap",
+    "SurveyCOG",
+    "TopoStream",
+    "OrthoBay"
+  ],
+  "title_templates": [
+    "{brand} — Satellite Raster & LiDAR GeoTIFF Portal",
+    "{brand} — Cloud-Optimized GeoTIFF & Elevation Server",
+    "{brand} — Multispectral Tile Engine & GIS Exports",
+    "{brand} — High-Resolution Earth Observation Tiles"
+  ],
+  "description_templates": [
+    "Cloud-Optimized GeoTIFF streaming, Sentinel-2 multispectral rasters, and 0.5m LiDAR elevation tile server.",
+    "High-throughput WMTS/XYZ satellite tile delivery and bulk GeoTIFF area-of-interest extraction.",
+    "Interactive geospatial raster viewer with NDVI vegetation indices, SAR radar layers, and DEM exports."
+  ],
+  "org_variants": [
+    "EPSG:3857",
+    "EPSG:4326",
+    "ETRS89 / UTM",
+    "WGS84 Grid"
+  ],
+  "palettes": [
+    { "--accent": "#10B981", "--accent-hi": "#34D399", "icon_bg": "#101B2E", "icon_fg": "#10B981" },
+    { "--accent": "#0EA5E9", "--accent-hi": "#38BDF8", "icon_bg": "#0D1A2B", "icon_fg": "#0EA5E9" },
+    { "--accent": "#84CC16", "--accent-hi": "#A3E635", "icon_bg": "#111C18", "icon_fg": "#84CC16" },
+    { "--accent": "#14B8A6", "--accent-hi": "#2DD4BF", "icon_bg": "#0E1D21", "icon_fg": "#14B8A6" }
+  ],
+  "favicon_shape": "globe"
+}

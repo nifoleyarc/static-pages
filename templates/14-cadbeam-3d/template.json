@@ -1,0 +1,39 @@
+{
+  "id": "14-cadbeam-3d",
+  "category": "DesignApplication",
+  "base_brand": "CadBeam",
+  "brand_variants": [
+    "CadBeam",
+    "MeshOrbit",
+    "BimStream",
+    "SolidVault",
+    "StepView",
+    "ForgeCAD",
+    "ProtoMesh",
+    "AxisCloud"
+  ],
+  "title_templates": [
+    "{brand} — Cloud 3D CAD / BIM & USDZ Scene Viewer",
+    "{brand} — Browser STEP Assembly & Draco Mesh Streaming",
+    "{brand} — Collaborative Engineering 3D Model Portal",
+    "{brand} — Real-Time BIM Inspection & CAD Exports"
+  ],
+  "description_templates": [
+    "Browser-based streaming of large STEP, IFC, and USDZ 3D assemblies with section planes and collaborative markups.",
+    "High-precision mechanical and architectural 3D scene viewer with Draco compression and CAD archive downloads.",
+    "Inspect multi-million polygon assemblies directly in the browser with wireframe, X-ray, and Z-axis sectioning."
+  ],
+  "org_variants": [
+    "Turbine Housing Rev.14",
+    "Bridge Truss IFC v6",
+    "Chassis Frame Rev.09",
+    "Aero Intake Assembly"
+  ],
+  "palettes": [
+    { "--accent": "#DC2626", "--accent-hi": "#B91C1C", "--accent-soft": "#FEF2F2", "icon_bg": "#14171F", "icon_fg": "#DC2626" },
+    { "--accent": "#2563EB", "--accent-hi": "#1D4ED8", "--accent-soft": "#EFF6FF", "icon_bg": "#0F172A", "icon_fg": "#3B82F6" },
+    { "--accent": "#EA580C", "--accent-hi": "#C2410C", "--accent-soft": "#FFF7ED", "icon_bg": "#18181B", "icon_fg": "#F97316" },
+    { "--accent": "#0D9488", "--accent-hi": "#0F766E", "--accent-soft": "#F0FDFA", "icon_bg": "#0F172A", "icon_fg": "#14B8A6" }
+  ],
+  "favicon_shape": "cube"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "05-rendergrid-gpu",
+  "category": "DeveloperApplication",
+  "base_brand": "RenderGrid",
+  "brand_variants": [
+    "RenderGrid",
+    "ComputeRig",
+    "ShaderFarm",
+    "NodeGPU",
+    "RayCluster",
+    "VoxelCloud",
+    "TensorRig",
+    "FrameFarm"
+  ],
+  "title_templates": [
+    "{brand} — Cloud GPU Workstations & Blender Farm",
+    "{brand} — Distributed Raytracing & Remote Workstations",
+    "{brand} — On-Demand RTX Render Nodes & 60fps Streaming",
+    "{brand} — Low-Latency Cloud GPU Compute Console"
+  ],
+  "description_templates": [
+    "Low-latency European GPU workstations and distributed Cycles/Unreal render nodes with 4K 60fps WebRTC streaming.",
+    "Spin up multi-GPU render clusters and remote 3D workstations with NVMe scratch storage across Nordic datacenters.",
+    "High-bandwidth remote workstation streaming and batch frame rendering for VFX and architectural studios."
+  ],
+  "org_variants": [
+    "Stockholm (se-sto1)",
+    "Helsinki (fi-hel1)",
+    "Frankfurt (de-fra2)",
+    "Amsterdam (nl-ams1)"
+  ],
+  "palettes": [
+    { "--accent": "#EA580C", "--accent-hi": "#C2410C", "--accent-soft": "#FFF7ED", "icon_bg": "#111827", "icon_fg": "#F97316" },
+    { "--accent": "#D97706", "--accent-hi": "#B45309", "--accent-soft": "#FFFBEB", "icon_bg": "#18181B", "icon_fg": "#F59E0B" },
+    { "--accent": "#DC2626", "--accent-hi": "#B91C1C", "--accent-soft": "#FEF2F2", "icon_bg": "#18181B", "icon_fg": "#EF4444" },
+    { "--accent": "#2563EB", "--accent-hi": "#1D4ED8", "--accent-soft": "#EFF6FF", "icon_bg": "#0F172A", "icon_fg": "#3B82F6" }
+  ],
+  "favicon_shape": "grid"
+}

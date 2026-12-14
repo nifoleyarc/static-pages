@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncCast &mdash; HD Video Rooms &amp; Team Recordings</title>
+  <meta name="description" content="End-to-end encrypted HD video meetings, screen sharing, and instant cloud recording library for distributed teams.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>SyncCast</span>
+      </div>
+      <div class="nav-tabs">
+        <button class="ntab active" data-panel="lobby" type="button">Meeting Lobby</button>
+        <button class="ntab" data-panel="recordings" type="button">Recordings (6)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="panel-lobby" class="panel">
+      <div class="lobby-grid">
+        <div class="cam-box">
+          <div id="cam-view" class="cam-view">
+            <span id="cam-badge" class="cam-badge">1080p60 &middot; WebRTC Ready</span>
+            <div class="avatar">GL</div>
+            <div id="cam-label" style="font-size:13px;color:#E4E4E7;margin-bottom:10px;">1080p HD Preview Ready</div>
+            <div id="eq" class="eq"></div>
+          </div>
+          <div class="cam-bar">
+            <button id="btn-mic" class="ctl" type="button">Mic: On</button>
+            <button id="btn-cam" class="ctl" type="button">Camera: On</button>
+            <button id="btn-blur" class="ctl" type="button">Background Blur</button>
+          </div>
+        </div>
+
+        <div class="join-card">
+          <h1>Ready to join?</h1>
+          <p>Check your audio and video devices before entering the encrypted SFU conference room.</p>
+          <form id="join-form">
+            <div class="field">
+              <label for="display-name">Display name</label>
+              <input id="display-name" type="text" required placeholder="Alex Lind">
+            </div>
+            <div class="field">
+              <label for="room-code">Room code</label>
+              <input id="room-code" type="text" required value="eng-weekly-04">
+            </div>
+            <div class="field">
+              <label for="dev-audio">Audio Input</label>
+              <select id="dev-audio">
+                <option>Default Studio Microphone (48kHz Opus)</option>
+                <option>USB-C Headset Input</option>
+              </select>
+            </div>
+            <button class="btn-join" type="submit">Join Video Room</button>
+            <div id="join-msg" class="join-msg" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-recordings" class="panel hidden">
+      <div class="rec-head">
+        <h2>Cloud Recordings Library</h2>
+        <input id="rec-search" class="rec-search" type="search" placeholder="Search recordings or hosts...">
+      </div>
+      <div id="rec-grid" class="rec-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

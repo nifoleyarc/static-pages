@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamForge &mdash; Live RTMP/SRT Ingest &amp; LL-HLS Transcoding</title>
+  <meta name="description" content="Sub-second live video ingest, multi-bitrate adaptive HLS/DASH transcoding, and global edge playback telemetry.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sf-bar">
+    <div class="sf-bar-left">
+      <div class="sf-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>StreamForge</span>
+      </div>
+      <span class="sf-env">EU-BROADCAST-02</span>
+      <span class="sf-live-pill"><i class="sf-dot"></i> LIVE INGEST</span>
+    </div>
+    <div class="sf-bar-right">
+      <select id="sf-region" class="sf-select" aria-label="Ingest Region">
+        <option value="fra">eu-central (Frankfurt · 9ms)</option>
+        <option value="sto">eu-north (Stockholm · 14ms)</option>
+        <option value="ams">eu-west (Amsterdam · 11ms)</option>
+      </select>
+      <button id="sf-key-btn" class="sf-btn" type="button">Copy Stream Key</button>
+      <button id="sf-auth-btn" class="sf-btn sf-btn-accent" type="button">Create Channel</button>
+    </div>
+  </header>
+
+  <main class="sf-shell">
+    <section class="sf-kpis">
+      <article class="sf-kpi">
+        <span class="sf-kpi-lbl">Ingest Bitrate</span>
+        <strong id="sf-kpi-br" class="sf-kpi-val">18.4 Mbps</strong>
+        <span class="sf-kpi-sub">HEVC 10-bit · 60.0 fps</span>
+      </article>
+      <article class="sf-kpi">
+        <span class="sf-kpi-lbl">Glass-to-Glass Latency</span>
+        <strong id="sf-kpi-lat" class="sf-kpi-val">1.42 s</strong>
+        <span class="sf-kpi-sub">LL-HLS CMAF 200ms parts</span>
+      </article>
+      <article class="sf-kpi">
+        <span class="sf-kpi-lbl">Concurrent Viewers</span>
+        <strong id="sf-kpi-view" class="sf-kpi-val">4,812</strong>
+        <span class="sf-kpi-sub">Peak 6,140 today</span>
+      </article>
+      <article class="sf-kpi">
+        <span class="sf-kpi-lbl">Edge Egress (24h)</span>
+        <strong id="sf-kpi-egress" class="sf-kpi-val">19.6 TB</strong>
+        <span class="sf-kpi-sub">99.98% cache hit ratio</span>
+      </article>
+    </section>
+
+    <div class="sf-grid">
+      <section class="sf-card sf-chart-card">
+        <div class="sf-card-head">
+          <div>
+            <h2>Real-Time Ingest &amp; Transcode Telemetry</h2>
+            <p>Live contribution stream stability and GOP keyframe pacing across active transcoders.</p>
+          </div>
+          <div class="sf-proto-tabs" role="tablist">
+            <button class="sf-ptab active" data-proto="SRT" type="button">SRT Caller</button>
+            <button class="sf-ptab" data-proto="RTMPS" type="button">RTMPS</button>
+            <button class="sf-ptab" data-proto="WHIP" type="button">WebRTC WHIP</button>
+          </div>
+        </div>
+        <div class="sf-canvas-wrap">
+          <canvas id="sf-chart" width="840" height="240"></canvas>
+        </div>
+        <div class="sf-endpoint">
+          <span class="sf-ep-tag" id="sf-ep-tag">SRT</span>
+          <code id="sf-ep-url">srt://ingest-fra.edge.local:9000?streamid=live/ch_84f2a1&amp;latency=250</code>
+          <button id="sf-copy-ep" class="sf-mini-btn" type="button">Copy URL</button>
+        </div>
+      </section>
+
+      <aside class="sf-card sf-ladder-card">
+        <div class="sf-card-head">
+          <div>
+            <h2>ABR Rendition Ladder</h2>
+            <p>Toggle active HLS/DASH output profiles.</p>
+          </div>
+        </div>
+        <div id="sf-ladder" class="sf-ladder"></div>
+        <div class="sf-health-box">
+          <div class="sf-health-row"><span>Dropped Frames (1h)</span><strong class="sf-ok">0.00%</strong></div>
+          <div class="sf-health-row"><span>Audio Sync Drift</span><strong class="sf-ok">+1.2 ms</strong></div>
+          <div class="sf-health-row"><span>DVR Rolling Window</span><strong>4 Hours (NVMe)</strong></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="sf-card sf-channels-card">
+      <div class="sf-card-head">
+        <div>
+          <h2>Active Broadcast Channels</h2>
+          <p>Click a channel to inspect its live telemetry and rendition ladder.</p>
+        </div>
+        <span class="sf-badge">4 Active Encoders</span>
+      </div>
+      <div class="sf-table-wrap">
+        <table class="sf-table">
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Source</th>
+              <th>Resolution</th>
+              <th>Ingest</th>
+              <th>Viewers</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="sf-ch-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="sf-modal" class="sf-modal-bg" role="dialog" aria-modal="true">
+    <div class="sf-modal">
+      <h3>Operator Console Sign In</h3>
+      <p>Creating new ingest keys and modifying transcoding pipelines requires an organization token.</p>
+      <form id="sf-auth-form">
+        <label for="sf-email">Work Email</label>
+        <input id="sf-email" type="email" required placeholder="ops@broadcast-team.example">
+        <label for="sf-pass">Access Password</label>
+        <input id="sf-pass" type="password" required placeholder="••••••••••••">
+        <div class="sf-modal-actions">
+          <button id="sf-close-modal" class="sf-btn" type="button">Cancel</button>
+          <button class="sf-btn sf-btn-accent" type="submit">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="sf-toast" class="sf-toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

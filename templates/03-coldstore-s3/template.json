@@ -1,0 +1,39 @@
+{
+  "id": "03-coldstore-s3",
+  "category": "DeveloperApplication",
+  "base_brand": "Coldstore B2",
+  "brand_variants": [
+    "Coldstore B2",
+    "GlacierGrid",
+    "ArchiveS3",
+    "BlockVault",
+    "SnapStore",
+    "DeepBucket",
+    "CoreStore S3",
+    "VaultEdge B2"
+  ],
+  "title_templates": [
+    "{brand} — S3 Object Storage & Automated Backups",
+    "{brand} — Immutable Cloud Snapshots & WAL Archiving",
+    "{brand} — High-Durability Object Buckets & Replication",
+    "{brand} — Enterprise Backup Storage & S3 Console"
+  ],
+  "description_templates": [
+    "S3-compatible European object storage for incremental database backups, Borg/Restic snapshots, and zero-egress replication.",
+    "Automated snapshot lifecycle management, cross-region bucket replication, and high-throughput S3 API endpoints.",
+    "Cold and warm object storage infrastructure engineered for continuous server archiving and petabyte retention."
+  ],
+  "org_variants": [
+    "eu-central-2",
+    "eu-north-1",
+    "eu-west-3",
+    "eu-south-1"
+  ],
+  "palettes": [
+    { "--teal": "#0D9488", "--teal-hi": "#0F766E", "--teal-soft": "#CCFBF1", "icon_bg": "#0F172A", "icon_fg": "#14B8A6" },
+    { "--teal": "#0284C7", "--teal-hi": "#0369A1", "--teal-soft": "#E0F2FE", "icon_bg": "#0F172A", "icon_fg": "#38BDF8" },
+    { "--teal": "#059669", "--teal-hi": "#047857", "--teal-soft": "#D1FAE5", "icon_bg": "#0F172A", "icon_fg": "#34D399" },
+    { "--teal": "#2563EB", "--teal-hi": "#1D4ED8", "--teal-soft": "#DBEAFE", "icon_bg": "#0F172A", "icon_fg": "#60A5FA" }
+  ],
+  "favicon_shape": "cylinder"
+}

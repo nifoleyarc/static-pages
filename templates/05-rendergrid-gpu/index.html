@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RenderGrid &mdash; Cloud GPU Workstations &amp; Blender Farm</title>
+  <meta name="description" content="Low-latency European GPU workstations and distributed Cycles/Unreal render nodes with 4K 60fps WebRTC streaming.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>RenderGrid</span>
+      </div>
+      <div class="top-meta">
+        <span class="proto-tag">Stream: WebRTC / UDP 443 &middot; 60 FPS</span>
+        <button class="btn" type="button" onclick="document.getElementById('launch-btn').click()">Console Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Deploy a GPU Workstation</h1>
+        <p>Stream Blender, DaVinci Resolve, or Unreal Engine 5 directly from Nordic &amp; EU clusters over low-latency 10-bit video transport.</p>
+      </div>
+      <div class="dc-row">
+        <button class="dc-btn active" data-dc="Stockholm (se-sto1)" type="button">Stockholm <span>14ms</span></button>
+        <button class="dc-btn" data-dc="Helsinki (fi-hel1)" type="button">Helsinki <span>18ms</span></button>
+        <button class="dc-btn" data-dc="Warsaw (pl-waw2)" type="button">Warsaw <span>24ms</span></button>
+        <button class="dc-btn" data-dc="Frankfurt (de-fra1)" type="button">Frankfurt <span>29ms</span></button>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <div>
+        <div class="gpu-grid">
+          <button class="gpu-card active" data-gpu="rtx4090" type="button">
+            <strong>RTX 4090</strong>
+            <span class="vram">24 GB GDDR6X &middot; 16384 CUDA</span>
+            <span class="rate">$0.44 / hr</span>
+          </button>
+          <button class="gpu-card" data-gpu="l40s" type="button">
+            <strong>NVIDIA L40S</strong>
+            <span class="vram">48 GB ECC &middot; Ada Lovelace</span>
+            <span class="rate">$0.89 / hr</span>
+          </button>
+          <button class="gpu-card" data-gpu="h100" type="button">
+            <strong>H100 SXM</strong>
+            <span class="vram">80 GB HBM3 &middot; FP8 Tensor</span>
+            <span class="rate">$2.39 / hr</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <h2>Instance Sizing</h2>
+          <div class="slider-block">
+            <div class="slider-head"><span>GPU Count</span><span id="v-count">1x RTX 4090</span></div>
+            <input id="sl-count" type="range" min="1" max="8" value="1">
+          </div>
+          <div class="slider-block" style="margin-bottom:0;">
+            <div class="slider-head"><span>Scratch NVMe Volume</span><span id="v-nvme">500 GB NVMe</span></div>
+            <input id="sl-nvme" type="range" min="200" max="4000" step="100" value="500">
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <div>
+          <span class="sum-label">Live Pod Estimate</span>
+          <div id="s-price" class="sum-price">$0.45 / hr</div>
+          <div class="sum-line"><span>Total VRAM</span><strong id="s-vram">24 GB VRAM</strong></div>
+          <div class="sum-line"><span>Cluster</span><strong id="s-region">Stockholm (se-sto1)</strong></div>
+          <div class="sum-line"><span>Uplink</span><strong id="s-bw">10 Gbps</strong></div>
+          <div class="sum-line"><span>Storage</span><strong id="s-disk">500 GB PCIe Gen5</strong></div>
+        </div>
+        <button id="launch-btn" class="btn btn-hot" style="width:100%;margin-top:20px;padding:12px;" type="button">Launch Workstation</button>
+      </aside>
+    </div>
+
+    <section class="card">
+      <h2>Active Cluster Render Queue (Live Telemetry)</h2>
+      <div class="job">
+        <div class="job-top"><strong>archviz_exterior_4k.blend &mdash; Cycles OptiX (Frame 174 / 240)</strong><span id="j1-pct" style="font-family:var(--mono);">72%</span></div>
+        <div class="job-track"><div id="j1-bar" class="job-bar" style="width:72%;"></div></div>
+      </div>
+      <div class="job">
+        <div class="job-top"><strong>unreal_cinematic_seq04.umap &mdash; Lumen 60fps (EXR Pass)</strong><span id="j2-pct" style="font-family:var(--mono);">41%</span></div>
+        <div class="job-track"><div id="j2-bar" class="job-bar" style="width:41%;"></div></div>
+      </div>
+      <div class="job">
+        <div class="job-top"><strong>houdini_ocean_sim_v9.hip &mdash; OpenVDB Cache Export (14.2 GB)</strong><span id="j3-pct" style="font-family:var(--mono);">88%</span></div>
+        <div class="job-track"><div id="j3-bar" class="job-bar" style="width:88%;"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="deploy-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Sign in to RenderGrid</h3>
+      <p>Provisioning GPU pods and opening WebRTC workstation sessions requires a verified workspace account.</p>
+      <form id="d-form">
+        <input type="email" required placeholder="engineer@studio.io">
+        <input type="password" required placeholder="Password">
+        <div id="d-err" class="err"></div>
+        <div class="modal-foot">
+          <button id="d-close" class="btn" type="button">Cancel</button>
+          <button class="btn btn-hot" type="submit">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

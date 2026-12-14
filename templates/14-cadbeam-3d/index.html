@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadBeam &mdash; Cloud 3D CAD / BIM &amp; USDZ Scene Viewer</title>
+  <meta name="description" content="Browser-based streaming of large STEP, IFC, and USDZ 3D assemblies with section planes and collaborative markups.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="cb-bar">
+    <div class="cb-left">
+      <div class="cb-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>CadBeam</span>
+      </div>
+      <span class="cb-crumb">Turbine Housing Rev.14 <strong>/ Assembly_Main.step (1.84 GB)</strong></span>
+    </div>
+    <div class="cb-right">
+      <div class="cb-modes">
+        <button class="cb-mbtn active" data-mode="shaded" type="button">Shaded</button>
+        <button class="cb-mbtn" data-mode="wire" type="button">Wireframe</button>
+        <button class="cb-mbtn" data-mode="xray" type="button">X-Ray</button>
+      </div>
+      <button id="cb-dl" class="cb-btn cb-btn-red" type="button">Download STEP / glTF</button>
+    </div>
+  </header>
+
+  <div class="cb-layout">
+    <aside class="cb-tree">
+      <div class="cb-sec-title">Assembly Hierarchy (14.2M Polys)</div>
+      <div id="cb-parts" class="cb-parts"></div>
+
+      <div class="cb-sec-title" style="margin-top:18px;">Section Cut (Z-Axis)</div>
+      <input id="cb-cut" class="cb-range" type="range" min="0" max="100" value="100">
+      <div class="cb-cut-meta"><span>Plane Height</span><strong id="cb-cut-val">100%</strong></div>
+
+      <div class="cb-specs">
+        <div><span>Format</span><strong>STEP AP242 / USDZ</strong></div>
+        <div><span>Triangles</span><strong>14,218,400</strong></div>
+        <div><span>Stream Buffer</span><strong>1.84 GB (Draco)</strong></div>
+        <div><span>Coordinate</span><strong>Right-Handed Z-Up</strong></div>
+      </div>
+    </aside>
+
+    <main class="cb-viewport">
+      <canvas id="cb-cvs" width="960" height="640"></canvas>
+      <div class="cb-hint">Drag to orbit 3D assembly · Scroll or use presets</div>
+      <div class="cb-views">
+        <button class="cb-vbtn" data-view="iso" type="button">Isometric</button>
+        <button class="cb-vbtn" data-view="front" type="button">Front</button>
+        <button class="cb-vbtn" data-view="top" type="button">Top</button>
+        <button id="cb-spin" class="cb-vbtn active" type="button">Auto-Orbit</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="cb-modal" class="cb-modal-bg" role="dialog" aria-modal="true">
+    <div class="cb-modal">
+      <h3>Download CAD Assembly</h3>
+      <p>Full-precision STEP and USDZ exports (1.84 GB) require an engineering workspace license.</p>
+      <form id="cb-form">
+        <label for="cb-email">Engineering Email</label>
+        <input id="cb-email" type="email" required placeholder="cad-team@nordic-mech.example">
+        <div class="cb-modal-acts">
+          <button id="cb-close" class="cb-btn" type="button">Cancel</button>
+          <button class="cb-btn cb-btn-red" type="submit">Request Export</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="cb-toast" class="cb-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

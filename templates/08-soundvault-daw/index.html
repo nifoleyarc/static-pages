@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundVault &mdash; Lossless 24-bit Stem Delivery &amp; Mastering</title>
+  <meta name="description" content="Uncompressed 96kHz/24-bit WAV stem collaboration, real-time LUFS loudness metering, and studio master delivery.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sv-top">
+    <div class="sv-left">
+      <div class="sv-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>SoundVault</span>
+      </div>
+      <span class="sv-sep">/</span>
+      <span class="sv-proj">LP04 &mdash; <strong>Midnight Analog (96kHz Master)</strong></span>
+    </div>
+    <div class="sv-right">
+      <span class="sv-spec-pill">PCM 96kHz · 24-bit · 3.84 GB</span>
+      <button id="sv-dl-all" class="sv-btn sv-btn-gold" type="button">Download Stems ZIP</button>
+    </div>
+  </header>
+
+  <main class="sv-wrap">
+    <section class="sv-deck">
+      <div class="sv-deck-head">
+        <div class="sv-transport">
+          <button id="sv-play" class="sv-play-btn" type="button" aria-label="Play mix">▶</button>
+          <div>
+            <h1 id="sv-track-name">01_Midnight_Analog_Master_Rev4.wav</h1>
+            <p class="sv-sub">124 BPM · F Minor · EBU R128 Target -14.0 LUFS</p>
+          </div>
+        </div>
+        <div class="sv-meters">
+          <div class="sv-meter-box"><span>Integrated</span><strong id="sv-lufs">-13.8 LUFS</strong></div>
+          <div class="sv-meter-box"><span>True Peak</span><strong id="sv-peak">-1.1 dBTP</strong></div>
+          <div class="sv-meter-box"><span>Timecode</span><strong id="sv-time">01:12.4</strong></div>
+        </div>
+      </div>
+
+      <div class="sv-wave-box">
+        <canvas id="sv-wave" width="960" height="150"></canvas>
+      </div>
+
+      <div class="sv-deck-foot">
+        <div class="sv-ab">
+          <button class="sv-ab-btn active" data-mode="master" type="button">Mastered (Rev 4)</button>
+          <button class="sv-ab-btn" data-mode="pre" type="button">Pre-Master Mix</button>
+          <button class="sv-ab-btn" data-mode="atmos" type="button">Dolby Atmos ADM (2.1 GB)</button>
+        </div>
+        <div class="sv-format-row">
+          <span class="sv-hint">Lossless FLAC stream · Zero re-encoding</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-stems-card">
+      <div class="sv-stems-head">
+        <div>
+          <h2>Multitrack Stem Console</h2>
+          <p>Solo, mute, or balance individual 24-bit WAV stems before downloading the archive.</p>
+        </div>
+        <button id="sv-reset" class="sv-btn" type="button">Reset Mix</button>
+      </div>
+      <div id="sv-stems" class="sv-stems"></div>
+    </section>
+  </main>
+
+  <div id="sv-modal" class="sv-modal-bg" role="dialog" aria-modal="true">
+    <div class="sv-modal">
+      <h3>Studio Archive Access</h3>
+      <p>Multi-gigabyte 96kHz WAV bundles require a label or engineer passcode.</p>
+      <form id="sv-form">
+        <label for="sv-code">Session Passcode</label>
+        <input id="sv-code" type="password" required placeholder="Enter 8-character studio key">
+        <div class="sv-modal-acts">
+          <button id="sv-close" class="sv-btn" type="button">Close</button>
+          <button class="sv-btn sv-btn-gold" type="submit">Unlock Download</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="sv-toast" class="sv-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

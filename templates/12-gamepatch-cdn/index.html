@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GamePatch CDN &mdash; Delta Build Delivery &amp; Edge PoP Console</title>
+  <meta name="description" content="Chunked binary delta patching, Zstd depot manifests, and regional edge CDN telemetry for live game builds.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="gp-top">
+    <div class="gp-left">
+      <div class="gp-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>GamePatch CDN</span>
+      </div>
+      <div class="gp-chans" role="tablist">
+        <button class="gp-ch active" data-ch="prod" type="button">Production</button>
+        <button class="gp-ch" data-ch="beta" type="button">Public Beta</button>
+        <button class="gp-ch" data-ch="canary" type="button">Canary QA</button>
+      </div>
+    </div>
+    <div class="gp-right">
+      <button id="gp-purge" class="gp-btn" type="button">Purge Edge Cache</button>
+      <button id="gp-push" class="gp-btn gp-btn-lime" type="button">Promote Build</button>
+    </div>
+  </header>
+
+  <main class="gp-main">
+    <section class="gp-banner">
+      <div>
+        <span class="gp-tag" id="gp-chan-tag">CHANNEL · PRODUCTION</span>
+        <h1 id="gp-build-title">Depot #4418 — Patch v2.14.3-rc2</h1>
+        <p id="gp-build-sub">Manifest SHA256: <code>8b4e10c9a3f72d…91e4</code> · Chunk size 4 MB Zstd-12</p>
+      </div>
+      <div class="gp-diff-pills">
+        <div class="gp-dp"><span>Full Depot</span><strong id="gp-full">52.4 GB</strong></div>
+        <div class="gp-dp gp-dp-hi"><span>Delta Patch</span><strong id="gp-delta">3.18 GB</strong></div>
+        <div class="gp-dp"><span>Bandwidth Saved</span><strong id="gp-saved">93.9%</strong></div>
+      </div>
+    </section>
+
+    <div class="gp-grid">
+      <section class="gp-card">
+        <div class="gp-card-h">
+          <div>
+            <h2>Regional Edge PoP Distribution</h2>
+            <p>Live HTTP/3 QUIC and HTTP/2 chunk delivery across European &amp; global mirrors.</p>
+          </div>
+          <span class="gp-live">6 PoPs Online</span>
+        </div>
+        <div id="gp-pops" class="gp-pops"></div>
+      </section>
+
+      <aside class="gp-card gp-roll-card">
+        <div class="gp-card-h">
+          <div>
+            <h2>Staged Rollout Control</h2>
+            <p>Throttle launcher delta adoption to protect origin egress.</p>
+          </div>
+        </div>
+
+        <div class="gp-roll-box">
+          <div class="gp-roll-top"><span>Active Rollout Share</span><strong id="gp-roll-val">65%</strong></div>
+          <input id="gp-roll-slider" type="range" min="5" max="100" step="5" value="65">
+          <div class="gp-roll-meta">
+            <span>Est. Concurrent Patchers: <strong id="gp-conc">14,950</strong></span>
+            <span>Peak Egress: <strong id="gp-egress">118 Gbps</strong></span>
+          </div>
+        </div>
+
+        <div class="gp-chunks">
+          <h3>Updated Asset Chunks</h3>
+          <div class="gp-chunk-row"><span>pakchunk04_textures_4k.pak</span><strong>1.84 GB</strong></div>
+          <div class="gp-chunk-row"><span>pakchunk09_world_nordic.pak</span><strong>912 MB</strong></div>
+          <div class="gp-chunk-row"><span>pakchunk12_audio_wwise.pak</span><strong>346 MB</strong></div>
+          <div class="gp-chunk-row"><span>binaries_win64_shipping.exe</span><strong>84 MB</strong></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="gp-modal" class="gp-modal-bg" role="dialog" aria-modal="true">
+    <div class="gp-modal">
+      <h3>Release Manager Sign In</h3>
+      <p>Promoting manifests or purging global PoP caches requires a hardware 2FA release token.</p>
+      <form id="gp-form">
+        <label for="gp-op">Release Engineer ID</label>
+        <input id="gp-op" type="text" required placeholder="release-bot@studio.example">
+        <label for="gp-pin">2FA Passcode</label>
+        <input id="gp-pin" type="password" required placeholder="6-digit OTP">
+        <div class="gp-modal-acts">
+          <button id="gp-close" class="gp-btn" type="button">Cancel</button>
+          <button class="gp-btn gp-btn-lime" type="submit">Authorize</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="gp-toast" class="gp-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

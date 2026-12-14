@@ -1,0 +1,39 @@
+{
+  "id": "13-cctvgrid-nvr",
+  "category": "BusinessApplication",
+  "base_brand": "SentryNVR",
+  "brand_variants": [
+    "SentryNVR",
+    "WatchGrid",
+    "OpticVault",
+    "CamRelay",
+    "SiteGuard NVR",
+    "LensCloud",
+    "PerimeterBox",
+    "VigilStream"
+  ],
+  "title_templates": [
+    "{brand} — Cloud NVR & Multi-Site Camera Playback",
+    "{brand} — Enterprise RTSP/WebRTC Video Surveillance",
+    "{brand} — 24/7 H.265 Camera Archive & Motion Console",
+    "{brand} — Distributed Facility NVR & Clip Vault"
+  ],
+  "description_templates": [
+    "Continuous H.265 RTSP/WebRTC camera archiving, multi-site NVR grid playback, and encrypted motion clip export.",
+    "Centralized facility video monitoring with 30-day cloud retention, motion indexing, and signed MP4 downloads.",
+    "Low-latency multi-camera live grid engineered for logistics hubs, datacenters, and industrial campuses."
+  ],
+  "org_variants": [
+    "Logistics Hub A",
+    "Nordic Campus",
+    "Terminal East",
+    "Warehouse Block 4"
+  ],
+  "palettes": [
+    { "--accent": "#3B82F6", "--accent-hi": "#60A5FA", "icon_bg": "#181B20", "icon_fg": "#3B82F6" },
+    { "--accent": "#0EA5E9", "--accent-hi": "#38BDF8", "icon_bg": "#141A21", "icon_fg": "#0EA5E9" },
+    { "--accent": "#10B981", "--accent-hi": "#34D399", "icon_bg": "#131C19", "icon_fg": "#10B981" },
+    { "--accent": "#6366F1", "--accent-hi": "#818CF8", "icon_bg": "#161722", "icon_fg": "#6366F1" }
+  ],
+  "favicon_shape": "lens"
+}

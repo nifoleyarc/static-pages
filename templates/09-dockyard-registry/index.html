@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DockYard &mdash; Private OCI Container &amp; Helm Registry</title>
+  <meta name="description" content="High-throughput European OCI container registry, signed multi-arch Docker layers, and Helm chart mirror.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="dy-head">
+    <div class="dy-head-in">
+      <div class="dy-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>DockYard</span>
+        <span class="dy-ver">OCI v1.1</span>
+      </div>
+      <div class="dy-search-wrap">
+        <input id="dy-search" type="search" placeholder="Filter repositories, tags, or SHA256 digests...">
+      </div>
+      <button id="dy-login" class="dy-btn dy-btn-pri" type="button">CLI Token</button>
+    </div>
+  </header>
+
+  <main class="dy-main">
+    <section class="dy-stats">
+      <div class="dy-stat"><span>Stored Blobs</span><strong>14.8 TB</strong><small>Deduplicated zstd layers</small></div>
+      <div class="dy-stat"><span>Pull Bandwidth (24h)</span><strong>4.21 TB</strong><small>128,440 manifest pulls</small></div>
+      <div class="dy-stat"><span>Cosign Verified</span><strong>98.4%</strong><small>SLSA Level 3 provenance</small></div>
+      <div class="dy-stat"><span>Mirror Region</span><strong>eu-west-2</strong><small>HTTP/2 Range + Blob Cache</small></div>
+    </section>
+
+    <section class="dy-toolbar">
+      <div class="dy-chips" id="dy-chips">
+        <button class="dy-chip active" data-filter="all" type="button">All Artifacts</button>
+        <button class="dy-chip" data-filter="gpu" type="button">CUDA / ML Base</button>
+        <button class="dy-chip" data-filter="runtime" type="button">Runtimes</button>
+        <button class="dy-chip" data-filter="helm" type="button">Helm Charts</button>
+      </div>
+      <span id="dy-count" class="dy-count">6 repositories</span>
+    </section>
+
+    <div class="dy-layout">
+      <section class="dy-list-card">
+        <div id="dy-repo-list" class="dy-repo-list"></div>
+      </section>
+
+      <aside class="dy-inspector">
+        <div class="dy-ins-head">
+          <span class="dy-tag-badge" id="dy-ins-type">OCI IMAGE</span>
+          <h2 id="dy-ins-name">platform/cuda-pytorch</h2>
+          <p id="dy-ins-desc">Multi-arch PyTorch 2.6 + CUDA 12.6 runtime image with cuDNN 9.</p>
+        </div>
+
+        <div class="dy-pull-box">
+          <span class="dy-lbl">Pull Command</span>
+          <div class="dy-cmd-row">
+            <code id="dy-cmd">docker pull registry.local/platform/cuda-pytorch:2.6.0-cu126</code>
+            <button id="dy-copy-cmd" class="dy-mini" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="dy-meta-grid">
+          <div><span>Compressed</span><strong id="dy-ins-size">6.84 GB</strong></div>
+          <div><span>Architectures</span><strong id="dy-ins-arch">amd64, arm64</strong></div>
+          <div><span>Digest</span><strong id="dy-ins-sha" class="dy-mono">sha256:9f2a…7e1c</strong></div>
+          <div><span>Scan Status</span><strong class="dy-clean">0 Critical</strong></div>
+        </div>
+
+        <div class="dy-layers">
+          <span class="dy-lbl">Top Blob Layers</span>
+          <div id="dy-layer-rows" class="dy-layer-rows"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="dy-modal" class="dy-modal-bg" role="dialog" aria-modal="true">
+    <div class="dy-modal">
+      <h3>Registry CLI Authentication</h3>
+      <p>Sign in with your organization account to issue a scoped read/write Docker credential.</p>
+      <form id="dy-form">
+        <label for="dy-user">Username or Service Account</label>
+        <input id="dy-user" type="text" required placeholder="ci-runner@company.example">
+        <label for="dy-pass">Password</label>
+        <input id="dy-pass" type="password" required placeholder="••••••••••••">
+        <div class="dy-modal-acts">
+          <button id="dy-close" class="dy-btn" type="button">Cancel</button>
+          <button class="dy-btn dy-btn-pri" type="submit">Generate Token</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="dy-toast" class="dy-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

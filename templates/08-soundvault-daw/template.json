@@ -1,0 +1,39 @@
+{
+  "id": "08-soundvault-daw",
+  "category": "MultimediaApplication",
+  "base_brand": "SoundVault",
+  "brand_variants": [
+    "SoundVault",
+    "StemRelay",
+    "WaveDesk",
+    "MasterTape",
+    "AudioCrate",
+    "MixHarbor",
+    "ToneVault",
+    "SonicBay"
+  ],
+  "title_templates": [
+    "{brand} — Lossless 24-bit Stem Delivery & Mastering",
+    "{brand} — Studio Multitrack Review & WAV Archive",
+    "{brand} — High-Resolution 96kHz Audio Handoff Hub",
+    "{brand} — Dolby Atmos & Lossless Mix Delivery Console"
+  ],
+  "description_templates": [
+    "Uncompressed 96kHz/24-bit WAV stem collaboration, real-time LUFS loudness metering, and studio master delivery.",
+    "Zero-reencoding FLAC streaming and multi-gigabyte stem bundle delivery for mixing and mastering studios.",
+    "Private studio review deck with A/B reference switching, stem soloing, and protected archive downloads."
+  ],
+  "org_variants": [
+    "LP04 — Midnight Analog",
+    "EP09 — Nordic Sessions",
+    "OST — Studio Master",
+    "Album — Tape Transfers"
+  ],
+  "palettes": [
+    { "--accent": "#D97706", "--accent-hi": "#F59E0B", "icon_bg": "#1C1916", "icon_fg": "#F59E0B" },
+    { "--accent": "#EA580C", "--accent-hi": "#FB923C", "icon_bg": "#1B1614", "icon_fg": "#FB923C" },
+    { "--accent": "#10B981", "--accent-hi": "#34D399", "icon_bg": "#131917", "icon_fg": "#34D399" },
+    { "--accent": "#E11D48", "--accent-hi": "#FB7185", "icon_bg": "#1C1417", "icon_fg": "#FB7185" }
+  ],
+  "favicon_shape": "bars"
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PodStudio &mdash; Multi-Track 4K Podcast Recording &amp; Delivery</title>
+  <meta name="description" content="Separate local-quality 4K video and uncompressed 48kHz WAV tracks with cloud mastering and multicam export.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="ps-top">
+    <div class="ps-left">
+      <div class="ps-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>PodStudio</span>
+      </div>
+      <span class="ps-ep">EP 142 &mdash; <strong>Distributed Systems at Scale</strong> (58m 14s)</span>
+    </div>
+    <div class="ps-right">
+      <span class="ps-sync">● All 3 Tracks Synced (14.6 GB)</span>
+      <button id="ps-export" class="ps-btn ps-btn-accent" type="button">Export 4K Master</button>
+    </div>
+  </header>
+
+  <main class="ps-shell">
+    <section class="ps-stage">
+      <div class="ps-cams">
+        <div class="ps-cam active" data-cam="host">
+          <div class="ps-cam-badge">CAM A · HOST · 4K 30fps</div>
+          <div class="ps-avatar">MK</div>
+          <div class="ps-vu"><div id="vu-0" class="ps-vu-fill"></div></div>
+          <span class="ps-cam-foot">M. Korhonen · Shure SM7B · 48kHz WAV</span>
+        </div>
+        <div class="ps-cam" data-cam="guest">
+          <div class="ps-cam-badge">CAM B · GUEST · 4K 30fps</div>
+          <div class="ps-avatar ps-av-2">AL</div>
+          <div class="ps-vu"><div id="vu-1" class="ps-vu-fill"></div></div>
+          <span class="ps-cam-foot">A. Lindholm · Earthworks · 48kHz WAV</span>
+        </div>
+      </div>
+
+      <aside class="ps-controls">
+        <h2>Mastering Chain</h2>
+        <div class="ps-toggles" id="ps-toggles">
+          <label class="ps-tog"><span>Voice Isolation &amp; Denoise</span><input type="checkbox" checked></label>
+          <label class="ps-tog"><span>Auto-Level (-16 LUFS Stereo)</span><input type="checkbox" checked></label>
+          <label class="ps-tog"><span>Smart Multicam Speaker Switch</span><input type="checkbox" checked></label>
+          <label class="ps-tog"><span>Remove Long Silences (&gt;1.2s)</span><input type="checkbox"></label>
+        </div>
+
+        <h2 style="margin-top:16px;">Episode Chapters</h2>
+        <div class="ps-chapters">
+          <button class="ps-ch active" data-pct="12" type="button"><span>00:07:02</span> Intro &amp; Architecture</button>
+          <button class="ps-ch" data-pct="38" type="button"><span>00:22:10</span> Edge Caching Tradeoffs</button>
+          <button class="ps-ch" data-pct="69" type="button"><span>00:40:18</span> Incident Postmortem</button>
+          <button class="ps-ch" data-pct="88" type="button"><span>00:51:12</span> Listener Q&amp;A</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="ps-tl-card">
+      <div class="ps-tl-bar">
+        <div class="ps-tl-left">
+          <button id="ps-play" class="ps-play" type="button">▶ Play</button>
+          <span id="ps-tc" class="ps-tc">00:07:02 / 00:58:14</span>
+        </div>
+        <div class="ps-fmt-pills">
+          <span class="ps-fp">Host: 6.4 GB MP4</span>
+          <span class="ps-fp">Guest: 6.8 GB MP4</span>
+          <span class="ps-fp">Mix: 1.4 GB WAV</span>
+        </div>
+      </div>
+
+      <div id="ps-tracks" class="ps-tracks">
+        <div class="ps-track"><span class="ps-tname">Host 4K + Audio</span><div class="ps-clip ps-c1"></div></div>
+        <div class="ps-track"><span class="ps-tname">Guest 4K + Audio</span><div class="ps-clip ps-c2"></div></div>
+        <div class="ps-track"><span class="ps-tname">Intro / Music Bed</span><div class="ps-clip ps-c3"></div></div>
+        <div id="ps-head" class="ps-playhead" style="left:12%;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ps-modal" class="ps-modal-bg" role="dialog" aria-modal="true">
+    <div class="ps-modal">
+      <h3>Render &amp; Export Episode</h3>
+      <p>Cloud 4K ProRes rendering and separate lossless track exports require a producer login.</p>
+      <form id="ps-form">
+        <label for="ps-mail">Producer Email</label>
+        <input id="ps-mail" type="email" required placeholder="producer@podcast-net.example">
+        <div class="ps-modal-acts">
+          <button id="ps-close" class="ps-btn" type="button">Cancel</button>
+          <button class="ps-btn ps-btn-accent" type="submit">Start Cloud Render</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="ps-toast" class="ps-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

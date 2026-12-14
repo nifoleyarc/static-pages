@@ -1,0 +1,41 @@
+{
+  "id": "01-reelroom-video",
+  "category": "MultimediaApplication",
+  "base_brand": "Reelroom",
+  "brand_variants": [
+    "Reelroom",
+    "FrameVault",
+    "CutRelay",
+    "CineDeck",
+    "MasterFlow",
+    "PostStream",
+    "LumaCut",
+    "DailiesHub"
+  ],
+  "title_templates": [
+    "{brand} — 4K Video Review & Master Delivery",
+    "{brand} — Post-Production Dailies & ProRes Hub",
+    "{brand} — Collaborative 4K Screening & Asset Delivery",
+    "{brand} — Studio Review Workspace & Master Transfers"
+  ],
+  "description_templates": [
+    "Collaborative 4K ProRes video review, timecoded notes, and high-speed master delivery for post-production teams.",
+    "Frame-accurate dailies review, HDR proxy streaming, and multi-gigabyte master file handoff for film studios.",
+    "Secure screening room for ARRIRAW, ProRes 422 HQ, and broadcast mixes with timecoded editorial feedback."
+  ],
+  "org_variants": [
+    "Nordic Films",
+    "Solstice Post",
+    "KinoHaus Studio",
+    "Vanguard Pictures",
+    "Baltic Frame",
+    "Fjord Media"
+  ],
+  "palettes": [
+    { "--accent": "#7C5CFF", "--accent-hi": "#9378FF", "icon_bg": "#15171E", "icon_fg": "#7C5CFF" },
+    { "--accent": "#6366F1", "--accent-hi": "#818CF8", "icon_bg": "#111422", "icon_fg": "#6366F1" },
+    { "--accent": "#EC4899", "--accent-hi": "#F472B6", "icon_bg": "#1A121C", "icon_fg": "#EC4899" },
+    { "--accent": "#0EA5E9", "--accent-hi": "#38BDF8", "icon_bg": "#0F1722", "icon_fg": "#0EA5E9" }
+  ],
+  "favicon_shape": "play"
+}

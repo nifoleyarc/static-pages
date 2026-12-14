@@ -1,0 +1,39 @@
+{
+  "id": "07-streamforge-live",
+  "category": "MultimediaApplication",
+  "base_brand": "StreamForge",
+  "brand_variants": [
+    "StreamForge",
+    "IngestPulse",
+    "MuxRelay",
+    "LiveGrid",
+    "TranscodeIO",
+    "SignalCast",
+    "BroadEdge",
+    "BitrateFlow"
+  ],
+  "title_templates": [
+    "{brand} — Live RTMP/SRT Ingest & LL-HLS Transcoding",
+    "{brand} — Low-Latency Broadcast Ingest & ABR Console",
+    "{brand} — Global Edge Video Transcoder & Telemetry",
+    "{brand} — Live Contribution Pipeline & HLS Delivery"
+  ],
+  "description_templates": [
+    "Sub-second live video ingest, multi-bitrate adaptive HLS/DASH transcoding, and global edge playback telemetry.",
+    "Broadcast-grade SRT, RTMPS, and WebRTC WHIP ingest with hardware 4K HDR transcoding ladders.",
+    "Real-time stream health monitoring, CMAF low-latency packaging, and multi-terabyte edge video delivery."
+  ],
+  "org_variants": [
+    "EU-BROADCAST-02",
+    "NORDIC-INGEST-01",
+    "CENTRAL-EDGE-04",
+    "WEST-MUX-03"
+  ],
+  "palettes": [
+    { "--accent": "#06B6D4", "--accent-hi": "#22D3EE", "icon_bg": "#10141D", "icon_fg": "#06B6D4" },
+    { "--accent": "#10B981", "--accent-hi": "#34D399", "icon_bg": "#0D1716", "icon_fg": "#10B981" },
+    { "--accent": "#3B82F6", "--accent-hi": "#60A5FA", "icon_bg": "#0E1422", "icon_fg": "#3B82F6" },
+    { "--accent": "#F59E0B", "--accent-hi": "#FBBF24", "icon_bg": "#17140D", "icon_fg": "#F59E0B" }
+  ],
+  "favicon_shape": "wave"
+}

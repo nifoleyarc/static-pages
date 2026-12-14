@@ -1,0 +1,40 @@
+{
+  "id": "02-silodrive-cloud",
+  "category": "BusinessApplication",
+  "base_brand": "SiloDrive",
+  "brand_variants": [
+    "SiloDrive",
+    "VaultBox",
+    "RelayDisk",
+    "NordDrive",
+    "CrateSync",
+    "DropVault",
+    "ParcelCloud",
+    "FileHarbor"
+  ],
+  "title_templates": [
+    "{brand} — Team Cloud Storage & Large File Transfers",
+    "{brand} — Encrypted Workspace Drive & Bulk Delivery",
+    "{brand} — High-Speed European File Vault & Sharing",
+    "{brand} — Multi-Gigabyte Team Drive & Asset Sync"
+  ],
+  "description_templates": [
+    "Encrypted European cloud drive for large creative archives, project folders, and high-speed file transfers up to 50 GB.",
+    "Private team file storage and resumable multi-part transfers for engineering and media teams.",
+    "Zero-throttle cloud drive with AES-256 encryption, link expiry controls, and shared workspace vaults."
+  ],
+  "org_variants": [
+    "EU-North Vault",
+    "EU-Central Vault",
+    "Nordic Cluster",
+    "Alpine Storage",
+    "Hansa Cloud"
+  ],
+  "palettes": [
+    { "--accent": "#2563EB", "--accent-hi": "#1D4ED8", "--accent-soft": "#EFF6FF", "icon_bg": "#2563EB", "icon_fg": "#FFFFFF" },
+    { "--accent": "#0284C7", "--accent-hi": "#0369A1", "--accent-soft": "#F0F9FF", "icon_bg": "#0284C7", "icon_fg": "#FFFFFF" },
+    { "--accent": "#4F46E5", "--accent-hi": "#4338CA", "--accent-soft": "#EEF2FF", "icon_bg": "#4F46E5", "icon_fg": "#FFFFFF" },
+    { "--accent": "#0D9488", "--accent-hi": "#0F766E", "--accent-soft": "#F0FDFA", "icon_bg": "#0D9488", "icon_fg": "#FFFFFF" }
+  ],
+  "favicon_shape": "stack"
+}

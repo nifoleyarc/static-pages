@@ -1,0 +1,39 @@
+{
+  "id": "06-synccast-meet",
+  "category": "CommunicationApplication",
+  "base_brand": "SyncCast",
+  "brand_variants": [
+    "SyncCast",
+    "RoomBridge",
+    "StageMeet",
+    "ClearCall",
+    "HuddleWave",
+    "BeamRoom",
+    "CastDesk",
+    "RelayMeet"
+  ],
+  "title_templates": [
+    "{brand} — HD Video Rooms & Team Recordings",
+    "{brand} — Encrypted WebRTC Meetings & Cloud Clips",
+    "{brand} — Low-Latency Video Conferencing & Screen Capture",
+    "{brand} — Distributed Team Rooms & Recording Archive"
+  ],
+  "description_templates": [
+    "End-to-end encrypted HD video meetings, screen sharing, and instant cloud recording library for distributed teams.",
+    "Browser-native 1080p60 WebRTC rooms with automatic multi-track recording and instant workspace archive.",
+    "Private video collaboration hub engineered for engineering standups, design reviews, and async recordings."
+  ],
+  "org_variants": [
+    "Europe SFU",
+    "Nordic SFU",
+    "Central Mesh",
+    "Frankfurt Relay"
+  ],
+  "palettes": [
+    { "--accent": "#4338CA", "--accent-hi": "#3730A3", "--accent-soft": "#EEF2FF", "icon_bg": "#4338CA", "icon_fg": "#FFFFFF" },
+    { "--accent": "#0F766E", "--accent-hi": "#115E59", "--accent-soft": "#F0FDFA", "icon_bg": "#0F766E", "icon_fg": "#FFFFFF" },
+    { "--accent": "#7C3AED", "--accent-hi": "#6D28D9", "--accent-soft": "#F5F3FF", "icon_bg": "#7C3AED", "icon_fg": "#FFFFFF" },
+    { "--accent": "#2563EB", "--accent-hi": "#1D4ED8", "--accent-soft": "#EFF6FF", "icon_bg": "#2563EB", "icon_fg": "#FFFFFF" }
+  ],
+  "favicon_shape": "cam"
+}

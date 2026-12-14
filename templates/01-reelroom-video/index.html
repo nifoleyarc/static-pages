@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reelroom &mdash; 4K Video Review &amp; Master Delivery</title>
+  <meta name="description" content="Collaborative 4K ProRes video review, timecoded notes, and high-speed master delivery for post-production teams.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="left-bar">
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>Reelroom</span>
+      </div>
+      <span class="crumb">Nordic Films / <strong>Winter Campaign 2026</strong></span>
+      <div class="version-pills">
+        <button class="vpill" type="button">v1</button>
+        <button class="vpill" type="button">v2</button>
+        <button class="vpill active" type="button">v3 Final</button>
+      </div>
+    </div>
+    <div class="right-bar">
+      <button id="share-btn" class="btn" type="button">Share Review</button>
+      <button id="dl-btn" class="btn btn-primary" type="button">Download Master (18.4 GB)</button>
+      <button id="signin-btn" class="btn" type="button">Sign in</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="reel-list">
+      <div class="panel-label"><span>Project Reels</span><span>67.0 GB</span></div>
+      <button class="asset-card active" data-id="shot1" type="button">
+        <div class="thumb" style="background:linear-gradient(135deg,#3B2978,#141624);"><span class="thumb-dur">01:28</span></div>
+        <div class="asset-title">01_Main_Campaign_Cut_v3.mov</div>
+        <div class="asset-meta"><span>ProRes 422 HQ</span><span>18.4 GB</span></div>
+      </button>
+      <button class="asset-card" data-id="shot2" type="button">
+        <div class="thumb" style="background:linear-gradient(135deg,#1D4463,#101722);"><span class="thumb-dur">02:04</span></div>
+        <div class="asset-title">02_Studio_B_Roll_4K_RAW.mov</div>
+        <div class="asset-meta"><span>ARRIRAW</span><span>42.1 GB</span></div>
+      </button>
+      <button class="asset-card" data-id="shot3" type="button">
+        <div class="thumb" style="background:linear-gradient(135deg,#5C214A,#17121E);"><span class="thumb-dur">00:46</span></div>
+        <div class="asset-title">03_Product_Macro_Grade.mp4</div>
+        <div class="asset-meta"><span>H.265 10-bit</span><span>4.6 GB</span></div>
+      </button>
+      <button class="asset-card" data-id="shot4" type="button">
+        <div class="thumb" style="background:linear-gradient(135deg,#175B51,#0E1719);"><span class="thumb-dur">01:28</span></div>
+        <div class="asset-title">04_Broadcast_Master_Mix.wav</div>
+        <div class="asset-meta"><span>5.1 PCM</span><span>1.9 GB</span></div>
+      </button>
+    </aside>
+
+    <main class="stage">
+      <div class="player-shell">
+        <div id="viewport" class="viewport">
+          <div class="cinema-grid"></div>
+          <div class="hud-top">
+            <span id="hud-title" class="hud-pill">01_Main_Campaign_Cut_v3.mov</span>
+            <span class="hud-pill">REC.709 &middot; 10-BIT PROXY</span>
+          </div>
+          <button id="center-play" class="center-play" type="button" aria-label="Play preview">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>
+          </button>
+          <div id="wave-bars" class="wave-bars"></div>
+        </div>
+
+        <div class="controls">
+          <div id="tl-wrap" class="timeline-wrap">
+            <div id="tl-track" class="timeline-track">
+              <div id="tl-fill" class="timeline-fill"></div>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-left">
+              <button id="play-btn" class="btn" type="button">Play</button>
+              <div class="tc"><strong id="tc-now">00:00:21:00</strong> / <span id="tc-total">00:01:28:00</span></div>
+            </div>
+            <div class="ctrl-right">
+              <select id="quality" class="q-select" aria-label="Playback quality">
+                <option value="4K HDR (85 Mbps)">4K HDR (85 Mbps)</option>
+                <option value="1080p Proxy (18 Mbps)" selected>1080p Proxy (18 Mbps)</option>
+                <option value="720p Low-Latency">720p Low-Latency</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-strip">
+        <div class="spec"><span>Codec</span><strong id="sp-codec">ProRes 422 HQ</strong></div>
+        <div class="spec"><span>Resolution</span><strong id="sp-res">3840x2160 / 24fps</strong></div>
+        <div class="spec"><span>Master Size</span><strong id="sp-size">18.4 GB</strong></div>
+        <div class="spec"><span>Bitrate</span><strong id="sp-bit">742 Mbps</strong></div>
+      </div>
+    </main>
+
+    <aside class="comments">
+      <div class="comments-head">
+        <h2 id="note-count">Notes (3)</h2>
+        <span class="status-badge">In Review</span>
+      </div>
+      <div id="notes-body" class="comments-body"></div>
+      <form id="comment-form" class="comment-box">
+        <input id="comment-input" type="text" placeholder="Add frame note at current timecode...">
+        <button class="btn btn-primary" type="submit">Post</button>
+      </form>
+    </aside>
+  </div>
+
+  <div id="auth-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modal-title">Team Sign In</h3>
+      <p class="sub">Direct ProRes downloads and project uploads require an authorized studio account.</p>
+      <form id="auth-form">
+        <label for="m-email">Studio Email</label>
+        <input id="m-email" type="email" required placeholder="editor@studio.eu">
+        <label for="m-pass">Password</label>
+        <input id="m-pass" type="password" required placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+        <div id="modal-err" class="err"></div>
+        <div class="modal-actions">
+          <button id="modal-close" class="btn" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Authenticate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

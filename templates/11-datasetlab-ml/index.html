@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DatasetLab &mdash; ML Checkpoints, Parquet Corpora &amp; Safetensors</title>
+  <meta name="description" content="High-speed European mirror for sharded safetensors weights, Apache Parquet training corpora, and LoRA adapters.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="dl-nav">
+    <div class="dl-nav-in">
+      <div class="dl-brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>DatasetLab</span>
+      </div>
+      <div class="dl-tabs">
+        <button class="dl-tab active" data-kind="all" type="button">All Repos</button>
+        <button class="dl-tab" data-kind="model" type="button">Checkpoints</button>
+        <button class="dl-tab" data-kind="dataset" type="button">Parquet Datasets</button>
+      </div>
+      <input id="dl-q" class="dl-search" type="search" placeholder="Search models, LoRAs, Parquet shards...">
+      <button id="dl-token-btn" class="dl-btn dl-btn-dark" type="button">Access Token</button>
+    </div>
+  </header>
+
+  <main class="dl-wrap">
+    <section class="dl-hero">
+      <div>
+        <h1>Open Weights &amp; Sharded Corpus Mirror</h1>
+        <p>Resumable HTTP/2 byte-range delivery for <code>.safetensors</code> checkpoints and partitioned Parquet datasets across EU research clusters.</p>
+      </div>
+      <div class="dl-hero-metrics">
+        <div><span>Total Indexed</span><strong>412 TB</strong></div>
+        <div><span>Egress Rate</span><strong>18.4 Gbps</strong></div>
+      </div>
+    </section>
+
+    <div class="dl-grid">
+      <section class="dl-cards" id="dl-cards"></section>
+
+      <aside class="dl-panel">
+        <div class="dl-panel-top">
+          <span id="dl-kind-tag" class="dl-badge">CHECKPOINT</span>
+          <h2 id="dl-sel-name">nordic-ai/mistral-24b-instruct-bf16</h2>
+          <p id="dl-sel-desc">BF16 sharded transformer weights with GQA and 128k context window.</p>
+        </div>
+
+        <div class="dl-snippets">
+          <div class="dl-snip-tabs">
+            <button class="dl-stab active" data-fmt="cli" type="button">CLI</button>
+            <button class="dl-stab" data-fmt="py" type="button">Python</button>
+            <button class="dl-stab" data-fmt="curl" type="button">cURL</button>
+          </div>
+          <pre><code id="dl-code"></code></pre>
+          <button id="dl-copy" class="dl-btn" type="button">Copy Snippet</button>
+        </div>
+
+        <div class="dl-shards">
+          <div class="dl-shards-head">
+            <span>Weight / Data Shards</span>
+            <strong id="dl-total-sz">48.2 GB</strong>
+          </div>
+          <div id="dl-shard-list" class="dl-shard-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="dl-modal" class="dl-modal-bg" role="dialog" aria-modal="true">
+    <div class="dl-modal">
+      <h3>Researcher Read Token</h3>
+      <p>Gated weights and high-concurrency shard pulls require an authenticated organization token.</p>
+      <form id="dl-form">
+        <label for="dl-mail">Institutional Email</label>
+        <input id="dl-mail" type="email" required placeholder="ml-team@lab.example">
+        <div class="dl-modal-acts">
+          <button id="dl-close" class="dl-btn" type="button">Cancel</button>
+          <button class="dl-btn dl-btn-dark" type="submit">Request Token</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="dl-toast" class="dl-toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

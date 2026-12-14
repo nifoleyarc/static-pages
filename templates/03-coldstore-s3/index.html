@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coldstore B2 &mdash; S3 Object Storage &amp; Automated Backups</title>
+  <meta name="description" content="S3-compatible European object storage for incremental database backups, Borg/Restic snapshots, and zero-egress replication.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav-rail">
+      <div>
+        <div class="brand">
+          <img src="assets/favicon.svg" alt="">
+          <span>Coldstore B2</span>
+        </div>
+        <button class="rail-btn active" data-tab="buckets" type="button">Buckets &amp; Traffic</button>
+        <button class="rail-btn" data-tab="snapshots" type="button">Backup Snapshots</button>
+        <button class="rail-btn" data-tab="calc" type="button">Pricing Calculator</button>
+      </div>
+      <div class="region-pill">
+        <strong>eu-central-2</strong>
+        S3 API v4 &middot; 99.999999999% durability
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="head">
+        <div>
+          <h1>Object Storage Console</h1>
+          <p>Continuous encrypted ingestion for Restic, BorgBackup, and PostgreSQL WAL archiving.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn open-modal" type="button">Create S3 Key</button>
+          <button class="btn btn-teal open-modal" type="button">+ New Bucket</button>
+        </div>
+      </div>
+
+      <section id="tab-buckets" class="tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi"><span>Total Stored</span><strong>11.64 TB</strong><small>+412 GB this week</small></div>
+          <div class="kpi"><span>30d Throughput</span><strong>28.9 TB</strong><small>Ingress 19.4 / Egress 9.5 TB</small></div>
+          <div class="kpi"><span>Active Objects</span><strong>4,812,490</strong><small>Object Lock enabled</small></div>
+          <div class="kpi"><span>Replication</span><strong>Healthy</strong><small>3x erasure coding</small></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Bandwidth Throughput (Ingress + Egress)</h2>
+            <div class="seg">
+              <button class="active" data-range="24h" type="button">24h</button>
+              <button data-range="7d" type="button">7d</button>
+              <button data-range="30d" type="button">30d</button>
+            </div>
+          </div>
+          <div id="chart-box" class="chart-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Active Buckets</h2></div>
+          <table>
+            <thead>
+              <tr><th>Bucket Name</th><th>Size</th><th>Objects</th><th>Retention</th><th>Endpoint</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>prod-pg-wal-eu</strong></td>
+                <td>3.42 TB</td>
+                <td>1,240,118</td>
+                <td><span class="badge-ok">30d Lock</span></td>
+                <td><button class="btn copy-ep" data-val="s3.eu-central.coldstore.io/prod-pg-wal-eu" type="button" style="padding:4px 9px;font-size:12px;">Copy S3 URI</button></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>media-origin-masters</strong></td>
+                <td>5.88 TB</td>
+                <td>842,901</td>
+                <td><span class="badge-ok">Versioning</span></td>
+                <td><button class="btn copy-ep" data-val="s3.eu-central.coldstore.io/media-origin-masters" type="button" style="padding:4px 9px;font-size:12px;">Copy S3 URI</button></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>restic-fleet-snapshots</strong></td>
+                <td>1.94 TB</td>
+                <td>2,510,440</td>
+                <td><span class="badge-ok">90d Lock</span></td>
+                <td><button class="btn copy-ep" data-val="s3.eu-central.coldstore.io/restic-fleet-snapshots" type="button" style="padding:4px 9px;font-size:12px;">Copy S3 URI</button></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>ci-artifacts-cache</strong></td>
+                <td>410 GB</td>
+                <td>219,031</td>
+                <td><span class="badge-ok">14d Lifecycle</span></td>
+                <td><button class="btn copy-ep" data-val="s3.eu-central.coldstore.io/ci-artifacts-cache" type="button" style="padding:4px 9px;font-size:12px;">Copy S3 URI</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-snapshots" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-head"><h2>Recent Incremental Snapshots</h2></div>
+          <table>
+            <thead>
+              <tr><th>Snapshot ID</th><th>Source Host</th><th>Delta Transferred</th><th>Duration</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">snap_9f84a21c</td><td>db-primary-01.internal</td><td>48.2 GB</td><td>04m 18s</td><td><span class="badge-ok">Verified</span></td></tr>
+              <tr><td class="mono">snap_9f84a10b</td><td>render-nas-02.internal</td><td>214.6 GB</td><td>16m 42s</td><td><span class="badge-ok">Verified</span></td></tr>
+              <tr><td class="mono">snap_9f83f94e</td><td>git-runner-eu.internal</td><td>19.8 GB</td><td>01m 54s</td><td><span class="badge-ok">Verified</span></td></tr>
+              <tr><td class="mono">snap_9f83d42a</td><td>db-replica-02.internal</td><td>44.9 GB</td><td>03m 59s</td><td><span class="badge-ok">Verified</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-calc" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-head"><h2>Monthly Storage &amp; Egress Estimator</h2></div>
+          <div class="calc-grid">
+            <div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Stored Volume</span><span id="val-tb">10 TB</span></div>
+                <input id="sl-tb" type="range" min="1" max="100" value="10">
+              </div>
+              <div class="slider-row">
+                <div class="slider-top"><span>Monthly Egress Traffic</span><span id="val-eg">25 TB</span></div>
+                <input id="sl-eg" type="range" min="0" max="200" value="25">
+              </div>
+              <p style="font-size:13px;color:var(--muted);">Includes free ingress and free egress up to 3&times; average monthly stored volume.</p>
+            </div>
+            <div class="price-box">
+              <span>Estimated Monthly Total</span>
+              <div id="p-total" class="price-big">$55.00/mo</div>
+              <div class="price-line"><span>Object storage ($5.50/TB)</span><strong id="p-stor">$55.00</strong></div>
+              <div class="price-line"><span>Billable egress</span><strong id="p-eg">$0.00</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="key-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Workspace Authentication</h3>
+      <p>Creating buckets or issuing S3 access credentials requires organization owner sign-in.</p>
+      <form id="key-form">
+        <label for="k-email">Admin Email</label>
+        <input id="k-email" type="email" required placeholder="ops@company.eu">
+        <label for="k-code">Authenticator Code</label>
+        <input id="k-code" type="text" required placeholder="6-digit TOTP">
+        <div id="key-err" class="err"></div>
+        <div class="modal-foot">
+          <button id="key-close" class="btn" type="button">Cancel</button>
+          <button class="btn btn-teal" type="submit">Verify</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

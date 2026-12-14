@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModBay &mdash; Game Mods, Maps &amp; 8K Asset Hub</title>
+  <meta name="description" content="Fast European mirrors for community mods, open-world maps, shaders, and high-resolution game engine asset packs.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="">
+        <span>ModBay</span>
+      </div>
+      <input id="mod-search" class="top-search" type="search" placeholder="Search shaders, maps, 8K textures, audio packs...">
+      <button id="upload-mod" class="btn-top" type="button">Publish Pack</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <aside class="filters">
+      <div class="f-title">Categories</div>
+      <button class="cat-btn active" data-cat="all" type="button"><span>All Packages</span><span>6</span></button>
+      <button class="cat-btn" data-cat="textures" type="button"><span>8K Textures</span><span>1</span></button>
+      <button class="cat-btn" data-cat="shaders" type="button"><span>Shaders</span><span>2</span></button>
+      <button class="cat-btn" data-cat="maps" type="button"><span>Maps &amp; Kitbash</span><span>2</span></button>
+      <button class="cat-btn" data-cat="overhauls" type="button"><span>Audio Overhauls</span><span>1</span></button>
+
+      <div class="f-title">Mirror Network</div>
+      <p style="font-size:12px;color:var(--muted);">EU-North &amp; EU-Central mirrors active. Multi-gigabyte packages served with resumable HTTP range downloads.</p>
+    </aside>
+
+    <main>
+      <div class="toolbar">
+        <div>
+          <h1>Featured Asset Packages</h1>
+          <span id="mod-count" style="font-size:12px;color:var(--muted);">Showing 6 packages</span>
+        </div>
+        <select id="mod-sort" aria-label="Sort packages">
+          <option value="dls">Most Downloaded</option>
+          <option value="name">Alphabetical (A&ndash;Z)</option>
+        </select>
+      </div>
+      <div id="mod-grid" class="grid"></div>
+    </main>
+  </div>
+
+  <div id="mod-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="mm-title"></h3>
+      <p id="mm-desc"></p>
+      <div id="mm-files"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+        <button id="mm-close" class="btn" style="flex:0 0 auto;padding:8px 16px;" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

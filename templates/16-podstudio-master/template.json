@@ -1,0 +1,39 @@
+{
+  "id": "16-podstudio-master",
+  "category": "MultimediaApplication",
+  "base_brand": "PodStudio",
+  "brand_variants": [
+    "PodStudio",
+    "CastBooth",
+    "TrackDeck",
+    "VoiceRelay",
+    "EpisodeBay",
+    "WaveBooth",
+    "MicVault",
+    "StudioCut"
+  ],
+  "title_templates": [
+    "{brand} — Multi-Track 4K Podcast Recording & Delivery",
+    "{brand} — Remote 4K Studio & Lossless WAV Mastering",
+    "{brand} — Multicam Episode Editing & Cloud Export",
+    "{brand} — Separate-Track Podcast Production Suite"
+  ],
+  "description_templates": [
+    "Separate local-quality 4K video and uncompressed 48kHz WAV tracks with cloud mastering and multicam export.",
+    "Remote podcast recording console with automated -16 LUFS leveling, chapter markers, and multi-gigabyte master renders.",
+    "Browser-native studio for dual-4K interviews, noise isolation, and broadcast RSS/ProRes delivery."
+  ],
+  "org_variants": [
+    "EP 142 — Distributed Systems",
+    "EP 89 — Cloud Engineering",
+    "EP 204 — Audio Architecture",
+    "EP 67 — Infrastructure Notes"
+  ],
+  "palettes": [
+    { "--accent": "#F43F5E", "--accent-hi": "#FB7185", "icon_bg": "#1A1727", "icon_fg": "#F43F5E" },
+    { "--accent": "#EC4899", "--accent-hi": "#F472B6", "icon_bg": "#1B1524", "icon_fg": "#EC4899" },
+    { "--accent": "#8B5CF6", "--accent-hi": "#A78BFA", "icon_bg": "#161426", "icon_fg": "#8B5CF6" },
+    { "--accent": "#F97316", "--accent-hi": "#FB923C", "icon_bg": "#1C161E", "icon_fg": "#F97316" }
+  ],
+  "favicon_shape": "mic"
+}

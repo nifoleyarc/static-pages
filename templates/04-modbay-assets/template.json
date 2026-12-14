@@ -1,0 +1,39 @@
+{
+  "id": "04-modbay-assets",
+  "category": "GameApplication",
+  "base_brand": "ModBay",
+  "brand_variants": [
+    "ModBay",
+    "PackForge",
+    "VoxelMirror",
+    "KitbashHub",
+    "MeshDepot",
+    "ModHarbor",
+    "CrateMods",
+    "AssetRift"
+  ],
+  "title_templates": [
+    "{brand} — Game Mods, Maps & 8K Asset Hub",
+    "{brand} — Community Mod Mirrors & Engine Packs",
+    "{brand} — High-Resolution Texture & Shader Repository",
+    "{brand} — Open-World Map & Mod Distribution Portal"
+  ],
+  "description_templates": [
+    "Fast European mirrors for community mods, open-world maps, shaders, and high-resolution game engine asset packs.",
+    "Resumable multi-gigabyte mirror network for PBR texture overhauls, custom worlds, and audio packs.",
+    "Curated repository of community-built shaders, 8K environment kits, and verified game asset archives."
+  ],
+  "org_variants": [
+    "EU-North",
+    "EU-Central",
+    "Nordic Mirror",
+    "Frankfurt Edge"
+  ],
+  "palettes": [
+    { "--rose": "#E11D48", "--rose-hi": "#BE123C", "--indigo": "#4F46E5", "icon_bg": "#181425", "icon_fg": "#FB7185" },
+    { "--rose": "#7C3AED", "--rose-hi": "#6D28D9", "--indigo": "#2563EB", "icon_bg": "#171326", "icon_fg": "#A78BFA" },
+    { "--rose": "#EA580C", "--rose-hi": "#C2410C", "--indigo": "#0284C7", "icon_bg": "#1C1615", "icon_fg": "#FB923C" },
+    { "--rose": "#059669", "--rose-hi": "#047857", "--indigo": "#0D9488", "icon_bg": "#101E1A", "icon_fg": "#34D399" }
+  ],
+  "favicon_shape": "cube"
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiloDrive &mdash; Team Cloud Storage &amp; Large File Transfers</title>
+  <meta name="description" content="Encrypted European cloud drive for large creative archives, project folders, and high-speed file transfers up to 50 GB.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div>
+        <div class="brand">
+          <img src="assets/favicon.svg" alt="">
+          <span>SiloDrive</span>
+        </div>
+        <button id="upload-cta" class="upload-cta" type="button">+ Upload Files</button>
+
+        <nav>
+          <button class="nav-btn active" data-folder="all" data-label="All Files" type="button"><span>All Files</span><span class="nav-count">8</span></button>
+          <button class="nav-btn" data-folder="shared" data-label="Shared Workspaces" type="button"><span>Shared with Team</span><span class="nav-count">3</span></button>
+          <button class="nav-btn" data-folder="transfers" data-label="External Transfers" type="button"><span>Large Transfers</span><span class="nav-count">2</span></button>
+        </nav>
+      </div>
+
+      <div class="quota">
+        <div class="quota-top"><span>Storage Used</span><span>2.84 / 5 TB</span></div>
+        <div class="quota-bar"><div class="quota-fill"></div></div>
+        <div class="quota-sub">EU-North Vault &middot; AES-256</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <input id="search" class="search" type="search" placeholder="Search files, archives, or folders...">
+        <div class="hdr-actions">
+          <div class="view-toggle">
+            <button class="vbtn active" data-view="grid" type="button">Grid</button>
+            <button class="vbtn" data-view="list" type="button">List</button>
+          </div>
+          <button class="btn btn-blue" type="button" onclick="document.getElementById('upload-cta').click()">Sign In</button>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <div>
+          <strong>Drop large files here for high-speed multi-part transfer</strong>
+          <span>Supports resumable uploads up to 50 GB per archive over HTTP/2 &amp; QUIC.</span>
+        </div>
+        <button id="drop-btn" class="btn" type="button">Select Files</button>
+      </div>
+
+      <div id="upload-prog" class="upload-prog">
+        <div id="prog-text" style="font-size:13px;font-weight:500;">Preparing transfer...</div>
+        <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
+      </div>
+
+      <div class="section-bar">
+        <h1 id="folder-title">All Files</h1>
+        <span id="file-count">8 items</span>
+      </div>
+
+      <div id="grid-view" class="grid-view"></div>
+
+      <div id="list-view" class="list-view hidden">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Size</th><th>Modified</th><th>Action</th></tr>
+          </thead>
+          <tbody id="list-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="share-modal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Share Encrypted Link</h3>
+      <p id="share-name"></p>
+      <div class="link-copy">
+        <input id="share-url" type="text" readonly>
+        <button id="copy-link" class="btn btn-blue" type="button">Copy</button>
+      </div>
+      <div class="row-opt"><span>Require password on download</span><input type="checkbox" checked></div>
+      <div class="row-opt"><span>Auto-expire link after 7 days</span><input type="checkbox" checked></div>
+      <div class="modal-foot">
+        <button id="share-close" class="btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

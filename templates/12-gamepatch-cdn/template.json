@@ -1,0 +1,39 @@
+{
+  "id": "12-gamepatch-cdn",
+  "category": "GameApplication",
+  "base_brand": "GamePatch CDN",
+  "brand_variants": [
+    "GamePatch CDN",
+    "DeltaEdge",
+    "BuildPipe",
+    "PatchGrid",
+    "DepotCDN",
+    "ChunkRelay",
+    "LaunchEdge",
+    "BinaryFlow"
+  ],
+  "title_templates": [
+    "{brand} — Delta Build Delivery & Edge PoP Console",
+    "{brand} — Chunked Game Patcher & Mirror Telemetry",
+    "{brand} — Zstd Depot Distribution & Rollout Control",
+    "{brand} — Global Game CDN & Staged Patch Manager"
+  ],
+  "description_templates": [
+    "Chunked binary delta patching, Zstd depot manifests, and regional edge CDN telemetry for live game builds.",
+    "High-capacity HTTP/3 game patch distribution with staged rollout controls and global PoP cache monitoring.",
+    "Automated binary diffing and multi-terabyte asset chunk mirrors for PC and console game launchers."
+  ],
+  "org_variants": [
+    "Depot #4418",
+    "Depot #5102",
+    "Depot #3894",
+    "Depot #6210"
+  ],
+  "palettes": [
+    { "--accent": "#84CC16", "--accent-hi": "#A3E635", "icon_bg": "#171A21", "icon_fg": "#84CC16" },
+    { "--accent": "#22C55E", "--accent-hi": "#4ADE80", "icon_bg": "#121A16", "icon_fg": "#22C55E" },
+    { "--accent": "#06B6D4", "--accent-hi": "#22D3EE", "icon_bg": "#111921", "icon_fg": "#06B6D4" },
+    { "--accent": "#F97316", "--accent-hi": "#FB923C", "icon_bg": "#1C1613", "icon_fg": "#F97316" }
+  ],
+  "favicon_shape": "hex"
+}
