@@ -17,7 +17,7 @@
 # ==============================================================================
 set -euo pipefail
 
-SCRIPT_VERSION="1.2.0"
+SCRIPT_VERSION="1.3.0"
 REPO_SLUG="${SELFSTEAL_REPO:-nifoleyarc/static-pages}"
 REPO_BRANCH="${SELFSTEAL_BRANCH:-main}"
 
@@ -54,6 +54,7 @@ Usage:
 
 Options:
   --stack TYPE        Skip stack prompt: dignezzz (1) | mrvibecodic (2) | auto
+  --lang CODE         UI language: en | de | se (sv) | fi | nl
   --mode MODE         Daily reroll mode: refresh | full
   --dir PATH          Override webroot directory
   --domain DOMAIN     Override domain for canonical/sitemap/robots metadata
@@ -68,6 +69,7 @@ ACTION=""
 TEMPLATE_ARG="random"
 TEMPLATE_EXPLICIT=0
 STACK_MODE=""
+LANG_CODE=""
 AUTO_MODE=""
 CUSTOM_DIR=""
 CUSTOM_DOMAIN=""
@@ -91,6 +93,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --stack)
       STACK_MODE="${2:-}"
+      shift 2
+      ;;
+    --lang)
+      LANG_CODE="${2:-}"
       shift 2
       ;;
     --mode)
@@ -353,6 +359,55 @@ prompt_stack_choice() {
       ;;
     *)
       log_err "Неверный выбор: '$choice'. Укажите 1 или 2."
+      exit 1
+      ;;
+  esac
+  return 0
+}
+
+prompt_lang_choice() {
+  if [[ -n "$LANG_CODE" ]]; then
+    case "${LANG_CODE,,}" in
+      1|en)       LANG_CODE="en" ;;
+      2|de)       LANG_CODE="de" ;;
+      3|se|sv)    LANG_CODE="se" ;;
+      4|fi)       LANG_CODE="fi" ;;
+      5|nl)       LANG_CODE="nl" ;;
+      *)
+        log_err "Неподдерживаемый язык: '$LANG_CODE'. Доступны: en, de, se, fi, nl."
+        exit 1
+        ;;
+    esac
+    return 0
+  fi
+
+  if [[ ! -t 1 || ! -r /dev/tty ]]; then
+    LANG_CODE="en"
+    return 0
+  fi
+
+  printf "\n" >/dev/tty
+  printf "${C_YEL}1. EN${C_RST} ${C_GRY}— English${C_RST}\n" >/dev/tty
+  printf "${C_YEL}2. DE${C_RST} ${C_GRY}— Deutsch${C_RST}\n" >/dev/tty
+  printf "${C_YEL}3. SE${C_RST} ${C_GRY}— Svenska${C_RST}\n" >/dev/tty
+  printf "${C_YEL}4. FI${C_RST} ${C_GRY}— Suomi${C_RST}\n" >/dev/tty
+  printf "${C_YEL}5. NL${C_RST} ${C_GRY}— Nederlands${C_RST}\n" >/dev/tty
+  printf "\n${C_GRN}[?] Выберите язык заглушки (1-5, Enter = EN): ${C_RST}" >/dev/tty
+
+  local lchoice=""
+  if ! IFS= read -r lchoice </dev/tty; then
+    lchoice=""
+  fi
+  lchoice="$(printf '%s' "$lchoice" | tr -d ' \r\n')"
+
+  case "${lchoice,,}" in
+    ""|1|en)    LANG_CODE="en" ;;
+    2|de)       LANG_CODE="de" ;;
+    3|se|sv)    LANG_CODE="se" ;;
+    4|fi)       LANG_CODE="fi" ;;
+    5|nl)       LANG_CODE="nl" ;;
+    *)
+      log_err "Неверный выбор языка: '$lchoice'. Укажите 1-5 или en/de/se/fi/nl."
       exit 1
       ;;
   esac
@@ -622,6 +677,7 @@ run_deploy() {
     --templates-dir "$KIT_DIR/templates"
     --out "$staged"
     --template "$tpl"
+    --lang "${LANG_CODE:-en}"
   )
   if [[ -n "$DETECTED_DOMAIN" ]]; then
     py_args+=(--domain "$DETECTED_DOMAIN")
@@ -649,9 +705,10 @@ summary_field() {
 }
 
 print_summary() {
-  local s_tpl s_brand s_asset s_idx s_ico s_mmh3 s_scope s_acc stack_lbl
+  local s_tpl s_brand s_lang s_asset s_idx s_ico s_mmh3 s_scope s_acc stack_lbl
   s_tpl="$(summary_field template)"
   s_brand="$(summary_field brand)"
+  s_lang="$(summary_field lang)"
   s_asset="$(summary_field asset_dir)"
   s_idx="$(summary_field index_sha256)"
   s_ico="$(summary_field favicon_sha256)"
@@ -672,6 +729,7 @@ print_summary() {
   printf "  Container      : %s\n" "${DETECTED_CONTAINER:-${DETECTED_SYSTEMD:-(none)}}"
   printf "  Template       : %s\n" "$s_tpl"
   printf "  Mutated Brand  : %s\n" "$s_brand"
+  printf "  Language       : %s\n" "${s_lang:-EN (en_US)}"
   printf "  Accent Color   : %s\n" "$s_acc"
   printf "  Domain         : %s\n" "${DETECTED_DOMAIN:-(not detected)}"
   printf "  Webroot        : %s\n" "$DETECTED_WEBROOT"
@@ -694,6 +752,7 @@ save_state_conf() {
 SAVED_STACK=$(printf '%q' "${DETECTED_STACK:-auto}")
 SAVED_WEBROOT=$(printf '%q' "$DETECTED_WEBROOT")
 SAVED_DOMAIN=$(printf '%q' "$DETECTED_DOMAIN")
+SAVED_LANG=$(printf '%q' "${LANG_CODE:-en}")
 SAVED_MODE=$(printf '%q' "$mode")
 SAVED_TEMPLATE=$(printf '%q' "$s_tpl")
 SAVED_BRAND=$(printf '%q' "$s_brand")
@@ -707,6 +766,9 @@ install_local_kit() {
   find "$LOCAL_KIT_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
   cp -a "$KIT_DIR/uniquify.py" "$LOCAL_KIT_DIR/uniquify.py"
   cp -a "$KIT_DIR/templates" "$LOCAL_KIT_DIR/templates"
+  if [[ -f "$KIT_DIR/i18n.json" ]]; then
+    cp -a "$KIT_DIR/i18n.json" "$LOCAL_KIT_DIR/i18n.json"
+  fi
   if [[ -f "$KIT_DIR/selfsteal-deploy.sh" ]]; then
     cp -a "$KIT_DIR/selfsteal-deploy.sh" "$LOCAL_KIT_DIR/selfsteal-deploy.sh"
   elif [[ -f "${BASH_SOURCE[0]:-}" ]]; then
@@ -725,6 +787,7 @@ cmd_auto_enable() {
   fi
 
   prompt_stack_choice
+  prompt_lang_choice
   prompt_auto_mode
   detect_environment
   validate_webroot "$DETECTED_WEBROOT"
@@ -780,6 +843,7 @@ cmd_run_scheduled() {
   STACK_MODE="${SAVED_STACK:-auto}"
   CUSTOM_DIR="${SAVED_WEBROOT:-}"
   CUSTOM_DOMAIN="${SAVED_DOMAIN:-}"
+  LANG_CODE="${SAVED_LANG:-en}"
   local mode="${SAVED_MODE:-refresh}"
 
   detect_environment
@@ -845,6 +909,16 @@ main() {
     exit 0
   fi
 
+  # Ask stack/language/mode up front before downloading archive for snappy UX
+  if [[ "$ACTION" == "install" || "$ACTION" == "reroll" ]]; then
+    prompt_stack_choice
+    prompt_lang_choice
+  elif [[ "$ACTION" == "auto-enable" ]]; then
+    prompt_stack_choice
+    prompt_lang_choice
+    prompt_auto_mode
+  fi
+
   check_prereqs
   acquire_kit
 
@@ -865,6 +939,7 @@ main() {
   fi
 
   prompt_stack_choice
+  prompt_lang_choice
   detect_environment
   validate_webroot "$DETECTED_WEBROOT"
 

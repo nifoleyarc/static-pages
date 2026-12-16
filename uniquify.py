@@ -327,6 +327,58 @@ def mutate_dom_structure(html_text: str, scope_attr: str, util_cls: str, rng: ra
     return "".join(blocks)
 
 
+def normalize_lang(lang: str) -> str:
+    code = (lang or "en").strip().lower()
+    if code in ("sv", "se", "sv_se", "sv-se"):
+        return "se"
+    if code in ("en", "de", "fi", "nl"):
+        return code
+    return "en"
+
+
+def load_i18n() -> dict:
+    p = Path(__file__).resolve().parent / "i18n.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return {"locales": {}, "templates": {}, "phrases": {}}
+
+
+def localize_html(html_text: str, lang: str, html_lang: str, i18n: dict) -> str:
+    html_text = re.sub(r'<html\s+lang="[^"]*"', f'<html lang="{html_lang}"', html_text, count=1)
+    phrases = i18n.get("phrases", {}).get(lang)
+    if not phrases:
+        return html_text
+
+    # Single-pass longest-first regex with word boundaries to prevent partial-word corruption
+    keys = sorted(phrases.keys(), key=len, reverse=True)
+    parts_re = []
+    for k in keys:
+        esc = re.escape(k)
+        prefix = r"(?<![A-Za-z0-9_])" if k[0].isalnum() else ""
+        suffix = r"(?![A-Za-z0-9_])" if k[-1].isalnum() else ""
+        parts_re.append(f"{prefix}{esc}{suffix}")
+    phrase_re = re.compile("|".join(parts_re))
+
+    def translate_text(s: str) -> str:
+        return phrase_re.sub(lambda m: phrases[m.group(0)], s)
+
+    # Translate text nodes outside <script>, <style>, <svg>, and safe UI attributes inside tags
+    blocks = re.split(
+        r"(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<svg\b[^>]*>.*?</svg>|<[^>]+>)",
+        html_text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    attr_re = re.compile(r'((?:placeholder|aria-label|data-label)=")([^"]*)(")')
+    for i, blk in enumerate(blocks):
+        if i % 2 == 0:
+            if blk.strip():
+                blocks[i] = translate_text(blk)
+        elif blk.startswith("<") and not re.match(r"^<(script|style|svg)\b", blk, flags=re.IGNORECASE):
+            blocks[i] = attr_re.sub(lambda m: m.group(1) + translate_text(m.group(2)) + m.group(3), blk)
+
+    return "".join(blocks)
+
+
 def inject_head_metadata(
     html_text: str,
     brand: str,
@@ -337,6 +389,8 @@ def inject_head_metadata(
     domain: str,
     manifest_name: str,
     build_ver: str,
+    html_lang: str = "en",
+    og_locale: str = "en_US",
 ) -> str:
     html_text = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", html_text, count=1, flags=re.DOTALL)
     html_text = re.sub(
@@ -350,6 +404,7 @@ def inject_head_metadata(
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": brand,
+        "inLanguage": html_lang,
         "applicationCategory": category,
         "operatingSystem": "Web",
         "softwareVersion": build_ver,
@@ -362,6 +417,7 @@ def inject_head_metadata(
         f'  <meta name="theme-color" content="{accent_hex}">',
         f'  <meta name="application-name" content="{brand}">',
         f'  <meta property="og:type" content="website">',
+        f'  <meta property="og:locale" content="{og_locale}">',
         f'  <meta property="og:title" content="{title}">',
         f'  <meta property="og:description" content="{desc}">',
         f'  <link rel="manifest" href="{manifest_name}">',
@@ -394,12 +450,19 @@ def uniquify_template(
     seed_hex: str = "",
     keep_brand: str = "",
     keep_palette_idx: int = -1,
+    lang: str = "en",
 ) -> dict:
     if not seed_hex:
         seed_hex = secrets.token_hex(16)
     rng = random.Random(seed_hex)
     build_id = hashlib.sha256(seed_hex.encode()).hexdigest()[:10]
     build_ver = f"{rng.randint(2, 5)}.{rng.randint(1, 18)}.{rng.randint(0, 29)}"
+
+    lang_code = normalize_lang(lang)
+    i18n = load_i18n()
+    loc_info = i18n.get("locales", {}).get(lang_code, {"html_lang": "en", "og_locale": "en_US", "label": "English"})
+    html_lang = loc_info["html_lang"]
+    og_locale = loc_info["og_locale"]
 
     manifest_path = template_dir / "template.json"
     if manifest_path.exists():
@@ -418,8 +481,11 @@ def uniquify_template(
 
     base_brand = meta.get("base_brand", "")
     brand = keep_brand if keep_brand else rng.choice(meta.get("brand_variants") or [base_brand])
-    title = rng.choice(meta.get("title_templates") or ["{brand}"]).format(brand=brand)
-    desc = rng.choice(meta.get("description_templates") or [""])
+    tpl_i18n = i18n.get("templates", {}).get(template_dir.name, {}).get(lang_code, {})
+    title_pool = tpl_i18n.get("titles") or meta.get("title_templates") or ["{brand}"]
+    desc_pool = tpl_i18n.get("descriptions") or meta.get("description_templates") or [""]
+    title = rng.choice(title_pool).format(brand=brand)
+    desc = rng.choice(desc_pool)
     category = meta.get("category", "WebApplication")
 
     palettes_list = meta.get("palettes") or [{"icon_bg": "#0F172A", "icon_fg": "#3B82F6"}]
@@ -487,13 +553,25 @@ def uniquify_template(
     html_text = html_text.replace("assets/favicon.svg", svg_rel)
     js_text = js_text.replace("assets/favicon.svg", svg_rel)
 
-    # 5. DOM mutation + metric jitter + rich metadata
+    # 5. Localization + DOM mutation + metric jitter + rich metadata
+    if lang_code != "en":
+        html_text = localize_html(html_text, lang_code, html_lang, i18n)
     scope_attr = rng.choice(SCOPE_PREFIXES) + secrets.token_hex(3)
     util_cls = f"u_{secrets.token_hex(3)}"
     html_text = jitter_html_metrics(html_text, rng)
     html_text = mutate_dom_structure(html_text, scope_attr, util_cls, rng)
     html_text = inject_head_metadata(
-        html_text, brand, title, desc, category, accent_hex, domain, manifest_file, build_ver
+        html_text,
+        brand,
+        title,
+        desc,
+        category,
+        accent_hex,
+        domain,
+        manifest_file,
+        build_ver,
+        html_lang=html_lang,
+        og_locale=og_locale,
     )
     if rng.random() < 0.5:
         html_text = html_text + f"\n<!-- build:{build_id} -->\n"
@@ -556,6 +634,7 @@ def uniquify_template(
     return {
         "template": template_dir.name,
         "brand": brand,
+        "lang": f"{lang_code.upper()} ({og_locale})",
         "palette_idx": palette_idx,
         "domain": domain or "(auto)",
         "asset_dir": asset_dir,
@@ -585,6 +664,7 @@ def main():
     parser.add_argument("--seed", default="", help="Optional hex seed")
     parser.add_argument("--keep-brand", default="", help="Pin brand name while rotating all hashes and build IDs")
     parser.add_argument("--keep-palette-idx", type=int, default=-1, help="Pin base palette index with subtle HSL jitter")
+    parser.add_argument("--lang", default="en", help="UI language: en, de, se (sv), fi, nl")
     parser.add_argument("--list", action="store_true", help="List available templates and exit")
     parser.add_argument("--json", action="store_true", help="Print JSON summary")
     args = parser.parse_args()
@@ -628,6 +708,7 @@ def main():
         seed_hex=args.seed.strip(),
         keep_brand=args.keep_brand.strip(),
         keep_palette_idx=args.keep_palette_idx,
+        lang=args.lang.strip(),
     )
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

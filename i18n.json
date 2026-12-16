@@ -1,0 +1,1681 @@
+{
+  "locales": {
+    "en": { "html_lang": "en", "og_locale": "en_US", "label": "English" },
+    "de": { "html_lang": "de", "og_locale": "de_DE", "label": "Deutsch" },
+    "se": { "html_lang": "sv", "og_locale": "sv_SE", "label": "Svenska" },
+    "fi": { "html_lang": "fi", "og_locale": "fi_FI", "label": "Suomi" },
+    "nl": { "html_lang": "nl", "og_locale": "nl_NL", "label": "Nederlands" }
+  },
+  "templates": {
+    "01-reelroom-video": {
+      "de": {
+        "titles": [
+          "{brand} — 4K-Videoprüfung & Master-Auslieferung",
+          "{brand} — Postproduktions-Dailies & ProRes-Hub",
+          "{brand} — Kollaborative 4K-Abnahme & Master-Transfer"
+        ],
+        "descriptions": [
+          "Kollaborative 4K-ProRes-Videoprüfung, zeitcodierte Notizen und schnelle Master-Auslieferung für Postproduktionsteams.",
+          "Bildgenaue Dailies-Abnahme, HDR-Proxy-Streaming und sicherer Transfer großer Masterdateien für Filmstudios."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — 4K-videogranskning & masterleverans",
+          "{brand} — Postproduktions-dailies & ProRes-hubb",
+          "{brand} — Samarbetsrum för 4K-visning & leverans"
+        ],
+        "descriptions": [
+          "Samarbetsbaserad 4K ProRes-granskning, tidskodade kommentarer och snabb masterleverans för postproduktionsteam.",
+          "Bildexakt dailies-granskning, HDR-proxystreaming och säker leverans av tunga masterfiler för filmstudior."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — 4K-videotarkistus & mastertoimitus",
+          "{brand} — Jälkituotannon dailies & ProRes-keskus",
+          "{brand} — 4K-esikatselu & studiotiedostojen jakelu"
+        ],
+        "descriptions": [
+          "Yhteistyöpohjainen 4K ProRes -videotarkistus, aikakoodatut kommentit ja nopea mastertoimitus jälkituotantotiimeille.",
+          "Kuvantarkka dailies-tarkistus, HDR-proxystriimaus ja suurten mastertiedostojen turvallinen toimitus."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — 4K-videoreview & masterlevering",
+          "{brand} — Postproductie-dailies & ProRes-hub",
+          "{brand} — Gezamenlijke 4K-screening & masteroverdracht"
+        ],
+        "descriptions": [
+          "Gezamenlijke 4K ProRes-videoreview, tijdcode-opmerkingen en snelle masterlevering voor postproductieteams.",
+          "Beeldnauwkeurige dailies-beoordeling, HDR-proxystreaming en veilige overdracht van grote masterbestanden."
+        ]
+      }
+    },
+    "02-silodrive-cloud": {
+      "de": {
+        "titles": [
+          "{brand} — Team-Cloudspeicher & Großdateitransfer",
+          "{brand} — Verschlüsselter Projekt-Drive & Dateitresor",
+          "{brand} — Schneller europäischer Dateitransfer bis 50 GB"
+        ],
+        "descriptions": [
+          "Verschlüsselter europäischer Cloudspeicher für große Kreativarchive, Projektordner und schnelle Transfers bis 50 GB.",
+          "Privater Team-Cloudspeicher mit fortsetzbaren Mehrteil-Uploads, AES-256-Verschlüsselung und Link-Ablauf."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Molnlagring för team & stora filöverföringar",
+          "{brand} — Krypterad arbetsyta & snabb filleverans",
+          "{brand} — Europeiskt filvalv för arkiv upp till 50 GB"
+        ],
+        "descriptions": [
+          "Krypterad europeisk molnlagring för stora kreativa arkiv, projektmappar och snabba överföringar upp till 50 GB.",
+          "Privat teamlagring med återupptagbara överföringar, AES-256-kryptering och delade projektvalv."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Tiimin pilvitallennus & suurten tiedostojen siirto",
+          "{brand} — Salattu työtilalevy & massasiirrot",
+          "{brand} — Eurooppalainen tiedostoholvi jopa 50 Gt siirtoihin"
+        ],
+        "descriptions": [
+          "Salattu eurooppalainen pilvilevy suurille arkistoille, projektikansioille ja nopeille tiedostosiirroille aina 50 Gt asti.",
+          "Yksityinen tiimitallennus jatkettavilla siirroilla, AES-256-salauksella ja jaetuilla työtiloilla."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Teamcloudopslag & grote bestandsoverdrachten",
+          "{brand} — Versleutelde werkruimte & snelle levering",
+          "{brand} — Europese bestandsopslag voor archieven tot 50 GB"
+        ],
+        "descriptions": [
+          "Versleutelde Europese cloudopslag voor grote creatieve archieven, projectmappen en snelle overdrachten tot 50 GB.",
+          "Privé teamopslag met hervatbare multipart-uploads, AES-256-versleuteling en gedeelde werkruimtes."
+        ]
+      }
+    },
+    "03-coldstore-s3": {
+      "de": {
+        "titles": [
+          "{brand} — S3-Objektspeicher & automatisierte Backups",
+          "{brand} — Unveränderliche Snapshots & WAL-Archivierung",
+          "{brand} — Hochverfügbare S3-Buckets & Replikation"
+        ],
+        "descriptions": [
+          "S3-kompatibler europäischer Objektspeicher für inkrementelle Datenbank-Backups, Borg/Restic-Snapshots und Replikation.",
+          "Automatisierte Snapshot-Verwaltung, regionsübergreifende Bucket-Replikation und schnelle S3-API-Endpunkte."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — S3-objektlagring & automatiska säkerhetskopior",
+          "{brand} — Oföränderliga snapshots & WAL-arkivering",
+          "{brand} — Högdriftsäker objektlagring & S3-konsol"
+        ],
+        "descriptions": [
+          "S3-kompatibel europeisk objektlagring för inkrementella databaskopior, Borg/Restic-snapshots och replikering.",
+          "Automatiserad snapshot-livscykel, replikering mellan regioner och S3-API med hög genomströmning."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — S3-objektitallennus & automaattiset varmuuskopiot",
+          "{brand} — Muuttumattomat tilannevedokset & WAL-arkistointi",
+          "{brand} — Luotettava objektitallennus & S3-hallintapaneeli"
+        ],
+        "descriptions": [
+          "S3-yhteensopiva eurooppalainen objektitallennus tietokantavarmuuskopioille, Borg/Restic-vedoksille ja replikoinnille.",
+          "Automaattinen tilannevedosten hallinta, alueiden välinen replikointi ja tehokkaat S3-rajapinnat."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — S3-objectopslag & geautomatiseerde back-ups",
+          "{brand} — Onveranderlijke snapshots & WAL-archivering",
+          "{brand} — Hoge duurzaamheid objectbuckets & replicatie"
+        ],
+        "descriptions": [
+          "S3-compatibele Europese objectopslag voor incrementele databaseback-ups, Borg/Restic-snapshots en replicatie.",
+          "Geautomatiseerd snapshotbeheer, regio-overschrijdende bucketreplicatie en snelle S3-API-eindpunten."
+        ]
+      }
+    },
+    "04-modbay-assets": {
+      "de": {
+        "titles": [
+          "{brand} — Spielmods, Karten & 8K-Asset-Hub",
+          "{brand} — Community-Mod-Mirror & Engine-Pakete",
+          "{brand} — Hochauflösende Texturen & Shader-Archiv"
+        ],
+        "descriptions": [
+          "Schnelle europäische Spiegelserver für Community-Mods, Open-World-Karten, Shader und 8K-Asset-Pakete.",
+          "Fortsetzbare Multi-Gigabyte-Downloads für PBR-Texturpakete, eigene Karten und Audio-Overhauls."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Spelmoddar, kartor & 8K-resursnav",
+          "{brand} — Snabba europeiska speglar för moddpaket",
+          "{brand} — Högupplösta texturer & shaderarkiv"
+        ],
+        "descriptions": [
+          "Snabba europeiska spegelservrar för community-moddar, öppna världskartor, shaders och 8K-paket.",
+          "Återupptagbara nedladdningar i gigabyteklass för PBR-texturer, kartpaket och ljudförbättringar."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Pelimodit, kartat & 8K-resurssikeskus",
+          "{brand} — Nopeat eurooppalaiset peilipalvelimet modeille",
+          "{brand} — Korkearesoluutioiset tekstuurit & varjostimet"
+        ],
+        "descriptions": [
+          "Nopeat eurooppalaiset peilipalvelimet yhteisömodeille, kartoille, varjostimille ja 8K-resurssipaketeille.",
+          "Jatkettavat monitavuiset lataukset PBR-tekstuuripaketeille, kartoille ja äänipäivityksille."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Gamemods, kaarten & 8K-assethub",
+          "{brand} — Snelle Europese mirrors voor modpakketten",
+          "{brand} — Hoge-resolutie texturen & shaderarchief"
+        ],
+        "descriptions": [
+          "Snelle Europese mirrors voor community-mods, open-wereldkaarten, shaders en 8K-assetpakketten.",
+          "Hervatbare downloads van meerdere gigabytes voor PBR-texturen, kaarten en audio-overhauls."
+        ]
+      }
+    },
+    "05-rendergrid-gpu": {
+      "de": {
+        "titles": [
+          "{brand} — Cloud-GPU-Workstations & Blender-Renderfarm",
+          "{brand} — Verteiltes Raytracing & Remote-Workstations",
+          "{brand} — RTX-Rendernodes & 60fps WebRTC-Streaming"
+        ],
+        "descriptions": [
+          "Europäische Cloud-GPU-Workstations mit geringer Latenz und verteilte Cycles/Unreal-Rendernodes mit 4K-60fps-Streaming.",
+          "Multi-GPU-Rendercluster und NVMe-Scratch-Volumes für VFX-, Architektur- und 3D-Studios."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Molnbaserade GPU-arbetsstationer & renderfarm",
+          "{brand} — Distribuerad raytracing & fjärrarbetsstationer",
+          "{brand} — RTX-rendernoder & 60fps WebRTC-strömning"
+        ],
+        "descriptions": [
+          "Europeiska GPU-arbetsstationer med låg latens och distribuerade Cycles/Unreal-rendernoder med 4K 60fps-strömning.",
+          "Skala upp multi-GPU-renderkluster och NVMe-lagring för VFX-, arkitektur- och 3D-team."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Pilvi-GPU-työasemat & Blender-renderöintifarmi",
+          "{brand} — Hajautettu säteenseuranta & etätyöasemat",
+          "{brand} — RTX-renderöintisolmut & 60fps WebRTC-striimaus"
+        ],
+        "descriptions": [
+          "Matalan viiveen eurooppalaiset GPU-työasemat ja hajautetut Cycles/Unreal-renderöintisolmut 4K 60fps -striimauksella.",
+          "Multi-GPU-renderöintiklusterit ja NVMe-tallennustila VFX- ja 3D-studioille."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Cloud-GPU-werkstations & Blender-renderfarm",
+          "{brand} — Gedistribueerde raytracing & externe werkstations",
+          "{brand} — RTX-rendernodes & 60fps WebRTC-streaming"
+        ],
+        "descriptions": [
+          "Europese GPU-werkstations met lage latentie en gedistribueerde Cycles/Unreal-rendernodes met 4K 60fps-streaming.",
+          "Multi-GPU-renderclusters en NVMe-opslag voor VFX-, architectuur- en 3D-studio's."
+        ]
+      }
+    },
+    "06-synccast-meet": {
+      "de": {
+        "titles": [
+          "{brand} — HD-Videoräume & Team-Aufzeichnungen",
+          "{brand} — Verschlüsselte WebRTC-Meetings & Cloud-Clips",
+          "{brand} — Videokonferenzen & Bildschirmfreigabe"
+        ],
+        "descriptions": [
+          "Ende-zu-Ende-verschlüsselte HD-Videomeetings, Bildschirmfreigabe und Cloud-Aufzeichnungsarchiv für verteilte Teams.",
+          "Browserbasierte 1080p60-WebRTC-Räume mit automatischer Aufzeichnung und sofortigem Team-Archiv."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — HD-videorum & teaminspelningar",
+          "{brand} — Krypterade WebRTC-möten & molnarkiv",
+          "{brand} — Videokonferenser & skärmdelning i realtid"
+        ],
+        "descriptions": [
+          "End-to-end-krypterade HD-videomöten, skärmdelning och molnbaserat inspelningsbibliotek för distribuerade team.",
+          "Webbläsarbaserade 1080p60 WebRTC-rum med automatisk inspelning och delat teamarkiv."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — HD-videohuoneet & tiimitallenteet",
+          "{brand} — Salatut WebRTC-kokoukset & pilvitallenteet",
+          "{brand} — Videoneuvottelut & näytönjako tiimeille"
+        ],
+        "descriptions": [
+          "Päästä päähän salatut HD-videokokoukset, näytönjako ja pilvitallennearkisto hajautetuille tiimeille.",
+          "Selainpohjaiset 1080p60 WebRTC -huoneet automaattisella tallennuksella ja tiimiarkistolla."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — HD-videoruimtes & teamopnames",
+          "{brand} — Versleutelde WebRTC-vergaderingen & cloudclips",
+          "{brand} — Videovergaderingen & schermdeling voor teams"
+        ],
+        "descriptions": [
+          "End-to-end versleutelde HD-videovergaderingen, schermdeling en cloudopnamebibliotheek voor gedistribueerde teams.",
+          "Browser-native 1080p60 WebRTC-ruimtes met automatische opname en direct toegankelijk archief."
+        ]
+      }
+    },
+    "07-streamforge-live": {
+      "de": {
+        "titles": [
+          "{brand} — Live-RTMP/SRT-Ingest & LL-HLS-Transcoding",
+          "{brand} — Broadcast-Ingest-Pipeline & ABR-Konsole",
+          "{brand} — Globale Edge-Videotranskodierung & Telemetrie"
+        ],
+        "descriptions": [
+          "Live-Video-Ingest unter einer Sekunde, adaptives Multi-Bitrate-HLS/DASH-Transcoding und globale Edge-Telemetrie.",
+          "Broadcast-SRT-, RTMPS- und WebRTC-WHIP-Ingest mit Hardware-4K-HDR-Transcoding."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Live RTMP/SRT-ingest & LL-HLS-omkodning",
+          "{brand} — Sändningsingest & ABR-konsol i realtid",
+          "{brand} — Global Edge-videokodning & telemetri"
+        ],
+        "descriptions": [
+          "Livevideo-ingest med låg latens, adaptiv HLS/DASH-omkodning och global edge-telemetri.",
+          "SRT-, RTMPS- och WebRTC WHIP-ingest med hårdvaruaccelererad 4K HDR-omkodning."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Live RTMP/SRT-syöttö & LL-HLS-transkoodaus",
+          "{brand} — Matalan viiveen lähetyssyöttö & ABR-konsoli",
+          "{brand} — Reuna-videotranskoodaus & reaaliaikainen telemetria"
+        ],
+        "descriptions": [
+          "Alle sekunnin live-videosyöttö, mukautuva HLS/DASH-transkoodaus ja maailmanlaajuinen reuna-telemetria.",
+          "SRT-, RTMPS- ja WebRTC WHIP -syöttö laitteistokiihdytetyllä 4K HDR -transkoodauksella."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Live RTMP/SRT-ingest & LL-HLS-transcoding",
+          "{brand} — Broadcast-ingestpijplijn & ABR-console",
+          "{brand} — Wereldwijde edge-videotranscoding & telemetrie"
+        ],
+        "descriptions": [
+          "Live video-ingest met lage latentie, adaptieve HLS/DASH-transcoding en wereldwijde edge-telemetrie.",
+          "Broadcast-kwaliteit SRT-, RTMPS- en WebRTC WHIP-ingest met hardwarematige 4K HDR-transcoding."
+        ]
+      }
+    },
+    "08-soundvault-daw": {
+      "de": {
+        "titles": [
+          "{brand} — Verlustfreie 24-Bit-Stem-Auslieferung & Mastering",
+          "{brand} — Studio-Multitrack-Prüfung & WAV-Archiv",
+          "{brand} — 96kHz-Audio-Übergabe & LUFS-Messung"
+        ],
+        "descriptions": [
+          "Unkomprimierte 96kHz/24-Bit-WAV-Stem-Zusammenarbeit, Echtzeit-LUFS-Messung und Studio-Master-Auslieferung.",
+          "Verlustfreies FLAC-Streaming und Multi-Gigabyte-Stem-Pakete für Mixing- und Mastering-Studios."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Förlustfri 24-bitars stemleverans & mastering",
+          "{brand} — Flerkanalsgranskning & WAV-studioarkiv",
+          "{brand} — 96kHz-ljudöverföring & LUFS-mätning"
+        ],
+        "descriptions": [
+          "Okomprimerade 96kHz/24-bit WAV-stems, realtids-LUFS-mätning och säker masterleverans för musikstudior.",
+          "Förlustfri FLAC-strömning och stemarkiv i gigabyteklass för mix- och masteringtekniker."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Häviötön 24-bit stem-toimitus & masterointi",
+          "{brand} — Moniraitatarkistus & WAV-studioarkisto",
+          "{brand} — 96kHz-äänitoimitus & LUFS-mittaus"
+        ],
+        "descriptions": [
+          "Pakkaamattomat 96kHz/24-bit WAV-stem-raidat, reaaliaikainen LUFS-mittaus ja studiomasterien toimitus.",
+          "Häviötön FLAC-striimaus ja suuret stem-arkistot miksaus- ja masterointistudioille."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Verliesvrije 24-bit stemlevering & mastering",
+          "{brand} — Studio-multitrackreview & WAV-archief",
+          "{brand} — 96kHz-audio-overdracht & LUFS-meting"
+        ],
+        "descriptions": [
+          "Ongecomprimeerde 96kHz/24-bit WAV-stems, realtime LUFS-meting en studiomasterlevering.",
+          "Verliesvrije FLAC-streaming en grote stembundels voor mix- en masteringstudio's."
+        ]
+      }
+    },
+    "09-dockyard-registry": {
+      "de": {
+        "titles": [
+          "{brand} — Private OCI-Container- & Helm-Registry",
+          "{brand} — Enterprise-Docker-Layer- & Artefakt-Mirror",
+          "{brand} — Signierte Multi-Arch-Container-Registry"
+        ],
+        "descriptions": [
+          "Leistungsstarke europäische OCI-Container-Registry, signierte Multi-Arch-Docker-Layer und Helm-Chart-Mirror.",
+          "Deduplizierte Zstd-Container-Layer, Cosign-Verifizierung und schnelles CI/CD-Artefakt-Caching."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Privat OCI-container- & Helm-register",
+          "{brand} — Docker-lagerspegel & artefaktregister",
+          "{brand} — Signerat multi-arch containerregister"
+        ],
+        "descriptions": [
+          "Snabbt europeiskt OCI-containerregister, signerade multi-arch Docker-lager och Helm-chartspegel.",
+          "Deduplicerade zstd-lager, Cosign-verifiering och artefaktcache för CI/CD-kluster."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Yksityinen OCI-kontti- & Helm-rekisteri",
+          "{brand} — Docker-kerrospeili & artefaktirekisteri",
+          "{brand} — Allekirjoitettu multi-arch-konttirekisteri"
+        ],
+        "descriptions": [
+          "Tehokas eurooppalainen OCI-konttirekisteri, allekirjoitetut Docker-kerrokset ja Helm-kaaviopeili.",
+          "Deduplikoidut zstd-kerrokset, Cosign-varmennus ja CI/CD-artefaktien välimuisti."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Privé OCI-container- & Helm-registry",
+          "{brand} — Enterprise Docker-laag- & artefactmirror",
+          "{brand} — Ondertekende multi-arch containerregistry"
+        ],
+        "descriptions": [
+          "Snelle Europese OCI-containerregistry, ondertekende multi-arch Docker-lagen en Helm-chartmirror.",
+          "Gededupliceerde zstd-containerlagen, Cosign-verificatie en CI/CD-artefactcaching."
+        ]
+      }
+    },
+    "10-geotiles-maps": {
+      "de": {
+        "titles": [
+          "{brand} — Satelliten-Raster- & LiDAR-GeoTIFF-Portal",
+          "{brand} — Cloud-Optimized GeoTIFF- & Höhendaten-Server",
+          "{brand} — Multispektrale Kartenkacheln & GIS-Exporte"
+        ],
+        "descriptions": [
+          "Cloud-Optimized-GeoTIFF-Streaming, Sentinel-2-Multispektralraster und 0,5m-LiDAR-Höhenkachelserver.",
+          "Schnelle WMTS/XYZ-Satellitenkacheln und GeoTIFF-Massenexporte für GIS-Analysen."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Satellitraster- & LiDAR GeoTIFF-portal",
+          "{brand} — Cloud-Optimized GeoTIFF & höjddata-server",
+          "{brand} — Multispektrala kartrutor & GIS-export"
+        ],
+        "descriptions": [
+          "Cloud-Optimized GeoTIFF-strömning, Sentinel-2-satellitdata och 0,5m LiDAR-höjdkartserver.",
+          "Snabb WMTS/XYZ-leverans av satellitkartor och GeoTIFF-export för GIS-arbetsflöden."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Satelliittirasteri- & LiDAR GeoTIFF -portaali",
+          "{brand} — Cloud-Optimized GeoTIFF & korkeusmallipalvelin",
+          "{brand} — Monispektriset karttatiilet & GIS-vienti"
+        ],
+        "descriptions": [
+          "Cloud-Optimized GeoTIFF -striimaus, Sentinel-2-satelliittikuvat ja 0,5m LiDAR-korkeusmallipalvelin.",
+          "Tehokas WMTS/XYZ-karttatiilipalvelu ja GeoTIFF-aluevienti paikkatietoanalyysiin."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Satellietraster- & LiDAR GeoTIFF-portaal",
+          "{brand} — Cloud-Optimized GeoTIFF & hoogtekaartserver",
+          "{brand} — Multispectrale kaarttegels & GIS-export"
+        ],
+        "descriptions": [
+          "Cloud-Optimized GeoTIFF-streaming, Sentinel-2 multispectrale rasters en 0,5m LiDAR-hoogtekaartserver.",
+          "Snelle WMTS/XYZ-satelliettegels en bulk GeoTIFF-export voor GIS-teams."
+        ]
+      }
+    },
+    "11-datasetlab-ml": {
+      "de": {
+        "titles": [
+          "{brand} — ML-Checkpoints, Parquet-Korpora & Safetensors",
+          "{brand} — Open-Weights-Mirror & geshardete Datensätze",
+          "{brand} — Schnelles Safetensors- & GGUF-Repository"
+        ],
+        "descriptions": [
+          "Schneller europäischer Spiegelserver für geshardete Safetensors-Gewichte, Apache-Parquet-Datensätze und LoRA-Adapter.",
+          "Fortsetzbare HTTP/2-Byte-Range-Downloads für Modell-Checkpoints und partitionierte Trainingskorpora."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — ML-vikter, Parquet-korpus & Safetensors",
+          "{brand} — Europeisk spegel för öppna vikter & dataset",
+          "{brand} — Snabbt Safetensors- & GGUF-arkiv"
+        ],
+        "descriptions": [
+          "Snabb europeisk spegelserver för shardade safetensors-vikter, Apache Parquet-dataset och LoRA-adaptrar.",
+          "Återupptagbara HTTP/2-nedladdningar för tunga modellvikter och flerspråkiga träningskorpus."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — ML-mallipainot, Parquet-aineistot & Safetensors",
+          "{brand} — Eurooppalainen peilipalvelin avoimille malleille",
+          "{brand} — Nopea Safetensors- & GGUF-arkisto"
+        ],
+        "descriptions": [
+          "Nopea eurooppalainen peilipalvelin safetensors-painoille, Apache Parquet -koulutusaineistoille ja LoRA-sovittimille.",
+          "Jatkettavat HTTP/2-lataukset suurille mallipainoille ja ositetuille Parquet-aineistoille."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — ML-checkpoints, Parquet-datasets & Safetensors",
+          "{brand} — Europese mirror voor open weights & datasets",
+          "{brand} — Snelle Safetensors- & GGUF-repository"
+        ],
+        "descriptions": [
+          "Snelle Europese mirror voor gesharde safetensors-gewichten, Apache Parquet-datasets en LoRA-adapters.",
+          "Hervatbare HTTP/2-downloads voor grote modelcheckpoints en gepartitioneerde trainingsdata."
+        ]
+      }
+    },
+    "12-gamepatch-cdn": {
+      "de": {
+        "titles": [
+          "{brand} — Delta-Build-Auslieferung & Edge-PoP-Konsole",
+          "{brand} — Binäres Game-Patching & Mirror-Telemetrie",
+          "{brand} — Zstd-Depot-Verteilung & Rollout-Steuerung"
+        ],
+        "descriptions": [
+          "Chunked-Delta-Patching, Zstd-Depot-Manifeste und regionale Edge-CDN-Telemetrie für Live-Spielbuilds.",
+          "Leistungsstarke HTTP/3-Patchverteilung mit gestuftem Rollout und globaler PoP-Überwachung."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Delta-patchleverans & Edge PoP-konsol",
+          "{brand} — Binär spelpatchning & spegeltelemetri",
+          "{brand} — Zstd-depådistribution & utrullningskontroll"
+        ],
+        "descriptions": [
+          "Binär deltapatchning, Zstd-depåmanifest och regional Edge CDN-telemetri för spelbyggen.",
+          "Skalbar HTTP/3-patchdistribution med stegvis utrullning och global cacheövervakning."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Delta-päivitysjakelu & Edge PoP -konsoli",
+          "{brand} — Pelipäivitysten binäärijakelu & peilitelemetria",
+          "{brand} — Zstd-varastojakelu & julkaisuhallinta"
+        ],
+        "descriptions": [
+          "Lohkottu binäärinen deltapäivitys, Zstd-manifestit ja alueellinen Edge CDN -telemetria peliversioille.",
+          "Tehokas HTTP/3-päivitysjakelu vaiheittaisella käyttöönotolla ja PoP-välimuistiseurannalla."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Delta-buildlevering & Edge PoP-console",
+          "{brand} — Binaire gamepatching & mirrortelemetrie",
+          "{brand} — Zstd-depotdistributie & uitrolbeheer"
+        ],
+        "descriptions": [
+          "Binaire deltapatching, Zstd-depotmanifesten en regionale Edge CDN-telemetrie voor live gamebuilds.",
+          "Schaalbare HTTP/3-patchdistributie met gefaseerde uitrol en wereldwijde PoP-caching."
+        ]
+      }
+    },
+    "13-cctvgrid-nvr": {
+      "de": {
+        "titles": [
+          "{brand} — Cloud-NVR & Standortübergreifende Kamerawiedergabe",
+          "{brand} — H.265-RTSP/WebRTC-Kameraarchiv & Konsole",
+          "{brand} — Verteilte Gebäude-NVR & Clip-Tresor"
+        ],
+        "descriptions": [
+          "Kontinuierliche H.265-RTSP/WebRTC-Kameraarchivierung, Multi-Site-NVR-Wiedergabe und verschlüsselter Clip-Export.",
+          "Zentrale Standortüberwachung mit 30-Tage-Cloud-Aufbewahrung, Bewegungsindex und signiertem MP4-Export."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Moln-NVR & kamerauppspelning för flera platser",
+          "{brand} — Kontinuerligt H.265-kameraarkiv & konsol",
+          "{brand} — Distribuerad anläggnings-NVR & klippvalv"
+        ],
+        "descriptions": [
+          "Kontinuerlig H.265 RTSP/WebRTC-kameraarkivering, NVR-rutnät och krypterad export av rörelseklipp.",
+          "Centraliserad anläggningsövervakning med 30 dagars molnlagring och signerade MP4-exporter."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Pilvi-NVR & usean kohteen kameratoisto",
+          "{brand} — Jatkuva H.265-kamera-arkisto & hallintapaneeli",
+          "{brand} — Hajautettu kiinteistö-NVR & leikeholvi"
+        ],
+        "descriptions": [
+          "Jatkuva H.265 RTSP/WebRTC -kamera-arkistointi, monikohteinen NVR-toisto ja salattu leikevienti.",
+          "Keskitetty kiinteistövalvonta 30 päivän pilvisäilytyksellä ja allekirjoitetuilla MP4-vienneillä."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Cloud-NVR & multi-site cameraweergave",
+          "{brand} — Continu H.265-camera-archief & console",
+          "{brand} — Gedistribueerde locatie-NVR & clipkluis"
+        ],
+        "descriptions": [
+          "Continue H.265 RTSP/WebRTC-camera-archivering, multi-site NVR-weergave en versleutelde clipexport.",
+          "Gecentraliseerde locatiebewaking met 30 dagen cloudretentie en ondertekende MP4-exports."
+        ]
+      }
+    },
+    "14-cadbeam-3d": {
+      "de": {
+        "titles": [
+          "{brand} — Cloud-3D-CAD/BIM- & USDZ-Szenenviewer",
+          "{brand} — Browser-STEP-Baugruppen & Draco-Mesh-Streaming",
+          "{brand} — Kollaboratives Engineering-3D-Modellportal"
+        ],
+        "descriptions": [
+          "Browserbasiertes Streaming großer STEP-, IFC- und USDZ-3D-Baugruppen mit Schnittebenen und Markups.",
+          "Präziser 3D-Baugruppenviewer für Maschinenbau und Architektur mit Draco-Kompression und CAD-Export."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Molnbaserad 3D CAD/BIM- & USDZ-visare",
+          "{brand} — STEP-sammanställningar & Draco-strömning",
+          "{brand} — Samarbetsportal för tekniska 3D-modeller"
+        ],
+        "descriptions": [
+          "Webbläsarbaserad strömning av stora STEP-, IFC- och USDZ-sammanställningar med snittplan.",
+          "Högprecisions 3D-visare för mekanik och arkitektur med Draco-komprimering och CAD-export."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Pilvipohjainen 3D CAD/BIM- & USDZ-katselin",
+          "{brand} — STEP-kokoonpanojen & Draco-verkkojen striimaus",
+          "{brand} — Tekniset 3D-mallit & BIM-tarkastusportaali"
+        ],
+        "descriptions": [
+          "Selainpohjainen suurten STEP-, IFC- ja USDZ-3D-kokoonpanojen striimaus leikkaustasoilla.",
+          "Tarkka 3D-mallikatselin koneensuunnitteluun ja arkkitehtuuriin Draco-pakkauksella ja CAD-viennillä."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Cloud 3D CAD/BIM- & USDZ-sceneviewer",
+          "{brand} — Browser STEP-assemblage & Draco-streaming",
+          "{brand} — Gezamenlijk engineering 3D-modelportaal"
+        ],
+        "descriptions": [
+          "Browsergebaseerde streaming van grote STEP-, IFC- en USDZ-3D-assemblages met doorsnedevlakken.",
+          "Nauwkeurige 3D-viewer voor werktuigbouwkunde en architectuur met Draco-compressie en CAD-export."
+        ]
+      }
+    },
+    "15-rawfolio-photo": {
+      "de": {
+        "titles": [
+          "{brand} — Pro-RAW-Proofing & hochauflösende Kundengalerie",
+          "{brand} — 16-Bit-DNG-Auslieferung & Bildauswahl",
+          "{brand} — Farbkalibrierte Studio-Proofing-Galerie"
+        ],
+        "descriptions": [
+          "16-Bit-DNG- und CR3-Fotoproofing-Galerie, farbkalibrierte Vorschauen und verlustfreie Kundenauslieferung.",
+          "Redaktioneller Kunden-Proofing-Arbeitsbereich mit EXIF-Inspektion, Favoritenauswahl und RAW-Archiven."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Pro RAW-korrektur & högupplöst kundgalleri",
+          "{brand} — 16-bitars DNG-leverans & bildurval",
+          "{brand} — Färgkalibrerat studiogalleri för fotografer"
+        ],
+        "descriptions": [
+          "16-bitars DNG- och CR3-korrekturgalleri, färgkalibrerade förhandsvisningar och förlustfri kundleverans.",
+          "Redaktionellt kundgalleri med EXIF-telemetri, favoriturval och nedladdning av RAW-arkiv."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Pro RAW -vedostus & korkearesoluutioinen asiakasgalleria",
+          "{brand} — 16-bittinen DNG-toimitus & kuvavalinnat",
+          "{brand} — Värikalibroitu studiogalleria valokuvaajille"
+        ],
+        "descriptions": [
+          "16-bittinen DNG- ja CR3-vedostusgalleria, värikalibroidut esikatselut ja häviötön asiakastoimitus.",
+          "Toimituksellinen asiakasgalleria EXIF-tiedoilla, suosikkivalinnoilla ja RAW-arkistojen latauksella."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Pro RAW-proofing & hoge-resolutie klantgalerij",
+          "{brand} — 16-bits DNG-levering & fotoselectie",
+          "{brand} — Kleurgekalibreerde studioproofinggalerij"
+        ],
+        "descriptions": [
+          "16-bits DNG- en CR3-proofinggalerij, kleurgekalibreerde voorvertoningen en verliesvrije klantlevering.",
+          "Redactionele klantgalerij met EXIF-inspectie, favorietenselectie en grote RAW-downloads."
+        ]
+      }
+    },
+    "16-podstudio-master": {
+      "de": {
+        "titles": [
+          "{brand} — Mehrspur-4K-Podcast-Aufnahme & Auslieferung",
+          "{brand} — Remote-4K-Studio & verlustfreies WAV-Mastering",
+          "{brand} — Multicam-Episodenschnitt & Cloud-Export"
+        ],
+        "descriptions": [
+          "Getrennte 4K-Videospuren und unkomprimierte 48kHz-WAV-Aufnahmen mit Cloud-Mastering und Multicam-Export.",
+          "Remote-Podcast-Konsole mit automatischer -16-LUFS-Pegelung, Kapitelmarken und 4K-Master-Export."
+        ]
+      },
+      "se": {
+        "titles": [
+          "{brand} — Flerkanals 4K-podcaststudio & leverans",
+          "{brand} — 4K-fjärrstudio & förlustfri WAV-mastering",
+          "{brand} — Multicam-redigering & molnexport"
+        ],
+        "descriptions": [
+          "Separata 4K-videospår och okomprimerade 48kHz WAV-spår med molnmastering och multicam-export.",
+          "Podcastkonsol i webbläsaren med -16 LUFS-normalisering, kapitelmarkeringar och 4K-export."
+        ]
+      },
+      "fi": {
+        "titles": [
+          "{brand} — Moniraitainen 4K-podcaststudio & toimitus",
+          "{brand} — 4K-etästudio & häviötön WAV-masterointi",
+          "{brand} — Monikameraeditointi & pilvivienti"
+        ],
+        "descriptions": [
+          "Erilliset 4K-videoraidat ja pakkaamattomat 48kHz WAV -ääniraidat pilvimasteroinnilla ja viennillä.",
+          "Selainpohjainen podcaststudio automaattisella -16 LUFS -tasauksella, luvuilla ja 4K-viennillä."
+        ]
+      },
+      "nl": {
+        "titles": [
+          "{brand} — Multitrack 4K-podcaststudio & levering",
+          "{brand} — Remote 4K-studio & verliesvrije WAV-mastering",
+          "{brand} — Multicam-montage & cloudexport"
+        ],
+        "descriptions": [
+          "Afzonderlijke 4K-videosporen en ongecomprimeerde 48kHz WAV-tracks met cloudmastering en multicam-export.",
+          "Podcastproductieconsole met automatische -16 LUFS-normalisatie, hoofdstukken en 4K-masterexport."
+        ]
+      }
+    }
+  },
+  "phrases": {
+    "de": {
+      "Direct ProRes downloads and project uploads require an authorized studio account.": "Direkte ProRes-Downloads und Projekt-Uploads erfordern ein autorisiertes Studiokonto.",
+      "Continuous encrypted ingestion for Restic, BorgBackup, and PostgreSQL WAL archiving.": "Kontinuierliche verschlüsselte Sicherung für Restic, BorgBackup und PostgreSQL-WAL-Archivierung.",
+      "EU-North & EU-Central mirrors active. Multi-gigabyte packages served with resumable HTTP range downloads.": "EU-Nord- & EU-Zentral-Mirror aktiv. Multi-Gigabyte-Pakete mit fortsetzbaren HTTP-Range-Downloads.",
+      "Stream Blender, DaVinci Resolve, or Unreal Engine 5 directly from Nordic & EU clusters over low-latency 10-bit video transport.": "Streame Blender, DaVinci Resolve oder Unreal Engine 5 direkt aus EU-Clustern per 10-Bit-Videotransport.",
+      "Check your audio and video devices before entering the encrypted SFU conference room.": "Prüfe Audio- und Videogeräte vor dem Betreten des verschlüsselten SFU-Konferenzraums.",
+      "Live contribution stream stability and GOP keyframe pacing across active transcoders.": "Live-Ingest-Stabilität und GOP-Keyframe-Taktung über alle aktiven Transcoder.",
+      "Click a channel to inspect its live telemetry and rendition ladder.": "Klicke auf einen Kanal, um Live-Telemetrie und ABR-Profilleiter zu prüfen.",
+      "Creating new ingest keys and modifying transcoding pipelines requires an organization token.": "Neue Ingest-Schlüssel und Pipeline-Änderungen erfordern ein Organisations-Token.",
+      "Solo, mute, or balance individual 24-bit WAV stems before downloading the archive.": "Einzelne 24-Bit-WAV-Stems vor dem Archiv-Download solo schalten, stummschalten oder abmischen.",
+      "Multi-gigabyte 96kHz WAV bundles require a label or engineer passcode.": "Multi-Gigabyte-96kHz-WAV-Pakete erfordern einen Studio- oder Label-Zugangscode.",
+      "Sign in with your organization account to issue a scoped read/write Docker credential.": "Mit dem Organisationskonto anmelden, um zeitlich begrenzte Docker-Zugangsdaten auszustellen.",
+      "Cloud-Optimized GeoTIFF packages over 1 GB require an authorized GIS workspace key.": "Cloud-Optimized-GeoTIFF-Pakete über 1 GB erfordern einen autorisierten GIS-Schlüssel.",
+      "Gated weights and high-concurrency shard pulls require an authenticated organization token.": "Geschützte Gewichte und parallele Shard-Abrufe erfordern ein Organisations-Token.",
+      "Live HTTP/3 QUIC and HTTP/2 chunk delivery across European & global mirrors.": "Live-HTTP/3-QUIC- und HTTP/2-Chunk-Auslieferung über europäische und globale Spiegelserver.",
+      "Throttle launcher delta adoption to protect origin egress.": "Delta-Ausrollung für Launcher steuern, um den Origin-Egress zu schützen.",
+      "Promoting manifests or purging global PoP caches requires a hardware 2FA release token.": "Das Freigeben von Manifesten oder Leeren von PoP-Caches erfordert ein Hardware-2FA-Token.",
+      "Downloading signed MP4 archives with SHA-256 chain-of-custody metadata requires supervisor login.": "Der Download signierter MP4-Archive mit SHA-256-Prüfsumme erfordert eine Supervisor-Anmeldung.",
+      "Full-precision STEP and USDZ exports (1.84 GB) require an engineering workspace license.": "Vollpräzise STEP- und USDZ-Exporte (1.84 GB) erfordern eine Engineering-Lizenz.",
+      "Click any frame to inspect full EXIF telemetry and 16-bit color profile, or mark selects for final retouching delivery.": "Klicke auf ein Bild für volle EXIF-Daten und 16-Bit-Farbprofil oder markiere Favoriten für die Retusche.",
+      "Full-resolution 61MP RAW/DNG archives (3.42 GB) are protected by a studio delivery PIN.": "Hochauflösende 61MP-RAW/DNG-Archive (3.42 GB) sind durch eine Studio-PIN geschützt.",
+      "Cloud 4K ProRes rendering and separate lossless track exports require a producer login.": "Cloud-4K-ProRes-Rendering und verlustfreie Einzelspurexporte erfordern eine Produzenten-Anmeldung.",
+      "Creating buckets or issuing S3 access credentials requires organization owner sign-in.": "Das Erstellen von Buckets oder S3-Schlüsseln erfordert eine Anmeldung als Organisationsinhaber.",
+      "Provisioning GPU pods and opening WebRTC workstation sessions requires a verified workspace account.": "Das Starten von GPU-Pods und WebRTC-Sitzungen erfordert ein verifiziertes Workspace-Konto.",
+      "Includes free ingress and free egress up to 3× average monthly stored volume.": "Enthält kostenlosen Ingress und kostenlosen Egress bis zum 3-Fachen des monatlichen Speichervolumens.",
+      "Supports resumable uploads up to 50 GB per archive over HTTP/2 & QUIC.": "Unterstützt fortsetzbare Uploads bis 50 GB pro Archiv über HTTP/2 & QUIC.",
+      "Drop large files here for high-speed multi-part transfer": "Große Dateien hier ablegen für schnellen Mehrteil-Transfer",
+      "Drag to orbit 3D assembly · Scroll or use presets": "Ziehen zum Drehen des 3D-Modells · Vorlagen unten wählen",
+      "Drag to pan · Buttons to zoom": "Ziehen zum Verschieben · Tasten zum Zoomen",
+      "Toggle active HLS/DASH output profiles.": "Aktive HLS/DASH-Ausgabeprofile umschalten.",
+      "Add frame note at current timecode...": "Bildnotiz am aktuellen Timecode hinzufügen...",
+      "Search files, archives, or folders...": "Dateien, Archive oder Ordner suchen...",
+      "Search models, LoRAs, Parquet shards...": "Modelle, LoRAs, Parquet-Shards suchen...",
+      "Search recordings or hosts...": "Aufzeichnungen oder Hosts suchen...",
+      "Search shaders, maps, 8K textures, audio packs...": "Shader, Karten, 8K-Texturen, Audiopakete suchen...",
+      "Filter repositories, tags, or SHA256 digests...": "Repositories, Tags oder SHA256-Digests filtern...",
+      "Object Storage Console": "Objektspeicher-Konsole",
+      "Deploy a GPU Workstation": "GPU-Workstation bereitstellen",
+      "Real-Time Ingest & Transcode Telemetry": "Echtzeit-Ingest- & Transcode-Telemetrie",
+      "Active Broadcast Channels": "Aktive Broadcast-Kanäle",
+      "ABR Rendition Ladder": "ABR-Qualitätsstufen",
+      "Multitrack Stem Console": "Mehrspur-Stem-Konsole",
+      "Open Weights & Sharded Corpus Mirror": "Offene Gewichte & Corpus-Mirror",
+      "Regional Edge PoP Distribution": "Regionale Edge-PoP-Verteilung",
+      "Staged Rollout Control": "Gestufte Rollout-Steuerung",
+      "Updated Asset Chunks": "Aktualisierte Asset-Chunks",
+      "Featured Asset Packages": "Ausgewählte Asset-Pakete",
+      "Cloud Recordings Library": "Cloud-Aufzeichnungsarchiv",
+      "Monthly Storage & Egress Estimator": "Speicher- & Traffic-Rechner",
+      "Recent Incremental Snapshots": "Aktuelle inkrementelle Snapshots",
+      "Bandwidth Throughput (Ingress + Egress)": "Bandbreitendurchsatz (Ingress + Egress)",
+      "Active Cluster Render Queue (Live Telemetry)": "Aktive Render-Warteschlange (Live-Telemetrie)",
+      "Assembly Hierarchy (14.2M Polys)": "Baugruppenstruktur (14,2 Mio. Polygone)",
+      "Section Cut (Z-Axis)": "Schnittansicht (Z-Achse)",
+      "Tile Export Resolution": "Kachel-Exportauflösung",
+      "Tile Cache Telemetry": "Kachelcache-Telemetrie",
+      "Spectral Layer": "Spektralebene",
+      "Mastering Chain": "Mastering-Kette",
+      "Episode Chapters": "Episodenkapitel",
+      "Share Review": "Prüfung teilen",
+      "Download Master": "Master laden",
+      "Download Stems ZIP": "Stems-ZIP laden",
+      "Download STEP / glTF": "STEP / glTF laden",
+      "Download DNG Archive": "DNG-Archiv laden",
+      "Download CAD Assembly": "CAD-Baugruppe laden",
+      "Export GeoTIFF": "GeoTIFF exportieren",
+      "Export MP4 Clip": "MP4-Clip exportieren",
+      "Export 4K Master": "4K-Master exportieren",
+      "Copy Stream Key": "Stream-Key kopieren",
+      "Create Channel": "Kanal erstellen",
+      "Create S3 Key": "S3-Schlüssel erstellen",
+      "Copy S3 URI": "S3-URI kopieren",
+      "Copy Snippet": "Snippet kopieren",
+      "Copy URL": "URL kopieren",
+      "Copy XYZ URL": "XYZ-URL kopieren",
+      "Copy": "Kopieren",
+      "Publish Pack": "Paket veröffentlichen",
+      "Launch Workstation": "Workstation starten",
+      "Join Video Room": "Videoraum betreten",
+      "Console Login": "Konsolen-Login",
+      "Team Sign In": "Team-Anmeldung",
+      "Operator Console Sign In": "Operator-Anmeldung",
+      "Release Manager Sign In": "Release-Manager-Anmeldung",
+      "Registry CLI Authentication": "Registry-CLI-Anmeldung",
+      "Workspace Authentication": "Workspace-Anmeldung",
+      "Studio Archive Access": "Studio-Archivzugang",
+      "Researcher Read Token": "Lese-Token anfordern",
+      "Authorized Footage Export": "Autorisierter Videoclip-Export",
+      "GeoTIFF Bulk Export": "GeoTIFF-Massenexport",
+      "Render & Export Episode": "Episode rendern & exportieren",
+      "Client Archive PIN": "Kundenarchiv-PIN",
+      "Sign in": "Anmelden",
+      "Sign In": "Anmelden",
+      "Cancel": "Abbrechen",
+      "Close": "Schließen",
+      "Continue": "Weiter",
+      "Authorize": "Autorisieren",
+      "Verify & Export": "Prüfen & Exportieren",
+      "Verify": "Prüfen",
+      "Authenticate": "Anmelden",
+      "Unlock Download": "Download entsperren",
+      "Generate Token": "Token erstellen",
+      "Request Token": "Token anfordern",
+      "Request Export": "Export anfordern",
+      "Queue Export Job": "Export einreihen",
+      "Prepare ZIP": "ZIP vorbereiten",
+      "Start Cloud Render": "Cloud-Render starten",
+      "Purge Edge Cache": "Edge-Cache leeren",
+      "Promote Build": "Build freigeben",
+      "Reset Mix": "Mix zurücksetzen",
+      "Toggle Select": "Auswahl umschalten",
+      "Select Files": "Dateien wählen",
+      "+ Upload Files": "+ Dateien hochladen",
+      "+ New Bucket": "+ Neuer Bucket",
+      "All Files": "Alle Dateien",
+      "Shared with Team": "Mit Team geteilt",
+      "Large Transfers": "Große Transfers",
+      "All Artifacts": "Alle Artefakte",
+      "All Packages": "Alle Pakete",
+      "All Repos": "Alle Repos",
+      "All Frames": "Alle Bilder",
+      "Buckets & Traffic": "Buckets & Traffic",
+      "Backup Snapshots": "Backup-Snapshots",
+      "Pricing Calculator": "Preisrechner",
+      "Meeting Lobby": "Konferenz-Lobby",
+      "Recordings": "Aufzeichnungen",
+      "Project Reels": "Projekt-Reels",
+      "Categories": "Kategorien",
+      "Mirror Network": "Spiegelnetzwerk",
+      "Storage Used": "Belegter Speicher",
+      "Active Buckets": "Aktive Buckets",
+      "Total Stored": "Gesamtspeicher",
+      "Stored Blobs": "Gespeicherte Blobs",
+      "Pull Bandwidth (24h)": "Abruf-Bandbreite (24h)",
+      "Cosign Verified": "Cosign verifiziert",
+      "Mirror Region": "Spiegelregion",
+      "Ingest Bitrate": "Ingest-Bitrate",
+      "Glass-to-Glass Latency": "Ende-zu-Ende-Latenz",
+      "Concurrent Viewers": "Gleichzeitige Zuschauer",
+      "Edge Egress (24h)": "Edge-Egress (24h)",
+      "Dropped Frames (1h)": "Verlorene Frames (1h)",
+      "Audio Sync Drift": "Audio-Sync-Drift",
+      "DVR Rolling Window": "DVR-Pufferfenster",
+      "Active Rollout Share": "Aktiver Rollout-Anteil",
+      "Bandwidth Saved": "Gesparte Bandbreite",
+      "Full Depot": "Volles Depot",
+      "Delta Patch": "Delta-Patch",
+      "Served Tiles (24h)": "Ausgelieferte Kacheln (24h)",
+      "Raster Egress": "Raster-Egress",
+      "Projection": "Projektion",
+      "Compression": "Kompression",
+      "Total Indexed": "Gesamt indexiert",
+      "Egress Rate": "Egress-Rate",
+      "Weight / Data Shards": "Gewichts- / Daten-Shards",
+      "Pull Command": "Pull-Befehl",
+      "Top Blob Layers": "Größte Blob-Layer",
+      "Compressed": "Komprimiert",
+      "Architectures": "Architekturen",
+      "Scan Status": "Prüfstatus",
+      "0 Critical": "0 Kritisch",
+      "Master Size": "Mastergröße",
+      "Resolution": "Auflösung",
+      "Bitrate": "Bitrate",
+      "In Review": "In Prüfung",
+      "Notes": "Notizen",
+      "Post": "Senden",
+      "Play": "Abspielen",
+      "Production": "Produktion",
+      "Public Beta": "Öffentliche Beta",
+      "Canary QA": "Canary-QA",
+      "Shaded": "Schattiert",
+      "Wireframe": "Drahtgitter",
+      "X-Ray": "Röntgen",
+      "Isometric": "Isometrisch",
+      "Front": "Vorne",
+      "Top": "Oben",
+      "Auto-Orbit": "Auto-Rotation",
+      "Plane Height": "Schnitthöhe",
+      "Exterior": "Außen",
+      "Interior": "Innen",
+      "Materials": "Materialien",
+      "Selected": "Ausgewählt",
+      "2×2 Grid": "2×2-Raster",
+      "Single Focus": "Einzelansicht",
+      "Work Email": "Geschäftliche E-Mail",
+      "Studio Email": "Studio-E-Mail",
+      "Admin Email": "Admin-E-Mail",
+      "Operator Email": "Operator-E-Mail",
+      "Engineering Email": "Engineering-E-Mail",
+      "Institutional Email": "Institutions-E-Mail",
+      "Producer Email": "Produzenten-E-Mail",
+      "Password": "Passwort",
+      "Access Password": "Zugangspasswort",
+      "Session Passcode": "Sitzungscode",
+      "Gallery PIN": "Galerie-PIN",
+      "Ready to join?": "Bereit zum Beitreten?",
+      "Display name": "Anzeigename",
+      "Room code": "Raumcode",
+      "Audio Input": "Audioeingang",
+      "Camera: On": "Kamera: An",
+      "Mic: On": "Mikro: An",
+      "Background Blur": "Hintergrundunschärfe",
+      "Healthy": "Stabil",
+      "Verified": "Verifiziert",
+      "Status": "Status",
+      "Channel": "Kanal",
+      "Source": "Quelle",
+      "Viewers": "Zuschauer",
+      "Name": "Name",
+      "Size": "Größe",
+      "Modified": "Geändert",
+      "Action": "Aktion",
+      "Format": "Format",
+      "Triangles": "Dreiecke",
+      "Stream Buffer": "Streampuffer",
+      "Coordinate": "Koordinaten",
+      "Voice Isolation & Denoise": "Sprachisolation & Rauschunterdrückung",
+      "Auto-Level (-16 LUFS Stereo)": "Auto-Pegel (-16 LUFS Stereo)",
+      "Smart Multicam Speaker Switch": "Automatischer Multicam-Schnitt",
+      "Remove Long Silences (>1.2s)": "Lange Pausen entfernen (>1,2s)",
+      "Auto-expire link after 7 days": "Link nach 7 Tagen automatisch ablaufen lassen",
+      "Require password on download": "Passwort für Download verlangen",
+      "Share Encrypted Link": "Verschlüsselten Link teilen",
+      "Instance Sizing": "Instanzgröße",
+      "GPU Count": "GPU-Anzahl",
+      "Scratch NVMe Volume": "NVMe-Arbeitsvolumen",
+      "Live Pod Estimate": "Geschätzte Kosten",
+      "Estimated Monthly Total": "Geschätzte Monatskosten",
+      "Monthly Egress Traffic": "Monatlicher Egress-Traffic",
+      "Stored Volume": "Gespeichertes Volumen",
+      "Most Downloaded": "Meistgeladen",
+      "Alphabetical (A–Z)": "Alphabetisch (A–Z)"
+    },
+    "se": {
+      "Direct ProRes downloads and project uploads require an authorized studio account.": "Direkta ProRes-nedladdningar och uppladdningar kräver ett godkänt studiokonto.",
+      "Continuous encrypted ingestion for Restic, BorgBackup, and PostgreSQL WAL archiving.": "Kontinuerlig krypterad lagring för Restic, BorgBackup och PostgreSQL WAL-arkivering.",
+      "EU-North & EU-Central mirrors active. Multi-gigabyte packages served with resumable HTTP range downloads.": "EU-Nord- och EU-Central-speglar aktiva. Paket i gigabyteklass med återupptagbara HTTP-nedladdningar.",
+      "Stream Blender, DaVinci Resolve, or Unreal Engine 5 directly from Nordic & EU clusters over low-latency 10-bit video transport.": "Strömma Blender, DaVinci Resolve eller Unreal Engine 5 direkt från nordiska kluster med 10-bitars video.",
+      "Check your audio and video devices before entering the encrypted SFU conference room.": "Kontrollera ljud och kamera innan du går in i det krypterade SFU-mötesrummet.",
+      "Live contribution stream stability and GOP keyframe pacing across active transcoders.": "Stabilitet för inkommande liveströmmar och GOP-intervall över aktiva kodare.",
+      "Click a channel to inspect its live telemetry and rendition ladder.": "Klicka på en kanal för att granska realtidstelemetri och ABR-profiler.",
+      "Creating new ingest keys and modifying transcoding pipelines requires an organization token.": "Nya ingest-nycklar och ändringar i omkodningen kräver en organisationstoken.",
+      "Solo, mute, or balance individual 24-bit WAV stems before downloading the archive.": "Sola, tysta eller balansera enskilda 24-bitars WAV-stems före nedladdning.",
+      "Multi-gigabyte 96kHz WAV bundles require a label or engineer passcode.": "Stora 96kHz WAV-paket kräver en studiokod från teknikern.",
+      "Sign in with your organization account to issue a scoped read/write Docker credential.": "Logga in med ditt organisationskonto för att skapa en Docker-nyckel.",
+      "Cloud-Optimized GeoTIFF packages over 1 GB require an authorized GIS workspace key.": "Cloud-Optimized GeoTIFF-paket över 1 GB kräver en behörig GIS-nyckel.",
+      "Gated weights and high-concurrency shard pulls require an authenticated organization token.": "Skyddade modellvikter och parallella nedladdningar kräver en organisationstoken.",
+      "Live HTTP/3 QUIC and HTTP/2 chunk delivery across European & global mirrors.": "Live HTTP/3 QUIC- och HTTP/2-leverans över europeiska och globala speglar.",
+      "Throttle launcher delta adoption to protect origin egress.": "Styr stegvis utrullning för att skydda ursprungsbandbredden.",
+      "Promoting manifests or purging global PoP caches requires a hardware 2FA release token.": "Uppdatering av manifest eller rensning av PoP-cache kräver 2FA-nyckel.",
+      "Downloading signed MP4 archives with SHA-256 chain-of-custody metadata requires supervisor login.": "Nedladdning av signerade MP4-arkiv med SHA-256-spårbarhet kräver behörig inloggning.",
+      "Full-precision STEP and USDZ exports (1.84 GB) require an engineering workspace license.": "Fullprecisionsexport i STEP och USDZ (1.84 GB) kräver arbetsplatslicens.",
+      "Click any frame to inspect full EXIF telemetry and 16-bit color profile, or mark selects for final retouching delivery.": "Klicka på en bild för EXIF-data och 16-bitars färgprofil, eller markera favoriter för slutretusch.",
+      "Full-resolution 61MP RAW/DNG archives (3.42 GB) are protected by a studio delivery PIN.": "Högupplösta 61MP RAW/DNG-arkiv (3.42 GB) skyddas av en leverans-PIN.",
+      "Cloud 4K ProRes rendering and separate lossless track exports require a producer login.": "Molnrendering i 4K ProRes och separata ljudspår kräver producentinloggning.",
+      "Creating buckets or issuing S3 access credentials requires organization owner sign-in.": "Skapande av buckets och S3-nycklar kräver administratörsinloggning.",
+      "Provisioning GPU pods and opening WebRTC workstation sessions requires a verified workspace account.": "Start av GPU-noder och WebRTC-sessioner kräver ett verifierat konto.",
+      "Includes free ingress and free egress up to 3× average monthly stored volume.": "Inkluderar fri uppladdning och fri utgående trafik upp till 3× genomsnittlig lagring.",
+      "Supports resumable uploads up to 50 GB per archive over HTTP/2 & QUIC.": "Stöder återupptagbara uppladdningar upp till 50 GB per arkiv via HTTP/2 & QUIC.",
+      "Drop large files here for high-speed multi-part transfer": "Släpp stora filer här för snabb flerdelad överföring",
+      "Drag to orbit 3D assembly · Scroll or use presets": "Dra för att rotera 3D-modellen · Använd vyer nedan",
+      "Drag to pan · Buttons to zoom": "Dra för att panorera · Knappar för att zooma",
+      "Toggle active HLS/DASH output profiles.": "Aktivera eller pausa HLS/DASH-profiler.",
+      "Add frame note at current timecode...": "Lägg till kommentar vid aktuell tidskod...",
+      "Search files, archives, or folders...": "Sök filer, arkiv eller mappar...",
+      "Search models, LoRAs, Parquet shards...": "Sök modeller, LoRA eller Parquet-filer...",
+      "Search recordings or hosts...": "Sök inspelningar eller värdar...",
+      "Search shaders, maps, 8K textures, audio packs...": "Sök shaders, kartor, 8K-texturer, ljudpaket...",
+      "Filter repositories, tags, or SHA256 digests...": "Filtrera arkiv, taggar eller SHA256...",
+      "Object Storage Console": "Konsol för objektlagring",
+      "Deploy a GPU Workstation": "Starta en GPU-arbetsstation",
+      "Real-Time Ingest & Transcode Telemetry": "Realtidstelemetri för ingest & kodning",
+      "Active Broadcast Channels": "Aktiva sändningskanaler",
+      "ABR Rendition Ladder": "ABR-kvalitetsstege",
+      "Multitrack Stem Console": "Flerkanals stemkonsol",
+      "Open Weights & Sharded Corpus Mirror": "Öppna vikter & korpusspegel",
+      "Regional Edge PoP Distribution": "Regional Edge PoP-distribution",
+      "Staged Rollout Control": "Stegvis utrullning",
+      "Updated Asset Chunks": "Uppdaterade paketblock",
+      "Featured Asset Packages": "Utvalda resurspaket",
+      "Cloud Recordings Library": "Molnbibliotek för inspelningar",
+      "Monthly Storage & Egress Estimator": "Lagrings- & trafikkalkylator",
+      "Recent Incremental Snapshots": "Senaste inkrementella snapshots",
+      "Bandwidth Throughput (Ingress + Egress)": "Bandbredd (In + Ut)",
+      "Active Cluster Render Queue (Live Telemetry)": "Aktiv renderkö (realtidstelemetri)",
+      "Assembly Hierarchy (14.2M Polys)": "Sammanställning (14,2M polygoner)",
+      "Section Cut (Z-Axis)": "Snittplan (Z-axel)",
+      "Tile Export Resolution": "Exportupplösning",
+      "Tile Cache Telemetry": "Cachetelemetri",
+      "Spectral Layer": "Spektrallager",
+      "Mastering Chain": "Masteringkedja",
+      "Episode Chapters": "Avsnittskapitel",
+      "Share Review": "Dela granskning",
+      "Download Master": "Ladda ner master",
+      "Download Stems ZIP": "Ladda ner stems ZIP",
+      "Download STEP / glTF": "Ladda ner STEP / glTF",
+      "Download DNG Archive": "Ladda ner DNG-arkiv",
+      "Download CAD Assembly": "Ladda ner CAD-modell",
+      "Export GeoTIFF": "Exportera GeoTIFF",
+      "Export MP4 Clip": "Exportera MP4-klipp",
+      "Export 4K Master": "Exportera 4K-master",
+      "Copy Stream Key": "Kopiera sändningsnyckel",
+      "Create Channel": "Skapa kanal",
+      "Create S3 Key": "Skapa S3-nyckel",
+      "Copy S3 URI": "Kopiera S3-URI",
+      "Copy Snippet": "Kopiera kodsnutt",
+      "Copy URL": "Kopiera URL",
+      "Copy XYZ URL": "Kopiera XYZ-URL",
+      "Copy": "Kopiera",
+      "Publish Pack": "Publicera paket",
+      "Launch Workstation": "Starta arbetsstation",
+      "Join Video Room": "Gå med i möte",
+      "Console Login": "Logga in",
+      "Team Sign In": "Teaminloggning",
+      "Operator Console Sign In": "Operatörsinloggning",
+      "Release Manager Sign In": "Inloggning för releaseansvarig",
+      "Registry CLI Authentication": "CLI-autentisering",
+      "Workspace Authentication": "Arbetsyteinloggning",
+      "Studio Archive Access": "Åtkomst till studioarkiv",
+      "Researcher Read Token": "Läsnyckel för forskare",
+      "Authorized Footage Export": "Behörig klippexport",
+      "GeoTIFF Bulk Export": "GeoTIFF-massexport",
+      "Render & Export Episode": "Rendera & exportera avsnitt",
+      "Client Archive PIN": "Kundarkiv-PIN",
+      "Sign in": "Logga in",
+      "Sign In": "Logga in",
+      "Cancel": "Avbryt",
+      "Close": "Stäng",
+      "Continue": "Fortsätt",
+      "Authorize": "Godkänn",
+      "Verify & Export": "Verifiera & exportera",
+      "Verify": "Verifiera",
+      "Authenticate": "Logga in",
+      "Unlock Download": "Lås upp nedladdning",
+      "Generate Token": "Skapa token",
+      "Request Token": "Begär token",
+      "Request Export": "Begär export",
+      "Queue Export Job": "Köa exportjobb",
+      "Prepare ZIP": "Förbered ZIP",
+      "Start Cloud Render": "Starta molnrendering",
+      "Purge Edge Cache": "Rensa edge-cache",
+      "Promote Build": "Publicera bygge",
+      "Reset Mix": "Återställ mix",
+      "Toggle Select": "Växla urval",
+      "Select Files": "Välj filer",
+      "+ Upload Files": "+ Ladda upp filer",
+      "+ New Bucket": "+ Ny bucket",
+      "All Files": "Alla filer",
+      "Shared with Team": "Delat med teamet",
+      "Large Transfers": "Stora överföringar",
+      "All Artifacts": "Alla artefakter",
+      "All Packages": "Alla paket",
+      "All Repos": "Alla arkiv",
+      "All Frames": "Alla bilder",
+      "Buckets & Traffic": "Buckets & trafik",
+      "Backup Snapshots": "Säkerhetskopior",
+      "Pricing Calculator": "Priskalkylator",
+      "Meeting Lobby": "Möteslobby",
+      "Recordings": "Inspelningar",
+      "Project Reels": "Projektklipp",
+      "Categories": "Kategorier",
+      "Mirror Network": "Spegelnätverk",
+      "Storage Used": "Använt utrymme",
+      "Active Buckets": "Aktiva buckets",
+      "Total Stored": "Totalt lagrat",
+      "Stored Blobs": "Lagrade block",
+      "Pull Bandwidth (24h)": "Utgående trafik (24h)",
+      "Cosign Verified": "Cosign-verifierad",
+      "Mirror Region": "Spegelregion",
+      "Ingest Bitrate": "Inkommande bithastighet",
+      "Glass-to-Glass Latency": "Total fördröjning",
+      "Concurrent Viewers": "Samtidiga tittare",
+      "Edge Egress (24h)": "Edge-trafik (24h)",
+      "Dropped Frames (1h)": "Tappade bildrutor (1h)",
+      "Audio Sync Drift": "Ljudsynkavvikelse",
+      "DVR Rolling Window": "DVR-fönster",
+      "Active Rollout Share": "Aktiv utrullningsandel",
+      "Bandwidth Saved": "Sparad bandbredd",
+      "Full Depot": "Hela depån",
+      "Delta Patch": "Deltapatch",
+      "Served Tiles (24h)": "Levererade rutor (24h)",
+      "Raster Egress": "Rastertrafik",
+      "Projection": "Projektion",
+      "Compression": "Komprimering",
+      "Total Indexed": "Totalt indexerat",
+      "Egress Rate": "Utgående hastighet",
+      "Weight / Data Shards": "Vikt- & datadelar",
+      "Pull Command": "Hämtningskommando",
+      "Top Blob Layers": "Största lager",
+      "Compressed": "Komprimerad",
+      "Architectures": "Arkitekturer",
+      "Scan Status": "Skanningsstatus",
+      "0 Critical": "0 Kritiska",
+      "Master Size": "Masterstorlek",
+      "Resolution": "Upplösning",
+      "Bitrate": "Bithastighet",
+      "In Review": "Under granskning",
+      "Notes": "Anteckningar",
+      "Post": "Skicka",
+      "Play": "Spela",
+      "Production": "Produktion",
+      "Public Beta": "Publik beta",
+      "Canary QA": "Canary QA",
+      "Shaded": "Skuggad",
+      "Wireframe": "Trådram",
+      "X-Ray": "Röntgen",
+      "Isometric": "Isometrisk",
+      "Front": "Framifrån",
+      "Top": "Ovanifrån",
+      "Auto-Orbit": "Auto-rotation",
+      "Plane Height": "Planets höjd",
+      "Exterior": "Exteriör",
+      "Interior": "Interiör",
+      "Materials": "Material",
+      "Selected": "Valda",
+      "2×2 Grid": "2×2-rutnät",
+      "Single Focus": "Enkelvy",
+      "Work Email": "Arbetsmejl",
+      "Studio Email": "Studiomejl",
+      "Admin Email": "Adminmejl",
+      "Operator Email": "Operatörsmejl",
+      "Engineering Email": "Ingenjörsmejl",
+      "Institutional Email": "Organisationsmejl",
+      "Producer Email": "Producentmejl",
+      "Password": "Lösenord",
+      "Access Password": "Åtkomstlösenord",
+      "Session Passcode": "Sessionskod",
+      "Gallery PIN": "Galleri-PIN",
+      "Ready to join?": "Redo att ansluta?",
+      "Display name": "Visningsnamn",
+      "Room code": "Rumskod",
+      "Audio Input": "Ljudingång",
+      "Camera: On": "Kamera: På",
+      "Mic: On": "Mikrofon: På",
+      "Background Blur": "Bakgrundsoskärpa",
+      "Healthy": "Frisk",
+      "Verified": "Verifierad",
+      "Status": "Status",
+      "Channel": "Kanal",
+      "Source": "Källa",
+      "Viewers": "Tittare",
+      "Name": "Namn",
+      "Size": "Storlek",
+      "Modified": "Ändrad",
+      "Action": "Åtgärd",
+      "Format": "Format",
+      "Triangles": "Trianglar",
+      "Stream Buffer": "Strömbuffert",
+      "Coordinate": "Koordinater",
+      "Voice Isolation & Denoise": "Röstisolering & brusreducering",
+      "Auto-Level (-16 LUFS Stereo)": "Autonivå (-16 LUFS stereo)",
+      "Smart Multicam Speaker Switch": "Smart multicam-växling",
+      "Remove Long Silences (>1.2s)": "Ta bort tystnader (>1,2s)",
+      "Auto-expire link after 7 days": "Länken löper ut efter 7 dagar",
+      "Require password on download": "Kräv lösenord vid nedladdning",
+      "Share Encrypted Link": "Dela krypterad länk",
+      "Instance Sizing": "Instansstorlek",
+      "GPU Count": "Antal GPU",
+      "Scratch NVMe Volume": "NVMe-arbetsvolym",
+      "Live Pod Estimate": "Uppskattad kostnad",
+      "Estimated Monthly Total": "Uppskattad månadskostnad",
+      "Monthly Egress Traffic": "Utgående månadstrafik",
+      "Stored Volume": "Lagrad volym",
+      "Most Downloaded": "Mest nedladdade",
+      "Alphabetical (A–Z)": "Alfabetisk (A–Ö)"
+    },
+    "fi": {
+      "Direct ProRes downloads and project uploads require an authorized studio account.": "Suorat ProRes-lataukset ja projektien lähetykset vaativat valtuutetun studiotilin.",
+      "Continuous encrypted ingestion for Restic, BorgBackup, and PostgreSQL WAL archiving.": "Jatkuva salattu varmuuskopiointi Restic-, BorgBackup- ja PostgreSQL WAL -arkistointiin.",
+      "EU-North & EU-Central mirrors active. Multi-gigabyte packages served with resumable HTTP range downloads.": "Pohjois- ja Keski-Euroopan peilit aktiivisia. Suuret paketit jatkettavilla HTTP-latauksilla.",
+      "Stream Blender, DaVinci Resolve, or Unreal Engine 5 directly from Nordic & EU clusters over low-latency 10-bit video transport.": "Striimaa Blender, DaVinci Resolve tai Unreal Engine 5 suoraan pohjoismaisista klustereista.",
+      "Check your audio and video devices before entering the encrypted SFU conference room.": "Tarkista ääni- ja videolaitteet ennen liittymistä salattuun SFU-kokoushuoneeseen.",
+      "Live contribution stream stability and GOP keyframe pacing across active transcoders.": "Suoran videosyötön vakaus ja GOP-tahti aktiivisilla transkoodereilla.",
+      "Click a channel to inspect its live telemetry and rendition ladder.": "Valitse kanava tarkastellaksesi reaaliaikaista telemetriaa ja laatutasoja.",
+      "Creating new ingest keys and modifying transcoding pipelines requires an organization token.": "Uusien syöttöavainten luonti ja putkien muokkaus vaatii organisaatiotunnuksen.",
+      "Solo, mute, or balance individual 24-bit WAV stems before downloading the archive.": "Kuuntele soolona, mykistä tai tasapainota 24-bit WAV -raidat ennen latausta.",
+      "Multi-gigabyte 96kHz WAV bundles require a label or engineer passcode.": "Suuret 96kHz WAV -paketit vaativat studion pääsykoodin.",
+      "Sign in with your organization account to issue a scoped read/write Docker credential.": "Kirjaudu organisaatiotilillä luodaksesi rajatun Docker-tunnuksen.",
+      "Cloud-Optimized GeoTIFF packages over 1 GB require an authorized GIS workspace key.": "Yli 1 Gt GeoTIFF-paketit vaativat valtuutetun GIS-työtila-avaimen.",
+      "Gated weights and high-concurrency shard pulls require an authenticated organization token.": "Suojatut mallipainot ja rinnakkaislataukset vaativat organisaatiotunnuksen.",
+      "Live HTTP/3 QUIC and HTTP/2 chunk delivery across European & global mirrors.": "Reaaliaikainen HTTP/3 QUIC- ja HTTP/2-lohkojakelu eurooppalaisilta peileiltä.",
+      "Throttle launcher delta adoption to protect origin egress.": "Rajoita päivitysten jakelua alkuperäkaistan suojaamiseksi.",
+      "Promoting manifests or purging global PoP caches requires a hardware 2FA release token.": "Julkaisujen hyväksyntä tai PoP-välimuistin tyhjennys vaatii 2FA-laitetunnuksen.",
+      "Downloading signed MP4 archives with SHA-256 chain-of-custody metadata requires supervisor login.": "Allekirjoitettujen MP4-arkistojen lataus vaatii valvojan kirjautumisen.",
+      "Full-precision STEP and USDZ exports (1.84 GB) require an engineering workspace license.": "Täyden tarkkuuden STEP- ja USDZ-viennit (1.84 GB) vaativat suunnittelulisenssin.",
+      "Click any frame to inspect full EXIF telemetry and 16-bit color profile, or mark selects for final retouching delivery.": "Napsauta kuvaa nähdäksesi EXIF-tiedot ja 16-bit väriprofiilin tai merkitse valinnat.",
+      "Full-resolution 61MP RAW/DNG archives (3.42 GB) are protected by a studio delivery PIN.": "Täyden tarkkuuden 61MP RAW/DNG -arkistot (3.42 GB) on suojattu toimitus-PIN-koodilla.",
+      "Cloud 4K ProRes rendering and separate lossless track exports require a producer login.": "Pilvipohjainen 4K ProRes -renderöinti ja erillisraidat vaativat tuottajakirjautumisen.",
+      "Creating buckets or issuing S3 access credentials requires organization owner sign-in.": "Säiliöiden luonti ja S3-avainten hallinta vaatii omistajakirjautumisen.",
+      "Provisioning GPU pods and opening WebRTC workstation sessions requires a verified workspace account.": "GPU-solmujen käynnistys ja WebRTC-istunnot vaativat vahvistetun tilin.",
+      "Includes free ingress and free egress up to 3× average monthly stored volume.": "Sisältää maksuttoman tuonnin ja viennin jopa 3× keskimääräiseen tallennustilaan asti.",
+      "Supports resumable uploads up to 50 GB per archive over HTTP/2 & QUIC.": "Tukee jatkettavia lähetyksiä jopa 50 Gt per arkisto HTTP/2 & QUIC -yhteydellä.",
+      "Drop large files here for high-speed multi-part transfer": "Pudota suuret tiedostot tähän nopeaa moniosaista siirtoa varten",
+      "Drag to orbit 3D assembly · Scroll or use presets": "Vedä kiertääksesi 3D-mallia · Valitse näkymä alta",
+      "Drag to pan · Buttons to zoom": "Vedä liikuttaaksesi · Zoomaa painikkeilla",
+      "Toggle active HLS/DASH output profiles.": "Vaihda aktiivisia HLS/DASH-profiileja.",
+      "Add frame note at current timecode...": "Lisää huomautus nykyiseen aikakoodiin...",
+      "Search files, archives, or folders...": "Hae tiedostoja, arkistoja tai kansioita...",
+      "Search models, LoRAs, Parquet shards...": "Hae malleja, LoRA- tai Parquet-osia...",
+      "Search recordings or hosts...": "Hae tallenteita tai isäntiä...",
+      "Search shaders, maps, 8K textures, audio packs...": "Hae varjostimia, karttoja, 8K-tekstuureja...",
+      "Filter repositories, tags, or SHA256 digests...": "Suodata arkistoja, tunnisteita tai SHA256...",
+      "Object Storage Console": "Objektitallennuksen konsoli",
+      "Deploy a GPU Workstation": "Käynnistä GPU-työasema",
+      "Real-Time Ingest & Transcode Telemetry": "Reaaliaikainen syöttö- ja koodaustelemetria",
+      "Active Broadcast Channels": "Aktiiviset lähetyskanavat",
+      "ABR Rendition Ladder": "ABR-laatutasot",
+      "Multitrack Stem Console": "Moniraitainen stem-konsoli",
+      "Open Weights & Sharded Corpus Mirror": "Avoimet mallipainot & aineistopeili",
+      "Regional Edge PoP Distribution": "Alueellinen Edge PoP -jakelu",
+      "Staged Rollout Control": "Vaiheittainen julkaisuhallinta",
+      "Updated Asset Chunks": "Päivitetyt pakettiosat",
+      "Featured Asset Packages": "Suositellut resurssipaketit",
+      "Cloud Recordings Library": "Pilvitallenteiden kirjasto",
+      "Monthly Storage & Egress Estimator": "Tallennus- ja liikennekalkylointi",
+      "Recent Incremental Snapshots": "Viimeisimmät tilannevedokset",
+      "Bandwidth Throughput (Ingress + Egress)": "Kaistankäyttö (Sisään + Ulos)",
+      "Active Cluster Render Queue (Live Telemetry)": "Aktiivinen renderöintijono (telemetria)",
+      "Assembly Hierarchy (14.2M Polys)": "Kokoonpanohierarkia (14,2M polygonia)",
+      "Section Cut (Z-Axis)": "Leikkaustaso (Z-akseli)",
+      "Tile Export Resolution": "Karttatiilien vientitarkkuus",
+      "Tile Cache Telemetry": "Tiilivälimuistin telemetria",
+      "Spectral Layer": "Spektritaso",
+      "Mastering Chain": "Masterointiketju",
+      "Episode Chapters": "Jakson luvut",
+      "Share Review": "Jaa tarkistus",
+      "Download Master": "Lataa master",
+      "Download Stems ZIP": "Lataa stem-ZIP",
+      "Download STEP / glTF": "Lataa STEP / glTF",
+      "Download DNG Archive": "Lataa DNG-arkisto",
+      "Download CAD Assembly": "Lataa CAD-malli",
+      "Export GeoTIFF": "Vie GeoTIFF",
+      "Export MP4 Clip": "Vie MP4-leike",
+      "Export 4K Master": "Vie 4K-master",
+      "Copy Stream Key": "Kopioi striimiavain",
+      "Create Channel": "Luo kanava",
+      "Create S3 Key": "Luo S3-avain",
+      "Copy S3 URI": "Kopioi S3-URI",
+      "Copy Snippet": "Kopioi koodi",
+      "Copy URL": "Kopioi URL",
+      "Copy XYZ URL": "Kopioi XYZ-URL",
+      "Copy": "Kopioi",
+      "Publish Pack": "Julkaise paketti",
+      "Launch Workstation": "Käynnistä työasema",
+      "Join Video Room": "Liity huoneeseen",
+      "Console Login": "Kirjaudu konsoliin",
+      "Team Sign In": "Tiimikirjautuminen",
+      "Operator Console Sign In": "Operaattorikirjautuminen",
+      "Release Manager Sign In": "Julkaisuhallinnan kirjautuminen",
+      "Registry CLI Authentication": "CLI-todennus",
+      "Workspace Authentication": "Työtilan todennus",
+      "Studio Archive Access": "Studioarkiston pääsy",
+      "Researcher Read Token": "Tutkijan lukuavain",
+      "Authorized Footage Export": "Valtuutettu leikevienti",
+      "GeoTIFF Bulk Export": "GeoTIFF-massavienti",
+      "Render & Export Episode": "Renderöi & vie jakso",
+      "Client Archive PIN": "Asiakasarkiston PIN",
+      "Sign in": "Kirjaudu",
+      "Sign In": "Kirjaudu",
+      "Cancel": "Peruuta",
+      "Close": "Sulje",
+      "Continue": "Jatka",
+      "Authorize": "Valtuuta",
+      "Verify & Export": "Vahvista & vie",
+      "Verify": "Vahvista",
+      "Authenticate": "Kirjaudu",
+      "Unlock Download": "Avaa lataus",
+      "Generate Token": "Luo avain",
+      "Request Token": "Pyydä avain",
+      "Request Export": "Pyydä vienti",
+      "Queue Export Job": "Lisää vientijonoon",
+      "Prepare ZIP": "Valmistele ZIP",
+      "Start Cloud Render": "Aloita pilvirenderöinti",
+      "Purge Edge Cache": "Tyhjennä välimuisti",
+      "Promote Build": "Julkaise versio",
+      "Reset Mix": "Nollaa miksaus",
+      "Toggle Select": "Vaihda valinta",
+      "Select Files": "Valitse tiedostot",
+      "+ Upload Files": "+ Lähetä tiedostoja",
+      "+ New Bucket": "+ Uusi säiliö",
+      "All Files": "Kaikki tiedostot",
+      "Shared with Team": "Jaettu tiimille",
+      "Large Transfers": "Suuret siirrot",
+      "All Artifacts": "Kaikki paketit",
+      "All Packages": "Kaikki paketit",
+      "All Repos": "Kaikki arkistot",
+      "All Frames": "Kaikki kuvat",
+      "Buckets & Traffic": "Säiliöt & liikenne",
+      "Backup Snapshots": "Tilannevedokset",
+      "Pricing Calculator": "Hintalaskuri",
+      "Meeting Lobby": "Kokousaula",
+      "Recordings": "Tallenteet",
+      "Project Reels": "Projektikelat",
+      "Categories": "Kategoriat",
+      "Mirror Network": "Peiliverkko",
+      "Storage Used": "Käytetty tila",
+      "Active Buckets": "Aktiiviset säiliöt",
+      "Total Stored": "Tallennettu yhteensä",
+      "Stored Blobs": "Tallennetut lohkot",
+      "Pull Bandwidth (24h)": "Latauskaista (24h)",
+      "Cosign Verified": "Cosign-varmennettu",
+      "Mirror Region": "Peilialue",
+      "Ingest Bitrate": "Syöttönopeus",
+      "Glass-to-Glass Latency": "Kokonaisviive",
+      "Concurrent Viewers": "Samanaikaiset katsojat",
+      "Edge Egress (24h)": "Lähtevä liikenne (24h)",
+      "Dropped Frames (1h)": "Pudotetut ruudut (1h)",
+      "Audio Sync Drift": "Äänisynkronoinnin poikkeama",
+      "DVR Rolling Window": "DVR-puskuri",
+      "Active Rollout Share": "Aktiivinen jakeluosuus",
+      "Bandwidth Saved": "Säästetty kaista",
+      "Full Depot": "Koko paketti",
+      "Delta Patch": "Deltapäivitys",
+      "Served Tiles (24h)": "Toimitetut tiilet (24h)",
+      "Raster Egress": "Rasteriliikenne",
+      "Projection": "Projektio",
+      "Compression": "Pakkaus",
+      "Total Indexed": "Indeksoitu yhteensä",
+      "Egress Rate": "Lähtevä nopeus",
+      "Weight / Data Shards": "Paino- & dataosat",
+      "Pull Command": "Latauskomento",
+      "Top Blob Layers": "Suurimmat kerrokset",
+      "Compressed": "Pakattu",
+      "Architectures": "Arkkitehtuurit",
+      "Scan Status": "Tarkistustila",
+      "0 Critical": "0 Kriittistä",
+      "Master Size": "Masterin koko",
+      "Resolution": "Resoluutio",
+      "Bitrate": "Bittinopeus",
+      "In Review": "Tarkistuksessa",
+      "Notes": "Huomautukset",
+      "Post": "Lähetä",
+      "Play": "Toista",
+      "Production": "Tuotanto",
+      "Public Beta": "Julkinen beta",
+      "Canary QA": "Canary QA",
+      "Shaded": "Varjostettu",
+      "Wireframe": "Rautalanka",
+      "X-Ray": "Läpivalaisu",
+      "Isometric": "Isometrinen",
+      "Front": "Edestä",
+      "Top": "Ylhäältä",
+      "Auto-Orbit": "Automaattikierto",
+      "Plane Height": "Tason korkeus",
+      "Exterior": "Ulkokuva",
+      "Interior": "Sisäkuva",
+      "Materials": "Materiaalit",
+      "Selected": "Valitut",
+      "2×2 Grid": "2×2-ruudukko",
+      "Single Focus": "Yksittäisnäkymä",
+      "Work Email": "Työsähköposti",
+      "Studio Email": "Studiosähköposti",
+      "Admin Email": "Ylläpitäjän sähköposti",
+      "Operator Email": "Operaattorin sähköposti",
+      "Engineering Email": "Suunnittelijan sähköposti",
+      "Institutional Email": "Organisaation sähköposti",
+      "Producer Email": "Tuottajan sähköposti",
+      "Password": "Salasana",
+      "Access Password": "Pääsysalasana",
+      "Session Passcode": "Istuntokoodi",
+      "Gallery PIN": "Gallerian PIN",
+      "Ready to join?": "Valmis liittymään?",
+      "Display name": "Näyttönimi",
+      "Room code": "Huonekoodi",
+      "Audio Input": "Äänitulo",
+      "Camera: On": "Kamera: Päällä",
+      "Mic: On": "Mikrofoni: Päällä",
+      "Background Blur": "Taustan sumennus",
+      "Healthy": "Kunnossa",
+      "Verified": "Varmennettu",
+      "Status": "Tila",
+      "Channel": "Kanava",
+      "Source": "Lähde",
+      "Viewers": "Katsojat",
+      "Name": "Nimi",
+      "Size": "Koko",
+      "Modified": "Muokattu",
+      "Action": "Toiminto",
+      "Format": "Muoto",
+      "Triangles": "Kolmiot",
+      "Stream Buffer": "Striimipuskuri",
+      "Coordinate": "Koordinaatit",
+      "Voice Isolation & Denoise": "Puheen erotus & kohinanpoisto",
+      "Auto-Level (-16 LUFS Stereo)": "Automaattitaso (-16 LUFS stereo)",
+      "Smart Multicam Speaker Switch": "Älykäs monikameraleikkaus",
+      "Remove Long Silences (>1.2s)": "Poista pitkät tauot (>1,2s)",
+      "Auto-expire link after 7 days": "Linkki vanhenee 7 päivässä",
+      "Require password on download": "Vaadi salasana lataukseen",
+      "Share Encrypted Link": "Jaa salattu linkki",
+      "Instance Sizing": "Instanssin koko",
+      "GPU Count": "GPU-määrä",
+      "Scratch NVMe Volume": "NVMe-työtila",
+      "Live Pod Estimate": "Arvioitu kustannus",
+      "Estimated Monthly Total": "Arvioitu kuukausisumma",
+      "Monthly Egress Traffic": "Kuukausittainen lähtevä liikenne",
+      "Stored Volume": "Tallennettu määrä",
+      "Most Downloaded": "Ladatuinta",
+      "Alphabetical (A–Z)": "Aakkosjärjestys (A–Ö)"
+    },
+    "nl": {
+      "Direct ProRes downloads and project uploads require an authorized studio account.": "Directe ProRes-downloads en projectuploads vereisen een geautoriseerd studioaccount.",
+      "Continuous encrypted ingestion for Restic, BorgBackup, and PostgreSQL WAL archiving.": "Continue versleutelde opslag voor Restic, BorgBackup en PostgreSQL WAL-archivering.",
+      "EU-North & EU-Central mirrors active. Multi-gigabyte packages served with resumable HTTP range downloads.": "EU-Noord- & EU-Centraal-mirrors actief. Grote pakketten met hervatbare HTTP-range-downloads.",
+      "Stream Blender, DaVinci Resolve, or Unreal Engine 5 directly from Nordic & EU clusters over low-latency 10-bit video transport.": "Stream Blender, DaVinci Resolve of Unreal Engine 5 direct vanuit Europese clusters met 10-bit video.",
+      "Check your audio and video devices before entering the encrypted SFU conference room.": "Controleer audio- en videoapparaten voordat je de versleutelde SFU-vergaderruimte binnengaat.",
+      "Live contribution stream stability and GOP keyframe pacing across active transcoders.": "Live ingest-stabiliteit en GOP-keyframe-timing over alle actieve transcoders.",
+      "Click a channel to inspect its live telemetry and rendition ladder.": "Klik op een kanaal om live telemetrie en ABR-profielen te bekijken.",
+      "Creating new ingest keys and modifying transcoding pipelines requires an organization token.": "Nieuwe ingest-sleutels en pipelinewijzigingen vereisen een organisatietoken.",
+      "Solo, mute, or balance individual 24-bit WAV stems before downloading the archive.": "Beluister solo, demp of balanceer afzonderlijke 24-bit WAV-stems vóór het downloaden.",
+      "Multi-gigabyte 96kHz WAV bundles require a label or engineer passcode.": "Grote 96kHz WAV-bundels vereisen een studiotoegangscode.",
+      "Sign in with your organization account to issue a scoped read/write Docker credential.": "Log in met je organisatieaccount om een Docker-toegangssleutel aan te maken.",
+      "Cloud-Optimized GeoTIFF packages over 1 GB require an authorized GIS workspace key.": "Cloud-Optimized GeoTIFF-pakketten groter dan 1 GB vereisen een GIS-sleutel.",
+      "Gated weights and high-concurrency shard pulls require an authenticated organization token.": "Afgeschermde gewichten en parallelle shard-downloads vereisen een organisatietoken.",
+      "Live HTTP/3 QUIC and HTTP/2 chunk delivery across European & global mirrors.": "Live HTTP/3 QUIC- en HTTP/2-levering via Europese en wereldwijde mirrors.",
+      "Throttle launcher delta adoption to protect origin egress.": "Beheer de gefaseerde uitrol om origin-bandbreedte te beschermen.",
+      "Promoting manifests or purging global PoP caches requires a hardware 2FA release token.": "Manifesten vrijgeven of PoP-caches legen vereist een hardware 2FA-token.",
+      "Downloading signed MP4 archives with SHA-256 chain-of-custody metadata requires supervisor login.": "Het downloaden van ondertekende MP4-archieven met SHA-256 vereist supervisor-inlog.",
+      "Full-precision STEP and USDZ exports (1.84 GB) require an engineering workspace license.": "Volledige STEP- en USDZ-exports (1.84 GB) vereisen een engineeringlicentie.",
+      "Click any frame to inspect full EXIF telemetry and 16-bit color profile, or mark selects for final retouching delivery.": "Klik op een foto voor EXIF-gegevens en 16-bit kleurprofiel, of markeer selecties voor retouche.",
+      "Full-resolution 61MP RAW/DNG archives (3.42 GB) are protected by a studio delivery PIN.": "Volledige 61MP RAW/DNG-archieven (3.42 GB) zijn beveiligd met een studio-PIN.",
+      "Cloud 4K ProRes rendering and separate lossless track exports require a producer login.": "Cloud 4K ProRes-rendering en losse audiosporen vereisen een producentenlogin.",
+      "Creating buckets or issuing S3 access credentials requires organization owner sign-in.": "Buckets aanmaken of S3-sleutels uitgeven vereist beheerdersinlog.",
+      "Provisioning GPU pods and opening WebRTC workstation sessions requires a verified workspace account.": "GPU-pods starten en WebRTC-sessies openen vereist een geverifieerd account.",
+      "Includes free ingress and free egress up to 3× average monthly stored volume.": "Inclusief gratis upload en gratis uitgaand verkeer tot 3× gemiddeld opgeslagen volume.",
+      "Supports resumable uploads up to 50 GB per archive over HTTP/2 & QUIC.": "Ondersteunt hervatbare uploads tot 50 GB per archief via HTTP/2 & QUIC.",
+      "Drop large files here for high-speed multi-part transfer": "Sleep grote bestanden hierheen voor snelle multipart-overdracht",
+      "Drag to orbit 3D assembly · Scroll or use presets": "Sleep om 3D-model te draaien · Kies voorinstelling onderaan",
+      "Drag to pan · Buttons to zoom": "Sleep om te verplaatsen · Knoppen om in te zoomen",
+      "Toggle active HLS/DASH output profiles.": "Schakel actieve HLS/DASH-profielen in of uit.",
+      "Add frame note at current timecode...": "Voeg notitie toe op huidige tijdcode...",
+      "Search files, archives, or folders...": "Zoek bestanden, archieven of mappen...",
+      "Search models, LoRAs, Parquet shards...": "Zoek modellen, LoRA's of Parquet-shards...",
+      "Search recordings or hosts...": "Zoek opnames of hosts...",
+      "Search shaders, maps, 8K textures, audio packs...": "Zoek shaders, kaarten, 8K-texturen, audiopakketten...",
+      "Filter repositories, tags, or SHA256 digests...": "Filter repositories, tags of SHA256-digests...",
+      "Object Storage Console": "Objectopslag-console",
+      "Deploy a GPU Workstation": "Start een GPU-werkstation",
+      "Real-Time Ingest & Transcode Telemetry": "Realtime ingest- & transcodetelemetrie",
+      "Active Broadcast Channels": "Actieve uitzendkanalen",
+      "ABR Rendition Ladder": "ABR-kwaliteitsladder",
+      "Multitrack Stem Console": "Multitrack stemconsole",
+      "Open Weights & Sharded Corpus Mirror": "Open weights & corpusmirror",
+      "Regional Edge PoP Distribution": "Regionale Edge PoP-distributie",
+      "Staged Rollout Control": "Gefaseerde uitrolbeheer",
+      "Updated Asset Chunks": "Bijgewerkte asset-chunks",
+      "Featured Asset Packages": "Uitgelichte assetpakketten",
+      "Cloud Recordings Library": "Cloudopnamebibliotheek",
+      "Monthly Storage & Egress Estimator": "Opslag- & verkeerscalculator",
+      "Recent Incremental Snapshots": "Recente incrementele snapshots",
+      "Bandwidth Throughput (Ingress + Egress)": "Bandbreedtedoorvoer (In + Uit)",
+      "Active Cluster Render Queue (Live Telemetry)": "Actieve renderwachtrij (live telemetrie)",
+      "Assembly Hierarchy (14.2M Polys)": "Assemblagehiërarchie (14,2M polygonen)",
+      "Section Cut (Z-Axis)": "Doorsnede (Z-as)",
+      "Tile Export Resolution": "Tegel-exportresolutie",
+      "Tile Cache Telemetry": "Tegelcache-telemetrie",
+      "Spectral Layer": "Spectrale laag",
+      "Mastering Chain": "Masteringketen",
+      "Episode Chapters": "Afleveringhoofdstukken",
+      "Share Review": "Review delen",
+      "Download Master": "Master downloaden",
+      "Download Stems ZIP": "Stems-ZIP downloaden",
+      "Download STEP / glTF": "STEP / glTF downloaden",
+      "Download DNG Archive": "DNG-archief downloaden",
+      "Download CAD Assembly": "CAD-model downloaden",
+      "Export GeoTIFF": "GeoTIFF exporteren",
+      "Export MP4 Clip": "MP4-clip exporteren",
+      "Export 4K Master": "4K-master exporteren",
+      "Copy Stream Key": "Streamsleutel kopiëren",
+      "Create Channel": "Kanaal aanmaken",
+      "Create S3 Key": "S3-sleutel aanmaken",
+      "Copy S3 URI": "S3-URI kopiëren",
+      "Copy Snippet": "Code kopiëren",
+      "Copy URL": "URL kopiëren",
+      "Copy XYZ URL": "XYZ-URL kopiëren",
+      "Copy": "Kopiëren",
+      "Publish Pack": "Pakket publiceren",
+      "Launch Workstation": "Werkstation starten",
+      "Join Video Room": "Deelnemen aan ruimte",
+      "Console Login": "Inloggen console",
+      "Team Sign In": "Team inloggen",
+      "Operator Console Sign In": "Operator inloggen",
+      "Release Manager Sign In": "Releasemanager inloggen",
+      "Registry CLI Authentication": "Registry CLI-verificatie",
+      "Workspace Authentication": "Werkruimte-verificatie",
+      "Studio Archive Access": "Toegang studioarchief",
+      "Researcher Read Token": "Leestoken aanvragen",
+      "Authorized Footage Export": "Geautoriseerde clipexport",
+      "GeoTIFF Bulk Export": "GeoTIFF-bulkexport",
+      "Render & Export Episode": "Aflevering renderen & exporteren",
+      "Client Archive PIN": "Klantarchief-PIN",
+      "Sign in": "Inloggen",
+      "Sign In": "Inloggen",
+      "Cancel": "Annuleren",
+      "Close": "Sluiten",
+      "Continue": "Doorgaan",
+      "Authorize": "Autoriseren",
+      "Verify & Export": "Verifiëren & exporteren",
+      "Verify": "Verifiëren",
+      "Authenticate": "Inloggen",
+      "Unlock Download": "Download ontgrendelen",
+      "Generate Token": "Token genereren",
+      "Request Token": "Token aanvragen",
+      "Request Export": "Export aanvragen",
+      "Queue Export Job": "Export inplannen",
+      "Prepare ZIP": "ZIP voorbereiden",
+      "Start Cloud Render": "Cloudrender starten",
+      "Purge Edge Cache": "Edge-cache legen",
+      "Promote Build": "Build vrijgeven",
+      "Reset Mix": "Mix resetten",
+      "Toggle Select": "Selectie wisselen",
+      "Select Files": "Bestanden kiezen",
+      "+ Upload Files": "+ Bestanden uploaden",
+      "+ New Bucket": "+ Nieuwe bucket",
+      "All Files": "Alle bestanden",
+      "Shared with Team": "Gedeeld met team",
+      "Large Transfers": "Grote overdrachten",
+      "All Artifacts": "Alle artefacten",
+      "All Packages": "Alle pakketten",
+      "All Repos": "Alle repos",
+      "All Frames": "Alle foto's",
+      "Buckets & Traffic": "Buckets & verkeer",
+      "Backup Snapshots": "Back-upsnapshots",
+      "Pricing Calculator": "Prijscalculator",
+      "Meeting Lobby": "Vergaderlobby",
+      "Recordings": "Opnames",
+      "Project Reels": "Projectreels",
+      "Categories": "Categorieën",
+      "Mirror Network": "Mirrornetwerk",
+      "Storage Used": "Gebruikte opslag",
+      "Active Buckets": "Actieve buckets",
+      "Total Stored": "Totaal opgeslagen",
+      "Stored Blobs": "Opgeslagen blobs",
+      "Pull Bandwidth (24h)": "Downloadverkeer (24u)",
+      "Cosign Verified": "Cosign-geverifieerd",
+      "Mirror Region": "Mirrorregio",
+      "Ingest Bitrate": "Ingest-bitrate",
+      "Glass-to-Glass Latency": "Totale latentie",
+      "Concurrent Viewers": "Gelijktijdige kijkers",
+      "Edge Egress (24h)": "Edge-verkeer (24u)",
+      "Dropped Frames (1h)": "Verloren frames (1u)",
+      "Audio Sync Drift": "Audiosync-afwijking",
+      "DVR Rolling Window": "DVR-buffer",
+      "Active Rollout Share": "Actief uitrolpercentage",
+      "Bandwidth Saved": "Bespaarde bandbreedte",
+      "Full Depot": "Volledig depot",
+      "Delta Patch": "Deltapatch",
+      "Served Tiles (24h)": "Geleverde tegels (24u)",
+      "Raster Egress": "Rasterverkeer",
+      "Projection": "Projectie",
+      "Compression": "Compressie",
+      "Total Indexed": "Totaal geïndexeerd",
+      "Egress Rate": "Uitgaande snelheid",
+      "Weight / Data Shards": "Gewichts- & datashards",
+      "Pull Command": "Pull-commando",
+      "Top Blob Layers": "Grootste blob-lagen",
+      "Compressed": "Gecomprimeerd",
+      "Architectures": "Architecturen",
+      "Scan Status": "Scanstatus",
+      "0 Critical": "0 Kritiek",
+      "Master Size": "Mastergrootte",
+      "Resolution": "Resolutie",
+      "Bitrate": "Bitrate",
+      "In Review": "In review",
+      "Notes": "Notities",
+      "Post": "Plaatsen",
+      "Play": "Afspelen",
+      "Production": "Productie",
+      "Public Beta": "Publieke bèta",
+      "Canary QA": "Canary QA",
+      "Shaded": "Geschaduwd",
+      "Wireframe": "Draadmodel",
+      "X-Ray": "Röntgen",
+      "Isometric": "Isometrisch",
+      "Front": "Voorkant",
+      "Top": "Bovenkant",
+      "Auto-Orbit": "Auto-rotatie",
+      "Plane Height": "Vlakhoogte",
+      "Exterior": "Exterieur",
+      "Interior": "Interieur",
+      "Materials": "Materialen",
+      "Selected": "Geselecteerd",
+      "2×2 Grid": "2×2-raster",
+      "Single Focus": "Enkele weergave",
+      "Work Email": "Zakelijk e-mailadres",
+      "Studio Email": "Studio-e-mailadres",
+      "Admin Email": "Beheerder e-mail",
+      "Operator Email": "Operator e-mail",
+      "Engineering Email": "Engineering e-mail",
+      "Institutional Email": "Organisatie e-mail",
+      "Producer Email": "Producent e-mail",
+      "Password": "Wachtwoord",
+      "Access Password": "Toegangswachtwoord",
+      "Session Passcode": "Sessiecode",
+      "Gallery PIN": "Galerij-PIN",
+      "Ready to join?": "Klaar om deel te nemen?",
+      "Display name": "Weergavenaam",
+      "Room code": "Ruimtecode",
+      "Audio Input": "Audio-invoer",
+      "Camera: On": "Camera: Aan",
+      "Mic: On": "Microfoon: Aan",
+      "Background Blur": "Achtergrondvervaging",
+      "Healthy": "Gezond",
+      "Verified": "Geverifieerd",
+      "Status": "Status",
+      "Channel": "Kanaal",
+      "Source": "Bron",
+      "Viewers": "Kijkers",
+      "Name": "Naam",
+      "Size": "Grootte",
+      "Modified": "Gewijzigd",
+      "Action": "Actie",
+      "Format": "Formaat",
+      "Triangles": "Driehoeken",
+      "Stream Buffer": "Streambuffer",
+      "Coordinate": "Coördinaten",
+      "Voice Isolation & Denoise": "Spraakisolatie & ruisonderdrukking",
+      "Auto-Level (-16 LUFS Stereo)": "Auto-niveau (-16 LUFS stereo)",
+      "Smart Multicam Speaker Switch": "Slimme multicam-schakeling",
+      "Remove Long Silences (>1.2s)": "Lange stiltes verwijderen (>1,2s)",
+      "Auto-expire link after 7 days": "Link verloopt automatisch na 7 dagen",
+      "Require password on download": "Wachtwoord vereisen bij download",
+      "Share Encrypted Link": "Versleutelde link delen",
+      "Instance Sizing": "Instantiegrootte",
+      "GPU Count": "Aantal GPU's",
+      "Scratch NVMe Volume": "NVMe-werkvolume",
+      "Live Pod Estimate": "Geschatte kosten",
+      "Estimated Monthly Total": "Geschat maandtotaal",
+      "Monthly Egress Traffic": "Maandelijks uitgaand verkeer",
+      "Stored Volume": "Opgeslagen volume",
+      "Most Downloaded": "Meest gedownload",
+      "Alphabetical (A–Z)": "Alfabetisch (A–Z)"
+    }
+  }
+}
