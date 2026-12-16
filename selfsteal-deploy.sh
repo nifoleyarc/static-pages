@@ -8,15 +8,22 @@
 # Usage:
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install 07
-#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install --stack dignezzz
-#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install --stack mrvibecodic
-#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ list
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ reroll
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ list
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ auto-enable
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ auto-status
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ auto-disable
 # ==============================================================================
 set -euo pipefail
 
 REPO_SLUG="${SELFSTEAL_REPO:-nifoleyarc/static-pages}"
 REPO_BRANCH="${SELFSTEAL_BRANCH:-main}"
+
+LOCAL_KIT_DIR="/usr/local/lib/selfsteal-kit"
+STATE_CONF="/etc/selfsteal-deploy.conf"
+SERVICE_NAME="selfsteal-reroll"
+SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
+TIMER_FILE="/etc/systemd/system/${SERVICE_NAME}.timer"
 
 C_RED='\033[0;31m'
 C_GRN='\033[0;32m'
@@ -36,14 +43,18 @@ Usage:
   selfsteal-deploy.sh [@] install [TEMPLATE_ID] [OPTIONS]
   selfsteal-deploy.sh [@] reroll [OPTIONS]
   selfsteal-deploy.sh [@] list
+  selfsteal-deploy.sh [@] auto-enable [--mode refresh|full] [OPTIONS]
+  selfsteal-deploy.sh [@] auto-status
+  selfsteal-deploy.sh [@] auto-disable
 
 Options:
   --stack TYPE        Skip menu: dignezzz (1) | mrvibecodic (2) | auto
+  --mode MODE         Daily auto-reroll mode: refresh (keep site/brand, rotate hashes) | full (new template daily)
   --dir PATH          Override webroot directory
   --domain DOMAIN     Override domain for canonical/sitemap/robots metadata
   --repo OWNER/REPO   Override GitHub repository slug
   --branch BRANCH     Override git branch (default: main)
-  --no-restart        Do not restart Nginx/Caddy container after deployment
+  --no-restart        Do not reload/restart Nginx/Caddy container after deployment
   -h, --help          Show this help
 EOF
 }
@@ -51,6 +62,7 @@ EOF
 ACTION=""
 TEMPLATE_ARG="random"
 STACK_MODE=""
+AUTO_MODE=""
 CUSTOM_DIR=""
 CUSTOM_DOMAIN=""
 NO_RESTART=0
@@ -62,7 +74,7 @@ fi
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    install|reroll|list)
+    install|reroll|list|auto-enable|auto-disable|auto-status|run-scheduled)
       ACTION="$1"
       shift
       if [[ "$ACTION" == "install" && $# -gt 0 && "${1:-}" != --* ]]; then
@@ -72,6 +84,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --stack)
       STACK_MODE="${2:-}"
+      shift 2
+      ;;
+    --mode)
+      AUTO_MODE="${2:-}"
       shift 2
       ;;
     --dir)
@@ -223,12 +239,10 @@ read_nginx_conf_domain() {
 }
 
 prompt_stack_choice() {
-  # Skip prompt if --stack or --dir was provided explicitly
   if [[ -n "$STACK_MODE" || -n "$CUSTOM_DIR" ]]; then
     return 0
   fi
 
-  # Detect hint for the user
   local hint=""
   if docker_has_container "nginx-selfsteal" || docker_has_container "caddy-selfsteal" || [[ -d "/opt/nginx-selfsteal" || -d "/opt/caddy" ]]; then
     hint="1"
@@ -236,7 +250,6 @@ prompt_stack_choice() {
     hint="2"
   fi
 
-  # Non-interactive shell: fall back to auto-detection
   if [[ ! -t 1 || ! -r /dev/tty ]]; then
     STACK_MODE="auto"
     return 0
@@ -279,10 +292,48 @@ prompt_stack_choice() {
   return 0
 }
 
-detect_dignezzz() {
-  DETECTED_STACK="DigneZzZ/remnawave-scripts"
+prompt_auto_mode() {
+  if [[ -n "$AUTO_MODE" ]]; then
+    case "$AUTO_MODE" in
+      1|refresh) AUTO_MODE="refresh" ;;
+      2|full)    AUTO_MODE="full" ;;
+      *)
+        log_err "Unknown --mode '$AUTO_MODE'. Use 'refresh' or 'full'."
+        exit 1
+        ;;
+    esac
+    return 0
+  fi
 
-  # Prefer Nginx if present (user's preferred stack), then Caddy
+  if [[ ! -t 1 || ! -r /dev/tty ]]; then
+    AUTO_MODE="refresh"
+    return 0
+  fi
+
+  printf "\n${C_CYN}Режим ежедневного обновления (07:00 UTC+3 / 04:00 UTC + сдвиг до 15 мин):${C_RST}\n" >/dev/tty
+  printf "  ${C_GRN}1)${C_RST} Refresh hashes ${C_DIM}(Рекомендуется: тот же сайт/бренд, каждый день новые хеши, пути ассетов, DOM и favhash)${C_RST}\n" >/dev/tty
+  printf "  ${C_GRN}2)${C_RST} Full reroll    ${C_DIM}(каждый день полностью новый случайный шаблон, бренд, палитра и хеши)${C_RST}\n" >/dev/tty
+  printf "Выбор [1-2] ${C_DIM}(Enter = 1)${C_RST}: " >/dev/tty
+
+  local mchoice=""
+  if ! IFS= read -r mchoice </dev/tty; then
+    mchoice=""
+  fi
+  mchoice="$(printf '%s' "$mchoice" | tr -d ' \r\n')"
+  if [[ -z "$mchoice" || "$mchoice" == "1" || "$mchoice" == "refresh" ]]; then
+    AUTO_MODE="refresh"
+  elif [[ "$mchoice" == "2" || "$mchoice" == "full" ]]; then
+    AUTO_MODE="full"
+  else
+    log_err "Неверный выбор режима: '$mchoice'. Укажите 1 или 2."
+    exit 1
+  fi
+  return 0
+}
+
+detect_dignezzz() {
+  DETECTED_STACK="dignezzz"
+
   if docker_has_container "nginx-selfsteal" || [[ -d "/opt/nginx-selfsteal" ]]; then
     if docker_has_container "nginx-selfsteal"; then
       DETECTED_CONTAINER="nginx-selfsteal"
@@ -333,9 +384,8 @@ detect_dignezzz() {
 }
 
 detect_mrvibecodic() {
-  DETECTED_STACK="Mrvibecodic/better-remnawave-reverse-proxy"
+  DETECTED_STACK="mrvibecodic"
 
-  # Prefer Nginx (remnawave-nginx), then Caddy (caddy-remnawave)
   if docker_has_container "remnawave-nginx"; then
     DETECTED_CONTAINER="remnawave-nginx"
     local m
@@ -356,7 +406,6 @@ detect_mrvibecodic() {
     DETECTED_WEBROOT="/var/www/html"
   fi
 
-  # Extract domain from Mrvibecodic nginx.conf (node-only or panel+node)
   local conf dom
   for conf in "/opt/remnanode/nginx.conf" "/opt/remnawave/nginx.conf"; do
     dom="$(read_nginx_conf_domain "$conf")"
@@ -374,6 +423,7 @@ detect_environment() {
     1|dignezzz|DigneZzZ)
       if ! detect_dignezzz; then
         log_warn "Контейнеры DigneZzZ (nginx-selfsteal / caddy-selfsteal) не найдены — использую /opt/nginx-selfsteal/html."
+        DETECTED_STACK="dignezzz"
         DETECTED_WEBROOT="/opt/nginx-selfsteal/html"
       fi
       ;;
@@ -385,7 +435,7 @@ detect_environment() {
         if docker_has_container "remnawave-nginx" || docker_has_container "caddy-remnawave" || [[ -f "/opt/remnanode/nginx.conf" ]]; then
           detect_mrvibecodic
         else
-          DETECTED_STACK="Generic / Auto"
+          DETECTED_STACK="auto"
           local p
           for p in "/opt/nginx-selfsteal/html" "/opt/caddy/html" "/var/www/html" "/opt/remnanode/html" "/var/www/site"; do
             if [[ -d "$p" ]]; then
@@ -398,7 +448,6 @@ detect_environment() {
       ;;
   esac
 
-  # Systemd fallback if no Docker container or compose detected
   if [[ -z "$DETECTED_CONTAINER" && -z "$DETECTED_COMPOSE" ]] && command -v systemctl >/dev/null 2>&1; then
     if systemctl is-active --quiet nginx 2>/dev/null; then
       DETECTED_SYSTEMD="nginx"
@@ -451,15 +500,22 @@ restart_selfsteal() {
     return 0
   fi
 
+  # Graceful nginx reload first (zero downtime, never touches remnanode)
+  if [[ -n "$DETECTED_CONTAINER" && "$DETECTED_CONTAINER" == *nginx* ]] && command -v docker >/dev/null 2>&1; then
+    if docker exec "$DETECTED_CONTAINER" nginx -s reload >/dev/null 2>&1; then
+      log_ok "Container ${DETECTED_CONTAINER} reloaded gracefully (zero downtime)."
+      return 0
+    fi
+  fi
+
   # For Mrvibecodic: restart ONLY the web container (never touch remnanode VPN sessions)
-  if [[ "$DETECTED_STACK" == Mrvibecodic* && -n "$DETECTED_CONTAINER" ]] && command -v docker >/dev/null 2>&1; then
+  if [[ "$DETECTED_STACK" == "mrvibecodic" && -n "$DETECTED_CONTAINER" ]] && command -v docker >/dev/null 2>&1; then
     log_info "Restarting container: ${DETECTED_CONTAINER} (remnanode untouched)..."
     docker restart "$DETECTED_CONTAINER" >/dev/null
     log_ok "Container ${DETECTED_CONTAINER} restarted."
     return 0
   fi
 
-  # For DigneZzZ: dedicated selfsteal compose file or container
   if [[ -n "$DETECTED_COMPOSE" ]] && command -v docker >/dev/null 2>&1; then
     log_info "Restarting selfsteal via docker compose (${DETECTED_COMPOSE})..."
     if docker compose -f "$DETECTED_COMPOSE" restart >/dev/null 2>&1; then
@@ -486,54 +542,66 @@ restart_selfsteal() {
   return 0
 }
 
-main() {
-  check_prereqs
-  acquire_kit
+LAST_SUMMARY=""
 
-  if [[ "$ACTION" == "list" ]]; then
-    log_info "Available templates:"
-    python3 "$KIT_DIR/uniquify.py" --templates-dir "$KIT_DIR/templates" --list
-    exit 0
-  fi
-
-  prompt_stack_choice
-  detect_environment
-  validate_webroot "$DETECTED_WEBROOT"
+run_deploy() {
+  local tpl="$1"
+  local keep_brand="${2:-}"
+  local keep_pal="${3:--1}"
 
   local staged="$TMP_DIR/staged"
   local py_args=(
     "$KIT_DIR/uniquify.py"
     --templates-dir "$KIT_DIR/templates"
     --out "$staged"
-    --template "$TEMPLATE_ARG"
+    --template "$tpl"
   )
   if [[ -n "$DETECTED_DOMAIN" ]]; then
     py_args+=(--domain "$DETECTED_DOMAIN")
   fi
+  if [[ -n "$keep_brand" ]]; then
+    py_args+=(--keep-brand "$keep_brand")
+  fi
+  if [[ "$keep_pal" =~ ^[0-9]+$ ]]; then
+    py_args+=(--keep-palette-idx "$keep_pal")
+  fi
 
-  log_info "Selecting & uniquely mutating template (${TEMPLATE_ARG})..."
-  local summary
-  summary="$(python3 "${py_args[@]}")"
+  log_info "Selecting & uniquely mutating template (${tpl})..."
+  LAST_SUMMARY="$(python3 "${py_args[@]}")"
 
   deploy_files "$staged" "$DETECTED_WEBROOT"
   log_ok "Deployed uniquely mutated site into: ${DETECTED_WEBROOT}"
 
   restart_selfsteal
+  return 0
+}
 
-  local s_tpl s_brand s_asset s_idx s_ico s_mmh3 s_scope s_acc
-  s_tpl="$(echo "$summary" | awk -F= '$1=="template"{print $2}')"
-  s_brand="$(echo "$summary" | awk -F= '$1=="brand"{print $2}')"
-  s_asset="$(echo "$summary" | awk -F= '$1=="asset_dir"{print $2}')"
-  s_idx="$(echo "$summary" | awk -F= '$1=="index_sha256"{print $2}')"
-  s_ico="$(echo "$summary" | awk -F= '$1=="favicon_sha256"{print $2}')"
-  s_mmh3="$(echo "$summary" | awk -F= '$1=="favicon_mmh3"{print $2}')"
-  s_scope="$(echo "$summary" | awk -F= '$1=="scope_attr"{print $2}')"
-  s_acc="$(echo "$summary" | awk -F= '$1=="accent"{print $2}')"
+summary_field() {
+  local key="$1"
+  printf '%s\n' "$LAST_SUMMARY" | awk -F= -v k="$key" '$1==k{print substr($0, length(k)+2); exit}'
+}
+
+print_summary() {
+  local s_tpl s_brand s_asset s_idx s_ico s_mmh3 s_scope s_acc stack_lbl
+  s_tpl="$(summary_field template)"
+  s_brand="$(summary_field brand)"
+  s_asset="$(summary_field asset_dir)"
+  s_idx="$(summary_field index_sha256)"
+  s_ico="$(summary_field favicon_sha256)"
+  s_mmh3="$(summary_field favicon_mmh3)"
+  s_scope="$(summary_field scope_attr)"
+  s_acc="$(summary_field accent)"
+
+  case "${DETECTED_STACK:-auto}" in
+    dignezzz)    stack_lbl="DigneZzZ/remnawave-scripts" ;;
+    mrvibecodic) stack_lbl="Mrvibecodic/better-remnawave-reverse-proxy" ;;
+    *)           stack_lbl="Auto" ;;
+  esac
 
   printf "\n${C_GRN}============================================================${C_RST}\n"
   printf "${C_GRN}  Selfsteal Deployed & Uniquified Successfully${C_RST}\n"
   printf "${C_GRN}============================================================${C_RST}\n"
-  printf "  Stack          : %s\n" "${DETECTED_STACK:-Auto}"
+  printf "  Stack          : %s\n" "$stack_lbl"
   printf "  Container      : %s\n" "${DETECTED_CONTAINER:-${DETECTED_SYSTEMD:-(none)}}"
   printf "  Template       : %s\n" "$s_tpl"
   printf "  Mutated Brand  : %s\n" "$s_brand"
@@ -546,6 +614,184 @@ main() {
   printf "  favicon SHA256 : %s...\n" "$s_ico"
   printf "  Shodan favhash : %s\n" "$s_mmh3"
   printf "${C_DIM}  (.well-known preserved; re-run '@ reroll' anytime for new hashes)${C_RST}\n\n"
+}
+
+save_state_conf() {
+  local mode="$1"
+  local s_tpl s_brand s_pal
+  s_tpl="$(summary_field template)"
+  s_brand="$(summary_field brand)"
+  s_pal="$(summary_field palette_idx)"
+
+  cat > "$STATE_CONF" <<EOF
+SAVED_STACK=$(printf '%q' "${DETECTED_STACK:-auto}")
+SAVED_WEBROOT=$(printf '%q' "$DETECTED_WEBROOT")
+SAVED_DOMAIN=$(printf '%q' "$DETECTED_DOMAIN")
+SAVED_MODE=$(printf '%q' "$mode")
+SAVED_TEMPLATE=$(printf '%q' "$s_tpl")
+SAVED_BRAND=$(printf '%q' "$s_brand")
+SAVED_PALETTE_IDX=$(printf '%q' "${s_pal:--1}")
+EOF
+  chmod 600 "$STATE_CONF"
+}
+
+install_local_kit() {
+  mkdir -p "$LOCAL_KIT_DIR"
+  find "$LOCAL_KIT_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+  cp -a "$KIT_DIR/uniquify.py" "$LOCAL_KIT_DIR/uniquify.py"
+  cp -a "$KIT_DIR/templates" "$LOCAL_KIT_DIR/templates"
+  if [[ -f "$KIT_DIR/selfsteal-deploy.sh" ]]; then
+    cp -a "$KIT_DIR/selfsteal-deploy.sh" "$LOCAL_KIT_DIR/selfsteal-deploy.sh"
+  elif [[ -f "${BASH_SOURCE[0]:-}" ]]; then
+    cp -a "${BASH_SOURCE[0]}" "$LOCAL_KIT_DIR/selfsteal-deploy.sh"
+  else
+    log_err "Could not locate selfsteal-deploy.sh to cache locally."
+    exit 1
+  fi
+  chmod +x "$LOCAL_KIT_DIR/selfsteal-deploy.sh" "$LOCAL_KIT_DIR/uniquify.py"
+}
+
+cmd_auto_enable() {
+  if ! command -v systemctl >/dev/null 2>&1; then
+    log_err "systemd (systemctl) is required for auto-enable."
+    exit 1
+  fi
+
+  prompt_stack_choice
+  prompt_auto_mode
+  detect_environment
+  validate_webroot "$DETECTED_WEBROOT"
+
+  install_local_kit
+  log_ok "Cached kit locally in ${LOCAL_KIT_DIR} (runs 100% offline, no GitHub dependency)."
+
+  run_deploy "$TEMPLATE_ARG"
+  save_state_conf "$AUTO_MODE"
+  print_summary
+
+  cat > "$SERVICE_FILE" <<EOF
+[Unit]
+Description=Daily selfsteal hash reroll
+After=network.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=${LOCAL_KIT_DIR}/selfsteal-deploy.sh @ run-scheduled
+EOF
+
+  cat > "$TIMER_FILE" <<EOF
+[Unit]
+Description=Run daily selfsteal hash reroll at 04:00 UTC (07:00 UTC+3)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 UTC
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
+  systemctl daemon-reload
+  systemctl enable --now "${SERVICE_NAME}.timer"
+  log_ok "Daily auto-reroll enabled (mode: ${AUTO_MODE}, schedule: 04:00 UTC / 07:00 UTC+3 +0..15m)."
+  printf "\n${C_CYN}Next scheduled run:${C_RST}\n"
+  systemctl list-timers --no-pager "${SERVICE_NAME}.timer" || true
+  printf "\n"
+  return 0
+}
+
+cmd_run_scheduled() {
+  if [[ ! -f "$STATE_CONF" ]]; then
+    log_err "State config not found: $STATE_CONF. Run '@ auto-enable' first."
+    exit 1
+  fi
+
+  # shellcheck disable=SC1090
+  source "$STATE_CONF"
+
+  STACK_MODE="${SAVED_STACK:-auto}"
+  CUSTOM_DIR="${SAVED_WEBROOT:-}"
+  CUSTOM_DOMAIN="${SAVED_DOMAIN:-}"
+  local mode="${SAVED_MODE:-refresh}"
+
+  detect_environment
+  validate_webroot "$DETECTED_WEBROOT"
+
+  if [[ "$mode" == "refresh" && -n "${SAVED_TEMPLATE:-}" ]]; then
+    run_deploy "$SAVED_TEMPLATE" "${SAVED_BRAND:-}" "${SAVED_PALETTE_IDX:--1}"
+  else
+    run_deploy "random"
+  fi
+  save_state_conf "$mode"
+  print_summary
+  return 0
+}
+
+cmd_auto_status() {
+  if ! command -v systemctl >/dev/null 2>&1; then
+    log_err "systemd (systemctl) not found."
+    exit 1
+  fi
+  printf "${C_CYN}=== Timer status ===${C_RST}\n"
+  systemctl list-timers --all --no-pager "${SERVICE_NAME}.timer" || true
+  printf "\n${C_CYN}=== Saved config (%s) ===${C_RST}\n" "$STATE_CONF"
+  if [[ -f "$STATE_CONF" ]]; then
+    cat "$STATE_CONF"
+  else
+    printf "(not configured)\n"
+  fi
+  printf "\n${C_CYN}=== Last logs ===${C_RST}\n"
+  journalctl -u "${SERVICE_NAME}.service" -n 20 --no-pager || true
+  return 0
+}
+
+cmd_auto_disable() {
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl disable --now "${SERVICE_NAME}.timer" >/dev/null 2>&1 || true
+    rm -f "$SERVICE_FILE" "$TIMER_FILE"
+    systemctl daemon-reload
+  fi
+  rm -rf "$LOCAL_KIT_DIR" "$STATE_CONF"
+  log_ok "Daily auto-reroll disabled and removed."
+  return 0
+}
+
+main() {
+  if [[ "$ACTION" == "auto-status" ]]; then
+    cmd_auto_status
+    exit 0
+  fi
+  if [[ "$ACTION" == "auto-disable" ]]; then
+    cmd_auto_disable
+    exit 0
+  fi
+
+  check_prereqs
+  acquire_kit
+
+  if [[ "$ACTION" == "list" ]]; then
+    log_info "Available templates:"
+    python3 "$KIT_DIR/uniquify.py" --templates-dir "$KIT_DIR/templates" --list
+    exit 0
+  fi
+
+  if [[ "$ACTION" == "auto-enable" ]]; then
+    cmd_auto_enable
+    exit 0
+  fi
+
+  if [[ "$ACTION" == "run-scheduled" ]]; then
+    cmd_run_scheduled
+    exit 0
+  fi
+
+  prompt_stack_choice
+  detect_environment
+  validate_webroot "$DETECTED_WEBROOT"
+
+  run_deploy "$TEMPLATE_ARG"
+  print_summary
 
   if [[ -f "/opt/caddy/Caddyfile" ]] && ! grep -qi "Strict-Transport-Security" /opt/caddy/Caddyfile; then
     log_warn "Note: Strict-Transport-Security (HSTS) is not set in /opt/caddy/Caddyfile."

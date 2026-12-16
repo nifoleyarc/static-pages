@@ -387,7 +387,14 @@ def vary_css_formatting(css_text: str, util_cls: str, build_id: str, rng: random
     return out + tail
 
 
-def uniquify_template(template_dir: Path, out_dir: Path, domain: str = "", seed_hex: str = "") -> dict:
+def uniquify_template(
+    template_dir: Path,
+    out_dir: Path,
+    domain: str = "",
+    seed_hex: str = "",
+    keep_brand: str = "",
+    keep_palette_idx: int = -1,
+) -> dict:
     if not seed_hex:
         seed_hex = secrets.token_hex(16)
     rng = random.Random(seed_hex)
@@ -410,16 +417,24 @@ def uniquify_template(template_dir: Path, out_dir: Path, domain: str = "", seed_
         }
 
     base_brand = meta.get("base_brand", "")
-    brand = rng.choice(meta.get("brand_variants") or [base_brand])
+    brand = keep_brand if keep_brand else rng.choice(meta.get("brand_variants") or [base_brand])
     title = rng.choice(meta.get("title_templates") or ["{brand}"]).format(brand=brand)
     desc = rng.choice(meta.get("description_templates") or [""])
     category = meta.get("category", "WebApplication")
 
-    raw_palette = dict(rng.choice(meta.get("palettes") or [{"icon_bg": "#0F172A", "icon_fg": "#3B82F6"}]))
+    palettes_list = meta.get("palettes") or [{"icon_bg": "#0F172A", "icon_fg": "#3B82F6"}]
+    if 0 <= keep_palette_idx < len(palettes_list):
+        palette_idx = keep_palette_idx
+        h_jit, l_jit = 0.008, 0.012
+    else:
+        palette_idx = rng.randrange(len(palettes_list))
+        h_jit, l_jit = 0.016, 0.025
+
+    raw_palette = dict(palettes_list[palette_idx])
     mutated_palette = {}
     for k, v in raw_palette.items():
         if isinstance(v, str) and v.startswith("#"):
-            mutated_palette[k] = jitter_hex(v, rng)
+            mutated_palette[k] = jitter_hex(v, rng, h_delta=h_jit, l_delta=l_jit)
         else:
             mutated_palette[k] = v
 
@@ -541,6 +556,7 @@ def uniquify_template(template_dir: Path, out_dir: Path, domain: str = "", seed_
     return {
         "template": template_dir.name,
         "brand": brand,
+        "palette_idx": palette_idx,
         "domain": domain or "(auto)",
         "asset_dir": asset_dir,
         "css_path": css_rel,
@@ -567,6 +583,8 @@ def main():
     parser.add_argument("--template", default="random", help="Template folder name or 'random'")
     parser.add_argument("--domain", default="", help="Server domain for canonical/sitemap metadata")
     parser.add_argument("--seed", default="", help="Optional hex seed")
+    parser.add_argument("--keep-brand", default="", help="Pin brand name while rotating all hashes and build IDs")
+    parser.add_argument("--keep-palette-idx", type=int, default=-1, help="Pin base palette index with subtle HSL jitter")
     parser.add_argument("--list", action="store_true", help="List available templates and exit")
     parser.add_argument("--json", action="store_true", help="Print JSON summary")
     args = parser.parse_args()
@@ -603,7 +621,14 @@ def main():
     if out_path.exists():
         shutil.rmtree(out_path)
 
-    result = uniquify_template(chosen, out_path, domain=args.domain.strip(), seed_hex=args.seed.strip())
+    result = uniquify_template(
+        chosen,
+        out_path,
+        domain=args.domain.strip(),
+        seed_hex=args.seed.strip(),
+        keep_brand=args.keep_brand.strip(),
+        keep_palette_idx=args.keep_palette_idx,
+    )
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
