@@ -6,6 +6,7 @@
 #   2) Mrvibecodic/better-remnawave-reverse-proxy (Nginx/Caddy: /var/www/html)
 #
 # Usage:
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh)
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install 07
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ reroll
@@ -16,6 +17,7 @@
 # ==============================================================================
 set -euo pipefail
 
+SCRIPT_VERSION="1.2.0"
 REPO_SLUG="${SELFSTEAL_REPO:-nifoleyarc/static-pages}"
 REPO_BRANCH="${SELFSTEAL_BRANCH:-main}"
 
@@ -26,9 +28,11 @@ SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
 TIMER_FILE="/etc/systemd/system/${SERVICE_NAME}.timer"
 
 C_RED='\033[0;31m'
-C_GRN='\033[0;32m'
-C_YEL='\033[1;33m'
+C_GRN='\033[0;92m'
+C_BGRN='\033[1;92m'
+C_YEL='\033[0;33m'
 C_CYN='\033[0;36m'
+C_GRY='\033[0;90m'
 C_DIM='\033[2m'
 C_RST='\033[0m'
 
@@ -40,16 +44,17 @@ log_err()  { printf "${C_RED}[ERR ]${C_RST} %s\n" "$*" >&2; }
 usage() {
   cat <<'EOF'
 Usage:
-  selfsteal-deploy.sh [@] install [TEMPLATE_ID] [OPTIONS]
-  selfsteal-deploy.sh [@] reroll [OPTIONS]
-  selfsteal-deploy.sh [@] list
+  selfsteal-deploy.sh                                     Open interactive menu
+  selfsteal-deploy.sh [@] install [TEMPLATE_ID] [OPTIONS] Deploy template (or open menu)
+  selfsteal-deploy.sh [@] reroll [OPTIONS]                Re-roll random template
+  selfsteal-deploy.sh [@] list                            List all 16 templates
   selfsteal-deploy.sh [@] auto-enable [--mode refresh|full] [OPTIONS]
-  selfsteal-deploy.sh [@] auto-status
-  selfsteal-deploy.sh [@] auto-disable
+  selfsteal-deploy.sh [@] auto-status                     Show daily timer status & logs
+  selfsteal-deploy.sh [@] auto-disable                    Remove daily timer & cache
 
 Options:
-  --stack TYPE        Skip menu: dignezzz (1) | mrvibecodic (2) | auto
-  --mode MODE         Daily auto-reroll mode: refresh (keep site/brand, rotate hashes) | full (new template daily)
+  --stack TYPE        Skip stack prompt: dignezzz (1) | mrvibecodic (2) | auto
+  --mode MODE         Daily reroll mode: refresh | full
   --dir PATH          Override webroot directory
   --domain DOMAIN     Override domain for canonical/sitemap/robots metadata
   --repo OWNER/REPO   Override GitHub repository slug
@@ -61,6 +66,7 @@ EOF
 
 ACTION=""
 TEMPLATE_ARG="random"
+TEMPLATE_EXPLICIT=0
 STACK_MODE=""
 AUTO_MODE=""
 CUSTOM_DIR=""
@@ -79,6 +85,7 @@ while [[ $# -gt 0 ]]; do
       shift
       if [[ "$ACTION" == "install" && $# -gt 0 && "${1:-}" != --* ]]; then
         TEMPLATE_ARG="$1"
+        TEMPLATE_EXPLICIT=1
         shift
       fi
       ;;
@@ -118,6 +125,7 @@ while [[ $# -gt 0 ]]; do
       if [[ -z "$ACTION" ]]; then
         ACTION="install"
         TEMPLATE_ARG="$1"
+        TEMPLATE_EXPLICIT=1
         shift
       else
         log_err "Unknown argument: $1"
@@ -127,10 +135,6 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
-
-if [[ -z "$ACTION" ]]; then
-  ACTION="install"
-fi
 
 check_prereqs() {
   if ! command -v python3 >/dev/null 2>&1; then
@@ -238,30 +242,93 @@ read_nginx_conf_domain() {
   fi
 }
 
+detect_stack_hint() {
+  if docker_has_container "nginx-selfsteal" || docker_has_container "caddy-selfsteal" || [[ -d "/opt/nginx-selfsteal" || -d "/opt/caddy" ]]; then
+    printf "1"
+  elif docker_has_container "remnawave-nginx" || docker_has_container "caddy-remnawave" || [[ -f "/opt/remnanode/nginx.conf" ]]; then
+    printf "2"
+  else
+    printf ""
+  fi
+}
+
+show_main_menu() {
+  local timer_badge=""
+  if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet "${SERVICE_NAME}.timer" 2>/dev/null; then
+    timer_badge=" ${C_GRN}[ВКЛ]${C_RST}"
+  fi
+
+  printf "\n" >/dev/tty
+  printf "${C_BGRN}SELFSTEAL DEPLOYER${C_RST}\n" >/dev/tty
+  printf "${C_GRY}Версия: %s${C_RST}\n" "$SCRIPT_VERSION" >/dev/tty
+  printf "${C_GRY}Repo: https://github.com/%s${C_RST}\n" "$REPO_SLUG" >/dev/tty
+  printf "\n" >/dev/tty
+  printf "${C_YEL}1. DigneZzZ/remnawave-scripts (установить случайный шаблон)${C_RST}\n" >/dev/tty
+  printf "${C_YEL}2. Mrvibecodic/better-remnawave-reverse (установить случайный шаблон)${C_RST}\n" >/dev/tty
+  printf "\n" >/dev/tty
+  printf "${C_YEL}3. Включить ежедневный реролл хэшей (07:00 МСК)${C_RST}%b\n" "$timer_badge" >/dev/tty
+  printf "${C_YEL}4. Статус ежедневного реролла и логи${C_RST}\n" >/dev/tty
+  printf "${C_YEL}5. Отключить ежедневный реролл${C_RST}\n" >/dev/tty
+  printf "\n" >/dev/tty
+  printf "${C_YEL}0. Выход${C_RST}\n" >/dev/tty
+  printf "\n" >/dev/tty
+  printf "${C_GRN}[?] Выберите действие (0-5): ${C_RST}" >/dev/tty
+
+  local choice=""
+  if ! IFS= read -r choice </dev/tty; then
+    choice="0"
+  fi
+  choice="$(printf '%s' "$choice" | tr -d ' \r\n')"
+
+  case "$choice" in
+    1)
+      ACTION="install"
+      STACK_MODE="dignezzz"
+      ;;
+    2)
+      ACTION="install"
+      STACK_MODE="mrvibecodic"
+      ;;
+    3)
+      ACTION="auto-enable"
+      ;;
+    4)
+      ACTION="auto-status"
+      ;;
+    5)
+      ACTION="auto-disable"
+      ;;
+    0|"")
+      exit 0
+      ;;
+    *)
+      log_err "Неверный выбор: '$choice'. Укажите число от 0 до 5."
+      exit 1
+      ;;
+  esac
+  return 0
+}
+
 prompt_stack_choice() {
   if [[ -n "$STACK_MODE" || -n "$CUSTOM_DIR" ]]; then
     return 0
   fi
 
-  local hint=""
-  if docker_has_container "nginx-selfsteal" || docker_has_container "caddy-selfsteal" || [[ -d "/opt/nginx-selfsteal" || -d "/opt/caddy" ]]; then
-    hint="1"
-  elif docker_has_container "remnawave-nginx" || docker_has_container "caddy-remnawave" || [[ -f "/opt/remnanode/nginx.conf" ]]; then
-    hint="2"
-  fi
+  local hint
+  hint="$(detect_stack_hint)"
 
   if [[ ! -t 1 || ! -r /dev/tty ]]; then
     STACK_MODE="auto"
     return 0
   fi
 
-  printf "\n${C_CYN}Выберите скрипт, которым установлена нода:${C_RST}\n" >/dev/tty
-  printf "  ${C_GRN}1)${C_RST} DigneZzZ/remnawave-scripts          ${C_DIM}(Nginx: /opt/nginx-selfsteal/html | Caddy: /opt/caddy/html)${C_RST}\n" >/dev/tty
-  printf "  ${C_GRN}2)${C_RST} Mrvibecodic/better-remnawave-reverse ${C_DIM}(Nginx/Caddy: /var/www/html)${C_RST}\n" >/dev/tty
+  printf "\n" >/dev/tty
+  printf "${C_YEL}1. DigneZzZ/remnawave-scripts${C_RST} ${C_GRY}(Nginx: /opt/nginx-selfsteal/html | Caddy: /opt/caddy/html)${C_RST}\n" >/dev/tty
+  printf "${C_YEL}2. Mrvibecodic/better-remnawave-reverse${C_RST} ${C_GRY}(Nginx/Caddy: /var/www/html)${C_RST}\n" >/dev/tty
   if [[ -n "$hint" ]]; then
-    printf "Выбор [1-2] ${C_DIM}(Enter = авто: %s)${C_RST}: " "$hint" >/dev/tty
+    printf "\n${C_GRN}[?] Выберите стек (1-2, Enter = авто: %s): ${C_RST}" "$hint" >/dev/tty
   else
-    printf "Выбор [1-2] ${C_DIM}(Enter = автоопределение)${C_RST}: " >/dev/tty
+    printf "\n${C_GRN}[?] Выберите стек (1-2, Enter = авто): ${C_RST}" >/dev/tty
   fi
 
   local choice=""
@@ -310,10 +377,10 @@ prompt_auto_mode() {
     return 0
   fi
 
-  printf "\n${C_CYN}Режим ежедневного обновления (07:00 UTC+3 / 04:00 UTC + сдвиг до 15 мин):${C_RST}\n" >/dev/tty
-  printf "  ${C_GRN}1)${C_RST} Refresh hashes ${C_DIM}(Рекомендуется: тот же сайт/бренд, каждый день новые хеши, пути ассетов, DOM и favhash)${C_RST}\n" >/dev/tty
-  printf "  ${C_GRN}2)${C_RST} Full reroll    ${C_DIM}(каждый день полностью новый случайный шаблон, бренд, палитра и хеши)${C_RST}\n" >/dev/tty
-  printf "Выбор [1-2] ${C_DIM}(Enter = 1)${C_RST}: " >/dev/tty
+  printf "\n" >/dev/tty
+  printf "${C_YEL}1. Refresh hashes${C_RST} ${C_GRY}(Рекомендуется: тот же сайт/бренд, каждый день новые хэши, пути ассетов, DOM и favhash)${C_RST}\n" >/dev/tty
+  printf "${C_YEL}2. Full reroll${C_RST}    ${C_GRY}(каждый день полностью новый случайный шаблон, бренд, палитра и хэши)${C_RST}\n" >/dev/tty
+  printf "\n${C_GRN}[?] Выберите режим обновления в 07:00 МСК (1-2, Enter = 1): ${C_RST}" >/dev/tty
 
   local mchoice=""
   if ! IFS= read -r mchoice </dev/tty; then
@@ -758,6 +825,17 @@ cmd_auto_disable() {
 }
 
 main() {
+  # Show unified styled interactive menu when run without explicit action/stack/template on TTY
+  if [[ -t 1 && -r /dev/tty && -z "$STACK_MODE" && -z "$CUSTOM_DIR" && "$TEMPLATE_EXPLICIT" -eq 0 ]]; then
+    if [[ -z "$ACTION" || "$ACTION" == "install" ]]; then
+      show_main_menu
+    fi
+  fi
+
+  if [[ -z "$ACTION" ]]; then
+    ACTION="install"
+  fi
+
   if [[ "$ACTION" == "auto-status" ]]; then
     cmd_auto_status
     exit 0
