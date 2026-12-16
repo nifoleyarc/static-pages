@@ -1,21 +1,20 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # selfsteal-deploy.sh — Random & uniquely mutated selfsteal template deployer
-# Works with DigneZzZ/remnawave-scripts (Caddy & Nginx) and standalone Nginx.
+# Supports:
+#   1) DigneZzZ/remnawave-scripts (Nginx: /opt/nginx-selfsteal/html, Caddy: /opt/caddy/html)
+#   2) Mrvibecodic/better-remnawave-reverse-proxy (Nginx/Caddy: /var/www/html)
 #
 # Usage:
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install 07
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install --stack dignezzz
+#   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ install --stack mrvibecodic
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ list
 #   bash <(curl -Ls https://github.com/nifoleyarc/static-pages/raw/main/selfsteal-deploy.sh) @ reroll
-#
-# Private repo support:
-#   GITHUB_TOKEN="ghp_xxx" bash <(curl -Ls -H "Authorization: Bearer ghp_xxx" \
-#     https://raw.githubusercontent.com/nifoleyarc/static-pages/main/selfsteal-deploy.sh) @ install
 # ==============================================================================
 set -euo pipefail
 
-# >>> CHANGE THIS TO YOUR GITHUB "owner/repo" BEFORE PUSHING <<<
 REPO_SLUG="${SELFSTEAL_REPO:-nifoleyarc/static-pages}"
 REPO_BRANCH="${SELFSTEAL_BRANCH:-main}"
 
@@ -39,17 +38,19 @@ Usage:
   selfsteal-deploy.sh [@] list
 
 Options:
-  --dir PATH          Override webroot directory (auto-detected by default)
+  --stack TYPE        Skip menu: dignezzz (1) | mrvibecodic (2) | auto
+  --dir PATH          Override webroot directory
   --domain DOMAIN     Override domain for canonical/sitemap/robots metadata
   --repo OWNER/REPO   Override GitHub repository slug
   --branch BRANCH     Override git branch (default: main)
-  --no-restart        Do not restart Caddy/Nginx container after deployment
+  --no-restart        Do not restart Nginx/Caddy container after deployment
   -h, --help          Show this help
 EOF
 }
 
 ACTION=""
 TEMPLATE_ARG="random"
+STACK_MODE=""
 CUSTOM_DIR=""
 CUSTOM_DOMAIN=""
 NO_RESTART=0
@@ -68,6 +69,10 @@ while [[ $# -gt 0 ]]; do
         TEMPLATE_ARG="$1"
         shift
       fi
+      ;;
+    --stack)
+      STACK_MODE="${2:-}"
+      shift 2
       ;;
     --dir)
       CUSTOM_DIR="${2:-}"
@@ -135,7 +140,6 @@ trap cleanup EXIT
 KIT_DIR=""
 
 acquire_kit() {
-  # If executed from a local checkout, use local files directly
   local script_path="${BASH_SOURCE[0]:-}"
   if [[ -n "$script_path" && -f "$script_path" ]]; then
     local script_dir
@@ -173,7 +177,6 @@ acquire_kit() {
   mkdir -p "$TMP_DIR/src"
   tar -xzf "$archive" -C "$TMP_DIR/src"
 
-  # Support both root-level repo layout and repo/selfsteal-kit subfolder layout
   local found_py
   found_py="$(find "$TMP_DIR/src" -maxdepth 3 -name "uniquify.py" | head -n 1 || true)"
   if [[ -z "$found_py" ]]; then
@@ -181,77 +184,232 @@ acquire_kit() {
     exit 1
   fi
   KIT_DIR="$(dirname "$found_py")"
+  return 0
 }
 
+DETECTED_STACK=""
 DETECTED_WEBROOT=""
 DETECTED_CONTAINER=""
 DETECTED_COMPOSE=""
 DETECTED_SYSTEMD=""
 DETECTED_DOMAIN=""
 
-detect_environment() {
-  # 1. Domain auto-detection from DigneZzZ Caddy .env
-  if [[ -f "/opt/caddy/.env" ]]; then
-    local env_dom
-    env_dom="$(grep -E '^SELF_STEAL_DOMAIN=' /opt/caddy/.env | head -n 1 | cut -d'=' -f2- | tr -d "\"' \r" || true)"
-    if [[ -n "$env_dom" ]]; then
-      DETECTED_DOMAIN="$env_dom"
+docker_has_container() {
+  local name="$1"
+  command -v docker >/dev/null 2>&1 && docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$name"
+}
+
+docker_mount_webroot() {
+  local name="$1"
+  docker inspect "$name" --format '{{range .Mounts}}{{if or (eq .Destination "/var/www/html") (eq .Destination "/usr/share/nginx/html") (eq .Destination "/srv")}}{{.Source}}{{"\n"}}{{end}}{{end}}' 2>/dev/null | head -n 1 || true
+}
+
+read_env_domain() {
+  local env_file="$1"
+  if [[ -f "$env_file" ]]; then
+    grep -E '^SELF_STEAL_DOMAIN=' "$env_file" 2>/dev/null | head -n 1 | cut -d'=' -f2- | tr -d "\"' \r" || true
+  fi
+}
+
+read_nginx_conf_domain() {
+  local conf_file="$1"
+  if [[ -f "$conf_file" ]]; then
+    grep -E '^[[:space:]]*server_name[[:space:]]+' "$conf_file" 2>/dev/null \
+      | awk '{print $2}' \
+      | tr -d ';\r' \
+      | grep -vE '^(_|localhost|127\.0\.0\.1|\$|$)' \
+      | head -n 1 || true
+  fi
+}
+
+prompt_stack_choice() {
+  # Skip prompt if --stack or --dir was provided explicitly
+  if [[ -n "$STACK_MODE" || -n "$CUSTOM_DIR" ]]; then
+    return 0
+  fi
+
+  # Detect hint for the user
+  local hint=""
+  if docker_has_container "nginx-selfsteal" || docker_has_container "caddy-selfsteal" || [[ -d "/opt/nginx-selfsteal" || -d "/opt/caddy" ]]; then
+    hint="1"
+  elif docker_has_container "remnawave-nginx" || docker_has_container "caddy-remnawave" || [[ -f "/opt/remnanode/nginx.conf" ]]; then
+    hint="2"
+  fi
+
+  # Non-interactive shell: fall back to auto-detection
+  if [[ ! -t 1 || ! -r /dev/tty ]]; then
+    STACK_MODE="auto"
+    return 0
+  fi
+
+  printf "\n${C_CYN}Выберите скрипт, которым установлена нода:${C_RST}\n" >/dev/tty
+  printf "  ${C_GRN}1)${C_RST} DigneZzZ/remnawave-scripts          ${C_DIM}(Nginx: /opt/nginx-selfsteal/html | Caddy: /opt/caddy/html)${C_RST}\n" >/dev/tty
+  printf "  ${C_GRN}2)${C_RST} Mrvibecodic/better-remnawave-reverse ${C_DIM}(Nginx/Caddy: /var/www/html)${C_RST}\n" >/dev/tty
+  if [[ -n "$hint" ]]; then
+    printf "Выбор [1-2] ${C_DIM}(Enter = авто: %s)${C_RST}: " "$hint" >/dev/tty
+  else
+    printf "Выбор [1-2] ${C_DIM}(Enter = автоопределение)${C_RST}: " >/dev/tty
+  fi
+
+  local choice=""
+  if ! IFS= read -r choice </dev/tty; then
+    choice=""
+  fi
+  choice="$(printf '%s' "$choice" | tr -d ' \r\n')"
+
+  if [[ -z "$choice" ]]; then
+    choice="${hint:-auto}"
+  fi
+
+  case "$choice" in
+    1|dignezzz|DigneZzZ)
+      STACK_MODE="dignezzz"
+      ;;
+    2|mrvibecodic|Mrvibecodic|better)
+      STACK_MODE="mrvibecodic"
+      ;;
+    auto)
+      STACK_MODE="auto"
+      ;;
+    *)
+      log_err "Неверный выбор: '$choice'. Укажите 1 или 2."
+      exit 1
+      ;;
+  esac
+  return 0
+}
+
+detect_dignezzz() {
+  DETECTED_STACK="DigneZzZ/remnawave-scripts"
+
+  # Prefer Nginx if present (user's preferred stack), then Caddy
+  if docker_has_container "nginx-selfsteal" || [[ -d "/opt/nginx-selfsteal" ]]; then
+    if docker_has_container "nginx-selfsteal"; then
+      DETECTED_CONTAINER="nginx-selfsteal"
+      local m
+      m="$(docker_mount_webroot "nginx-selfsteal")"
+      if [[ -n "$m" && -d "$m" ]]; then
+        DETECTED_WEBROOT="$m"
+      fi
+    fi
+    if [[ -f "/opt/nginx-selfsteal/docker-compose.yml" ]]; then
+      DETECTED_COMPOSE="/opt/nginx-selfsteal/docker-compose.yml"
+    fi
+    if [[ -z "$DETECTED_WEBROOT" ]]; then
+      DETECTED_WEBROOT="/opt/nginx-selfsteal/html"
+    fi
+    local dom
+    dom="$(read_env_domain "/opt/nginx-selfsteal/.env")"
+    if [[ -n "$dom" ]]; then
+      DETECTED_DOMAIN="$dom"
+    fi
+    return 0
+  fi
+
+  if docker_has_container "caddy-selfsteal" || [[ -d "/opt/caddy" ]]; then
+    if docker_has_container "caddy-selfsteal"; then
+      DETECTED_CONTAINER="caddy-selfsteal"
+      local m
+      m="$(docker_mount_webroot "caddy-selfsteal")"
+      if [[ -n "$m" && -d "$m" ]]; then
+        DETECTED_WEBROOT="$m"
+      fi
+    fi
+    if [[ -f "/opt/caddy/docker-compose.yml" ]]; then
+      DETECTED_COMPOSE="/opt/caddy/docker-compose.yml"
+    fi
+    if [[ -z "$DETECTED_WEBROOT" ]]; then
+      DETECTED_WEBROOT="/opt/caddy/html"
+    fi
+    local dom
+    dom="$(read_env_domain "/opt/caddy/.env")"
+    if [[ -n "$dom" ]]; then
+      DETECTED_DOMAIN="$dom"
+    fi
+    return 0
+  fi
+
+  return 1
+}
+
+detect_mrvibecodic() {
+  DETECTED_STACK="Mrvibecodic/better-remnawave-reverse-proxy"
+
+  # Prefer Nginx (remnawave-nginx), then Caddy (caddy-remnawave)
+  if docker_has_container "remnawave-nginx"; then
+    DETECTED_CONTAINER="remnawave-nginx"
+    local m
+    m="$(docker_mount_webroot "remnawave-nginx")"
+    if [[ -n "$m" && -d "$m" ]]; then
+      DETECTED_WEBROOT="$m"
+    fi
+  elif docker_has_container "caddy-remnawave"; then
+    DETECTED_CONTAINER="caddy-remnawave"
+    local m
+    m="$(docker_mount_webroot "caddy-remnawave")"
+    if [[ -n "$m" && -d "$m" ]]; then
+      DETECTED_WEBROOT="$m"
     fi
   fi
+
+  if [[ -z "$DETECTED_WEBROOT" ]]; then
+    DETECTED_WEBROOT="/var/www/html"
+  fi
+
+  # Extract domain from Mrvibecodic nginx.conf (node-only or panel+node)
+  local conf dom
+  for conf in "/opt/remnanode/nginx.conf" "/opt/remnawave/nginx.conf"; do
+    dom="$(read_nginx_conf_domain "$conf")"
+    if [[ -n "$dom" ]]; then
+      DETECTED_DOMAIN="$dom"
+      break
+    fi
+  done
+
+  return 0
+}
+
+detect_environment() {
+  case "${STACK_MODE:-auto}" in
+    1|dignezzz|DigneZzZ)
+      if ! detect_dignezzz; then
+        log_warn "Контейнеры DigneZzZ (nginx-selfsteal / caddy-selfsteal) не найдены — использую /opt/nginx-selfsteal/html."
+        DETECTED_WEBROOT="/opt/nginx-selfsteal/html"
+      fi
+      ;;
+    2|mrvibecodic|Mrvibecodic|better)
+      detect_mrvibecodic
+      ;;
+    *)
+      if ! detect_dignezzz; then
+        if docker_has_container "remnawave-nginx" || docker_has_container "caddy-remnawave" || [[ -f "/opt/remnanode/nginx.conf" ]]; then
+          detect_mrvibecodic
+        else
+          DETECTED_STACK="Generic / Auto"
+          local p
+          for p in "/opt/nginx-selfsteal/html" "/opt/caddy/html" "/var/www/html" "/opt/remnanode/html" "/var/www/site"; do
+            if [[ -d "$p" ]]; then
+              DETECTED_WEBROOT="$p"
+              break
+            fi
+          done
+        fi
+      fi
+      ;;
+  esac
+
+  # Systemd fallback if no Docker container or compose detected
+  if [[ -z "$DETECTED_CONTAINER" && -z "$DETECTED_COMPOSE" ]] && command -v systemctl >/dev/null 2>&1; then
+    if systemctl is-active --quiet nginx 2>/dev/null; then
+      DETECTED_SYSTEMD="nginx"
+    elif systemctl is-active --quiet caddy 2>/dev/null; then
+      DETECTED_SYSTEMD="caddy"
+    fi
+  fi
+
   if [[ -n "$CUSTOM_DOMAIN" ]]; then
     DETECTED_DOMAIN="$CUSTOM_DOMAIN"
   fi
-
-  # 2. Docker container inspection (DigneZzZ caddy-selfsteal, nginx-selfsteal, remnawave-nginx, etc.)
-  if command -v docker >/dev/null 2>&1; then
-    local candidates=("caddy-selfsteal" "nginx-selfsteal" "remnawave-nginx" "selfsteal-caddy" "selfsteal-nginx" "selfsteal")
-    local cname
-    for cname in "${candidates[@]}"; do
-      if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -qx "$cname"; then
-        DETECTED_CONTAINER="$cname"
-        local mount_src
-        mount_src="$(docker inspect "$cname" --format '{{range .Mounts}}{{if or (eq .Destination "/var/www/html") (eq .Destination "/usr/share/nginx/html") (eq .Destination "/srv")}}{{.Source}}{{"\n"}}{{end}}{{end}}' 2>/dev/null | head -n 1 || true)"
-        if [[ -n "$mount_src" && -d "$mount_src" ]]; then
-          DETECTED_WEBROOT="$mount_src"
-        fi
-        break
-      fi
-    done
-  fi
-
-  # 3. Compose file detection (DigneZzZ standard paths)
-  if [[ -f "/opt/caddy/docker-compose.yml" ]]; then
-    DETECTED_COMPOSE="/opt/caddy/docker-compose.yml"
-    if [[ -z "$DETECTED_WEBROOT" && -d "/opt/caddy/html" ]]; then
-      DETECTED_WEBROOT="/opt/caddy/html"
-    fi
-  elif [[ -f "/opt/nginx/docker-compose.yml" ]]; then
-    DETECTED_COMPOSE="/opt/nginx/docker-compose.yml"
-    if [[ -z "$DETECTED_WEBROOT" && -d "/opt/nginx/html" ]]; then
-      DETECTED_WEBROOT="/opt/nginx/html"
-    fi
-  fi
-
-  # 4. Fallback directory detection
-  if [[ -z "$DETECTED_WEBROOT" ]]; then
-    local p
-    for p in "/opt/caddy/html" "/opt/nginx/html" "/var/www/html" "/opt/remnanode/html" "/var/www/site"; do
-      if [[ -d "$p" ]]; then
-        DETECTED_WEBROOT="$p"
-        break
-      fi
-    done
-  fi
-
-  # 5. Systemd fallback if no container detected
-  if [[ -z "$DETECTED_CONTAINER" && -z "$DETECTED_COMPOSE" ]] && command -v systemctl >/dev/null 2>&1; then
-    if systemctl is-active --quiet caddy 2>/dev/null; then
-      DETECTED_SYSTEMD="caddy"
-    elif systemctl is-active --quiet nginx 2>/dev/null; then
-      DETECTED_SYSTEMD="nginx"
-    fi
-  fi
-
   if [[ -n "$CUSTOM_DIR" ]]; then
     DETECTED_WEBROOT="$CUSTOM_DIR"
   fi
@@ -261,7 +419,7 @@ detect_environment() {
 validate_webroot() {
   local dir="$1"
   if [[ -z "$dir" ]]; then
-    log_err "Could not auto-detect selfsteal HTML directory. Pass --dir /opt/caddy/html (or /var/www/html)."
+    log_err "Could not auto-detect selfsteal HTML directory. Pass --dir /opt/nginx-selfsteal/html (or /var/www/html)."
     exit 1
   fi
   case "$dir" in
@@ -293,6 +451,15 @@ restart_selfsteal() {
     return 0
   fi
 
+  # For Mrvibecodic: restart ONLY the web container (never touch remnanode VPN sessions)
+  if [[ "$DETECTED_STACK" == Mrvibecodic* && -n "$DETECTED_CONTAINER" ]] && command -v docker >/dev/null 2>&1; then
+    log_info "Restarting container: ${DETECTED_CONTAINER} (remnanode untouched)..."
+    docker restart "$DETECTED_CONTAINER" >/dev/null
+    log_ok "Container ${DETECTED_CONTAINER} restarted."
+    return 0
+  fi
+
+  # For DigneZzZ: dedicated selfsteal compose file or container
   if [[ -n "$DETECTED_COMPOSE" ]] && command -v docker >/dev/null 2>&1; then
     log_info "Restarting selfsteal via docker compose (${DETECTED_COMPOSE})..."
     if docker compose -f "$DETECTED_COMPOSE" restart >/dev/null 2>&1; then
@@ -316,6 +483,7 @@ restart_selfsteal() {
   fi
 
   log_warn "No selfsteal container/service detected to restart; static files were updated on disk."
+  return 0
 }
 
 main() {
@@ -328,6 +496,7 @@ main() {
     exit 0
   fi
 
+  prompt_stack_choice
   detect_environment
   validate_webroot "$DETECTED_WEBROOT"
 
@@ -351,7 +520,6 @@ main() {
 
   restart_selfsteal
 
-  # Parse summary fields for clean report
   local s_tpl s_brand s_asset s_idx s_ico s_mmh3 s_scope s_acc
   s_tpl="$(echo "$summary" | awk -F= '$1=="template"{print $2}')"
   s_brand="$(echo "$summary" | awk -F= '$1=="brand"{print $2}')"
@@ -365,6 +533,8 @@ main() {
   printf "\n${C_GRN}============================================================${C_RST}\n"
   printf "${C_GRN}  Selfsteal Deployed & Uniquified Successfully${C_RST}\n"
   printf "${C_GRN}============================================================${C_RST}\n"
+  printf "  Stack          : %s\n" "${DETECTED_STACK:-Auto}"
+  printf "  Container      : %s\n" "${DETECTED_CONTAINER:-${DETECTED_SYSTEMD:-(none)}}"
   printf "  Template       : %s\n" "$s_tpl"
   printf "  Mutated Brand  : %s\n" "$s_brand"
   printf "  Accent Color   : %s\n" "$s_acc"
@@ -380,6 +550,7 @@ main() {
   if [[ -f "/opt/caddy/Caddyfile" ]] && ! grep -qi "Strict-Transport-Security" /opt/caddy/Caddyfile; then
     log_warn "Note: Strict-Transport-Security (HSTS) is not set in /opt/caddy/Caddyfile."
   fi
+  return 0
 }
 
 main "$@"
