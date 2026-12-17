@@ -17,7 +17,7 @@
 # ==============================================================================
 set -euo pipefail
 
-SCRIPT_VERSION="1.3.0"
+SCRIPT_VERSION="1.4.0"
 REPO_SLUG="${SELFSTEAL_REPO:-nifoleyarc/static-pages}"
 REPO_BRANCH="${SELFSTEAL_BRANCH:-main}"
 
@@ -51,6 +51,7 @@ Usage:
   selfsteal-deploy.sh [@] auto-enable [--mode refresh|full] [OPTIONS]
   selfsteal-deploy.sh [@] auto-status                     Show daily timer status & logs
   selfsteal-deploy.sh [@] auto-disable                    Remove daily timer & cache
+  selfsteal-deploy.sh [@] hysteria2                       Full Hysteria2 node wizard (DigneZzZ + UFW + SSL)
 
 Options:
   --stack TYPE        Skip stack prompt: dignezzz (1) | mrvibecodic (2) | auto
@@ -82,7 +83,7 @@ fi
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    install|reroll|list|auto-enable|auto-disable|auto-status|run-scheduled)
+    install|reroll|list|auto-enable|auto-disable|auto-status|run-scheduled|hysteria2)
       ACTION="$1"
       shift
       if [[ "$ACTION" == "install" && $# -gt 0 && "${1:-}" != --* ]]; then
@@ -269,6 +270,11 @@ show_main_menu() {
   printf "${C_GRY}Версия: %s${C_RST}\n" "$SCRIPT_VERSION" >/dev/tty
   printf "${C_GRY}Repo: https://github.com/%s${C_RST}\n" "$REPO_SLUG" >/dev/tty
   printf "\n" >/dev/tty
+  printf "${C_GRN}┌──────────────────────────────────────────────────────────────┐${C_RST}\n" >/dev/tty
+  printf "${C_GRN}│  Перед установкой новой ноды обновите систему и перезагрузите:│${C_RST}\n" >/dev/tty
+  printf "${C_BGRN}│  apt update && apt upgrade -y && reboot                      │${C_RST}\n" >/dev/tty
+  printf "${C_GRN}└──────────────────────────────────────────────────────────────┘${C_RST}\n" >/dev/tty
+  printf "\n" >/dev/tty
   printf "${C_YEL}1. DigneZzZ/remnawave-scripts (установить случайный шаблон)${C_RST}\n" >/dev/tty
   printf "${C_YEL}2. Mrvibecodic/better-remnawave-reverse (установить случайный шаблон)${C_RST}\n" >/dev/tty
   printf "\n" >/dev/tty
@@ -276,9 +282,11 @@ show_main_menu() {
   printf "${C_YEL}4. Статус ежедневного реролла и логи${C_RST}\n" >/dev/tty
   printf "${C_YEL}5. Отключить ежедневный реролл${C_RST}\n" >/dev/tty
   printf "\n" >/dev/tty
+  printf "${C_YEL}6. Сервер Hysteria2 (установка ноды + selfsteal + UFW + SSL)${C_RST}\n" >/dev/tty
+  printf "\n" >/dev/tty
   printf "${C_YEL}0. Выход${C_RST}\n" >/dev/tty
   printf "\n" >/dev/tty
-  printf "${C_GRN}[?] Выберите действие (0-5): ${C_RST}" >/dev/tty
+  printf "${C_GRN}[?] Выберите действие (0-6): ${C_RST}" >/dev/tty
 
   local choice=""
   if ! IFS= read -r choice </dev/tty; then
@@ -304,11 +312,14 @@ show_main_menu() {
     5)
       ACTION="auto-disable"
       ;;
+    6)
+      ACTION="hysteria2"
+      ;;
     0|"")
       exit 0
       ;;
     *)
-      log_err "Неверный выбор: '$choice'. Укажите число от 0 до 5."
+      log_err "Неверный выбор: '$choice'. Укажите число от 0 до 6."
       exit 1
       ;;
   esac
@@ -888,6 +899,200 @@ cmd_auto_disable() {
   return 0
 }
 
+prompt_continue_on_err() {
+  local step_name="$1"
+  log_warn "Шаг «${step_name}» завершился с ненулевым кодом."
+  if [[ -t 1 && -r /dev/tty ]]; then
+    local ans=""
+    printf "${C_YEL}[?] Продолжить к следующему шагу? [y/N]: ${C_RST}" >/dev/tty
+    IFS= read -r ans </dev/tty || ans="n"
+    case "${ans,,}" in
+      y|yes|д|да) return 0 ;;
+      *) exit 1 ;;
+    esac
+  fi
+  exit 1
+}
+
+cmd_hysteria2_setup() {
+  if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
+    log_err "Запустите скрипт от root (sudo)."
+    exit 1
+  fi
+
+  if ! command -v curl >/dev/null 2>&1; then
+    log_err "curl is required."
+    exit 1
+  fi
+
+  printf "\n${C_BGRN}=== Мастер установки: Сервер Hysteria2 ===${C_RST}\n" >/dev/tty
+  printf "${C_GRY}Шаги: 1) remnanode.sh → 2) selfsteal.sh (Nginx) → 3) UFW → 4) docker-compose SSL → 5) Заглушка${C_RST}\n\n" >/dev/tty
+
+  # Ask panel IP up front (never hardcoded in public repo)
+  local panel_ip="${PANEL_IP:-}"
+  while [[ -z "$panel_ip" ]]; do
+    if [[ ! -t 1 || ! -r /dev/tty ]]; then
+      log_err "PANEL_IP не задан. Передайте PANEL_IP=x.x.x.x перед запуском."
+      exit 1
+    fi
+    printf "${C_GRN}[?] Введите IP панели Remnawave (для правила UFW): ${C_RST}" >/dev/tty
+    IFS= read -r panel_ip </dev/tty || panel_ip=""
+    panel_ip="$(printf '%s' "$panel_ip" | tr -d ' \r\n')"
+    if [[ ! "$panel_ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then
+      log_warn "Некорректный IPv4 адрес: '$panel_ip'. Попробуйте ещё раз."
+      panel_ip=""
+    fi
+  done
+
+  # Step 1: DigneZzZ remnanode.sh
+  printf "\n${C_BGRN}--- [1/4] Установка RemnaNode (DigneZzZ/remnanode.sh) ---${C_RST}\n" >/dev/tty
+  local remna_script="$TMP_DIR/dignezzz-remnanode.sh"
+  if ! curl -fsSL "https://github.com/DigneZzZ/remnawave-scripts/raw/main/remnanode.sh" -o "$remna_script"; then
+    log_err "Не удалось скачать DigneZzZ/remnanode.sh"
+    exit 1
+  fi
+  chmod +x "$remna_script"
+  if ! bash "$remna_script" @ install </dev/tty; then
+    prompt_continue_on_err "DigneZzZ remnanode.sh"
+  fi
+  log_ok "Шаг 1/4 (RemnaNode) завершён."
+
+  # Step 2: DigneZzZ selfsteal.sh
+  printf "\n${C_BGRN}--- [2/4] Установка Selfsteal (DigneZzZ/selfsteal.sh — выберите Nginx) ---${C_RST}\n" >/dev/tty
+  local ss_script="$TMP_DIR/dignezzz-selfsteal.sh"
+  if ! curl -fsSL "https://github.com/DigneZzZ/remnawave-scripts/raw/main/selfsteal.sh" -o "$ss_script"; then
+    log_err "Не удалось скачать DigneZzZ/selfsteal.sh"
+    exit 1
+  fi
+  chmod +x "$ss_script"
+  if ! bash "$ss_script" @ install </dev/tty; then
+    prompt_continue_on_err "DigneZzZ selfsteal.sh"
+  fi
+  log_ok "Шаг 2/4 (Selfsteal) завершён."
+
+  # Step 3: UFW firewall rules
+  printf "\n${C_BGRN}--- [3/4] Настройка фаервола UFW ---${C_RST}\n" >/dev/tty
+  if ! command -v ufw >/dev/null 2>&1; then
+    log_info "UFW не найден — устанавливаю ufw..."
+    apt-get update -qq && apt-get install -y -qq ufw
+  fi
+
+  local detected_port="3000"
+  if [[ -f "/opt/remnanode/.env" ]]; then
+    local env_port
+    env_port="$(grep -E '^NODE_PORT=' /opt/remnanode/.env 2>/dev/null | head -n 1 | cut -d'=' -f2- | tr -d "\"' \r" || true)"
+    if [[ "$env_port" =~ ^[0-9]+$ ]]; then
+      detected_port="$env_port"
+    fi
+  fi
+
+  local panel_port="${PANEL_PORT:-}"
+  if [[ -z "$panel_port" ]]; then
+    if [[ -t 1 && -r /dev/tty ]]; then
+      printf "${C_GRN}[?] Порт ноды для UFW (Enter = %s): ${C_RST}" "$detected_port" >/dev/tty
+      IFS= read -r panel_port </dev/tty || panel_port=""
+      panel_port="$(printf '%s' "$panel_port" | tr -d ' \r\n')"
+    fi
+    if [[ -z "$panel_port" ]]; then
+      panel_port="$detected_port"
+    fi
+  fi
+
+  ufw --force enable
+  ufw allow 22/tcp
+  ufw allow 80/tcp
+  ufw allow 443/tcp
+  ufw allow 443/udp
+
+  # Remove any old open/deny rules for $panel_port cleanly
+  ufw delete allow "${panel_port}/tcp" 2>/dev/null || true
+  ufw delete deny "${panel_port}/tcp" 2>/dev/null || true
+  ufw delete deny "${panel_port}" 2>/dev/null || true
+
+  # Allow ONLY panel IP, then deny everyone else
+  ufw allow from "$panel_ip" to any port "$panel_port" proto tcp comment 'Remnawave Panel'
+  ufw deny "${panel_port}/tcp"
+  ufw reload
+  ufw status numbered
+  log_ok "Шаг 3/4 (UFW: 22/80/443 TCP+UDP, порт ${panel_port} только для ${panel_ip}) завершён."
+
+  # Step 4: Mount SSL + HTML + /dev/shm into /opt/remnanode/docker-compose.yml and recreate container
+  printf "\n${C_BGRN}--- [4/4] Обновление /opt/remnanode/docker-compose.yml и перезапуск RemnaNode ---${C_RST}\n" >/dev/tty
+  if [[ ! -d "/opt/remnanode" ]]; then
+    log_err "Директория /opt/remnanode не найдена. Проверьте, что шаг 1 (remnanode.sh) прошёл успешно."
+    exit 1
+  fi
+
+  if [[ -f "/opt/remnanode/docker-compose.yml" ]]; then
+    cp -a /opt/remnanode/docker-compose.yml "/opt/remnanode/docker-compose.yml.bak.$(date +%Y%m%d_%H%M%S)"
+  fi
+
+  cat << 'EOF' > /opt/remnanode/docker-compose.yml
+services:
+  remnanode:
+    container_name: remnanode
+    hostname: remnanode
+    image: ghcr.io/remnawave/node:latest
+    env_file:
+      - .env
+    network_mode: host
+    restart: always
+    cap_add:
+      - NET_ADMIN
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+    volumes:
+      - /opt/nginx-selfsteal/ssl:/ssl:ro
+      - /opt/nginx-selfsteal/html:/var/www/html:ro
+      - /dev/shm:/dev/shm
+EOF
+
+  (cd /opt/remnanode && docker compose down && docker compose up -d)
+  log_ok "Шаг 4/4: remnanode пересоздан с томами /ssl:ro, /var/www/html:ro и /dev/shm."
+
+  if [[ -f "/opt/nginx-selfsteal/ssl/fullchain.crt" && -f "/opt/nginx-selfsteal/ssl/private.key" ]]; then
+    log_ok "Сертификаты для Hysteria2 найдены: /ssl/fullchain.crt и /ssl/private.key (внутри контейнера)."
+  else
+    log_warn "Файлы /opt/nginx-selfsteal/ssl/{fullchain.crt,private.key} пока не обнаружены — проверьте, что в selfsteal.sh выбран Nginx и сертификат выпущен."
+  fi
+
+  # Optional step 5: deploy uniquely mutated selfsteal template & enable daily auto-reroll right away
+  if [[ -t 1 && -r /dev/tty ]]; then
+    local ans_tpl=""
+    printf "\n${C_GRN}[?] Установить сейчас случайную уникализированную заглушку (EN/DE/SE/FI/NL)? [Y/n]: ${C_RST}" >/dev/tty
+    IFS= read -r ans_tpl </dev/tty || ans_tpl="y"
+    ans_tpl="$(printf '%s' "$ans_tpl" | tr -d ' \r\n')"
+    if [[ -z "$ans_tpl" || "${ans_tpl,,}" == "y" || "${ans_tpl,,}" == "yes" || "${ans_tpl,,}" == "д" || "${ans_tpl,,}" == "да" ]]; then
+      STACK_MODE="dignezzz"
+      prompt_lang_choice
+
+      local ans_auto=""
+      printf "\n${C_GRN}[?] Включить сразу ежедневный авто-реролл хэшей в 07:00 МСК? [Y/n]: ${C_RST}" >/dev/tty
+      IFS= read -r ans_auto </dev/tty || ans_auto="y"
+      ans_auto="$(printf '%s' "$ans_auto" | tr -d ' \r\n')"
+
+      check_prereqs
+      acquire_kit
+
+      if [[ -z "$ans_auto" || "${ans_auto,,}" == "y" || "${ans_auto,,}" == "yes" || "${ans_auto,,}" == "д" || "${ans_auto,,}" == "да" ]]; then
+        prompt_auto_mode
+        cmd_auto_enable
+      else
+        detect_environment
+        validate_webroot "$DETECTED_WEBROOT"
+        run_deploy "random"
+        print_summary
+      fi
+    fi
+  fi
+
+  printf "\n${C_BGRN}=== Сервер Hysteria2 готов! ===${C_RST}\n" >/dev/tty
+  printf "${C_GRY}Пути сертификатов для конфига HY2 в панели: /ssl/fullchain.crt и /ssl/private.key${C_RST}\n\n" >/dev/tty
+  return 0
+}
+
 main() {
   # Show unified styled interactive menu when run without explicit action/stack/template on TTY
   if [[ -t 1 && -r /dev/tty && -z "$STACK_MODE" && -z "$CUSTOM_DIR" && "$TEMPLATE_EXPLICIT" -eq 0 ]]; then
@@ -906,6 +1111,10 @@ main() {
   fi
   if [[ "$ACTION" == "auto-disable" ]]; then
     cmd_auto_disable
+    exit 0
+  fi
+  if [[ "$ACTION" == "hysteria2" ]]; then
+    cmd_hysteria2_setup
     exit 0
   fi
 
