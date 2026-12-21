@@ -17,7 +17,7 @@
 # ==============================================================================
 set -euo pipefail
 
-SCRIPT_VERSION="1.4.0"
+SCRIPT_VERSION="1.4.1"
 REPO_SLUG="${SELFSTEAL_REPO:-nifoleyarc/static-pages}"
 REPO_BRANCH="${SELFSTEAL_BRANCH:-main}"
 
@@ -1088,8 +1088,54 @@ EOF
     fi
   fi
 
-  printf "\n${C_BGRN}=== Сервер Hysteria2 готов! ===${C_RST}\n" >/dev/tty
-  printf "${C_GRY}Пути сертификатов для конфига HY2 в панели: /ssl/fullchain.crt и /ssl/private.key${C_RST}\n\n" >/dev/tty
+  local final_domain="${DETECTED_DOMAIN:-}"
+  if [[ -z "$final_domain" ]]; then
+    final_domain="$(read_env_domain "/opt/nginx-selfsteal/.env")"
+  fi
+  if [[ -z "$final_domain" ]]; then
+    final_domain="$(read_env_domain "/opt/caddy/.env")"
+  fi
+
+  local short_id=""
+  if command -v openssl >/dev/null 2>&1; then
+    short_id="$(openssl rand -hex 8 2>/dev/null || true)"
+  elif command -v python3 >/dev/null 2>&1; then
+    short_id="$(python3 -c 'import secrets; print(secrets.token_hex(8))' 2>/dev/null || true)"
+  fi
+
+  local server_ip=""
+  server_ip="$(curl -fsS -4 --max-time 4 https://api.ipify.org 2>/dev/null || true)"
+
+  local x25519_out="" priv_key="" pub_key=""
+  if docker_has_container "remnanode"; then
+    x25519_out="$(docker exec remnanode xray x25519 2>/dev/null || true)"
+    if [[ -n "$x25519_out" ]]; then
+      priv_key="$(printf '%s\n' "$x25519_out" | grep -iE '^private ?key:' | head -n 1 | sed -E 's/^[^:]+:[[:space:]]*//' | tr -d '\r' || true)"
+      pub_key="$(printf '%s\n' "$x25519_out" | grep -iE '^(public ?key|password):' | head -n 1 | sed -E 's/^[^:]+:[[:space:]]*//' | tr -d '\r' || true)"
+    fi
+  fi
+
+  printf "\n${C_BGRN}============================================================${C_RST}\n"
+  printf "${C_BGRN}  Сервер Hysteria2 готов! Данные для панели Remnawave${C_RST}\n"
+  printf "${C_BGRN}============================================================${C_RST}\n"
+  printf "  ${C_YEL}Selfsteal домен${C_RST} : %s\n" "${final_domain:-(не найден)}"
+  if [[ -n "$server_ip" ]]; then
+    printf "  ${C_YEL}IP сервера     ${C_RST} : %s\n" "$server_ip"
+  fi
+  printf "  ${C_YEL}Порт ноды      ${C_RST} : %s\n" "${panel_port:-3000}"
+  printf "  ${C_YEL}Short ID       ${C_RST} : %s\n" "${short_id:-(не сгенерирован)}"
+  if [[ -n "$priv_key" ]]; then
+    printf "  ${C_YEL}Private Key    ${C_RST} : %s\n" "$priv_key"
+  fi
+  if [[ -n "$pub_key" ]]; then
+    printf "  ${C_YEL}Public Key     ${C_RST} : %s\n" "$pub_key"
+  fi
+  printf "${C_GRY}------------------------------------------------------------${C_RST}\n"
+  printf "  ${C_CYN}HY2 Certificate${C_RST} : /ssl/fullchain.crt\n"
+  printf "  ${C_CYN}HY2 Key        ${C_RST} : /ssl/private.key\n"
+  printf "  ${C_CYN}HY2 Masquerade ${C_RST} : /var/www/html\n"
+  printf "  ${C_CYN}Reality Target ${C_RST} : /dev/shm/nginx.sock\n"
+  printf "${C_BGRN}============================================================${C_RST}\n\n"
   return 0
 }
 
